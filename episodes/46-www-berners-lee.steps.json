@@ -1,0 +1,37 @@
+{
+ "stem": "46-www-berners-lee",
+ "title": "팀 버너스리 · World Wide Web",
+ "account": "kiupin",
+ "step": 8,
+ "history": [
+  {
+   "step": 2,
+   "done_at": "2026-11-29 14:45"
+  },
+  {
+   "step": 3,
+   "done_at": "2026-11-29 14:49",
+   "checked": 3
+  },
+  {
+   "step": 4,
+   "done_at": "2026-11-29 14:50",
+   "checked": 4
+  },
+  {
+   "step": 5,
+   "done_at": "2026-11-29 14:51",
+   "checked": 5
+  },
+  {
+   "step": 6,
+   "done_at": "2026-11-29 14:52",
+   "checked": 5
+  },
+  {
+   "step": 7,
+   "done_at": "2026-11-29 15:03",
+   "checked": 5
+  }
+ ]
+}
