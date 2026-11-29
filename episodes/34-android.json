@@ -27,9 +27,9 @@
       "index": "01 · 배경",
       "when": "1989 · 26세",
       "photo": null,
-      "title": "로봇을 좋아해\n'Android'라 불린 엔지니어",
+      "title": "로봇을 좋아해서\n별명이 안드로이드",
       "body": [
-        "대학에서 컴퓨터과학을 공부하고 독일 광학 회사 <Carl Zeiss>에서 로봇 엔지니어로 일했다.",
+        "앤디 루빈은 대학에서 컴퓨터과학을 공부하고 독일 광학 회사 <Carl Zeiss>에서 로봇 엔지니어로 일했다.",
         "1989년 Apple에 엔지니어로 들어갔고, 로봇을 좋아해 동료들이 'Android'라는 별명을 붙였다.",
         "이 별명이 뒤에 그가 세울 회사의 이름이 됐다."
       ],
@@ -41,10 +41,10 @@
       "index": "02 · 배경",
       "when": "1995 · 32세",
       "photo": null,
-      "title": "팔리지 않은 휴대 기기 뒤\n마이크로소프트에 팔린 회사",
+      "title": "아무도 사지 않은\n첫 휴대 기기 운영체제",
       "body": [
-        "1992년 Apple에서 갈라져 나온 <General Magic>에서 휴대용 기기 운영체제 Magic Cap을 만들었지만 팔리지 않았다.",
-        "이어 TV로 인터넷을 보는 <WebTV>에서 일했고, 회사는 1997년 Microsoft에 팔렸다.",
+        "그는 Apple에서 갈라져 나온 <General Magic>에 1992년 들어가 휴대용 기기 운영체제 Magic Cap을 만들었지만, 이 운영체제를 넣은 기기는 거의 팔리지 않았다.",
+        "이어 스티브 펄먼(WebTV 창업자)의 회사 <WebTV>에서 일했고, 회사는 1997년 Microsoft에 팔렸다.",
         "휴대 기기 운영체제와 회사 매각을 모두 겪은 셈이었다."
       ],
       "photo_hint": "General Magic Magic Cap device (Motorola Envoy) 1994, or WebTV set-top box late 1990s",
@@ -58,8 +58,8 @@
       "title": "첫 회사에서 만든\n자판 폰 Sidekick",
       "body": [
         "1999년 동료들과 <Danger>를 세우고 CEO를 맡았다.",
-        "인터넷·메시지를 쓸 수 있는 휴대폰 Hiptop을 만들었고, 통신사 T-Mobile이 Sidekick이라는 이름으로 팔아 젊은 층에 인기를 끌었다.",
-        "출시 직후 CEO 자리를 다른 사람에게 넘겼고, 2004년 초 회사를 떠났다."
+        "인터넷·메시지를 쓸 수 있는 휴대폰 Hiptop을 만들었고, 통신사 T-Mobile이 Sidekick이라는 이름으로 팔아 열성 팬이 생긴 폰이 됐다.",
+        "그는 2004년 초 Danger를 떠났다."
       ],
       "photo_hint": "T-Mobile Sidekick (Danger Hiptop) phone, 2002-2004",
       "value": "Android 설립 전",
@@ -71,9 +71,9 @@
       "photo": null,
       "title": "디지털카메라 운영체제로\nAndroid를 세우다",
       "body": [
-        "2003년 10월 크리스 화이트와 팔로알토에 <Android>를 세웠고, 리치 마이너·닉 시어스가 합류했다.",
-        "처음 계획은 사진을 저장·공유하는 디지털카메라용 운영체제였다.",
-        "하지만 투자자들을 설득하지 못했다."
+        "2003년 10월 WebTV 디자이너 출신 크리스 화이트와 팔로알토에 <Android>를 세웠고, 통신사 임원 출신 리치 마이너(Orange)·닉 시어스(T-Mobile)가 합류했다.",
+        "처음 계획은 카메라로 찍은 사진을 컴퓨터와 인터넷 저장소로 보내는 디지털카메라용 운영체제였다.",
+        "2004년 4월 벤처 투자자들에게 이 계획을 발표했지만 투자를 받지 못했다."
       ],
       "photo_hint": "Andy Rubin around 2003-2005, or early Android Inc. team photo (crop others if unclear)",
       "value": "회사 가치 약 100만 달러(추정)",
@@ -85,9 +85,10 @@
       "photo": null,
       "title": "디지털카메라에서\n휴대폰 운영체제로",
       "body": [
-        "2004년 4월 닉 시어스의 제안으로 목표를 휴대폰 운영체제로 바꿨다.",
-        "당시 휴대폰 운영체제는 Nokia의 Symbian과 Microsoft의 Windows Mobile이 이끌었다.",
-        "투자금이 떨어져 사무실에서 쫓겨날 처지가 되자, WebTV 시절 상사 스티브 펄먼이 현금 1만 달러를 가져다줬다."
+        "디지털카메라는 이미 흔해져 시장 성장이 느려지고 있었다.",
+        "2004년 닉 시어스의 제안으로 목표를 휴대폰 운영체제로 바꿨고, 5개월 뒤 투자 발표 자료의 제목은 '오픈소스 휴대폰 솔루션'이 됐다.",
+        "이 무렵 돈이 바닥나 가던 회사에 WebTV 시절 상사 스티브 펄먼이 현금 1만 달러를 봉투에 담아 가져다줬다.",
+        "펄먼은 지분을 받지 않았고 '그 일을 믿었고 앤디를 돕고 싶었다'고 말했다."
       ],
       "photo_hint": "1) Andy Rubin with Android prototype or with Android co-founders (2004) / 2) mid-2000s feature phones (Symbian, Windows Mobile) / 3) Andy Rubin 2004",
       "value": "회사 가치 약 500만 달러(추정)",
@@ -97,26 +98,26 @@
       "index": "06 · 매각",
       "when": "2005 · 42세",
       "photo": null,
-      "title": "삼성에 거절당하고\n구글에 5천만 달러에 팔다",
+      "title": "5천만 달러에\n구글로 간 안드로이드",
       "title_size": 70,
       "body": [
-        "2005년 한국에서 Samsung 경영진에게 회사를 소개했지만 받아들여지지 않았다.",
-        "이어 래리 페이지에게 연 7억 대가 팔리는 휴대폰 시장이 컴퓨터 시장의 3배가 넘는다고 설명했다(래리 페이지·세르게이 브린 · Google 편).",
-        "Google은 2005년 약 5천만 달러에 회사를 샀고, 그는 Google 안에서 Android를 계속 이끌었다."
+        "2004년 말 서울에서 Samsung 경영진에게 Android를 소개했지만, 루빈은 '회의실에서 비웃음을 사며 쫓겨났다'고 돌아봤다.",
+        "Google 공동 창업자 래리 페이지에게는 연 7억 대가 팔리는 휴대폰 시장이 컴퓨터 시장의 3배가 넘는다고 설명했다(래리 페이지·세르게이 브린 · Google 편).",
+        "Google은 2005년 8월 약 5천만 달러에 회사를 샀고, 그는 Google 안에서 Android를 계속 이끌었다."
       ],
       "photo_hint": "Andy Rubin at Google around 2007, or Google Mountain View campus mid-2000s",
       "value": "회사 가치 약 5,000만 달러(매각가)",
-      "photo_note": "2005년 Android를 사들인 Google 본사(Googleplex)"
+      "photo_note": "2005년 Android를 사들인 Google의 본사(Googleplex)"
     },
     {
       "index": "07 · 경쟁",
       "when": "2007 · 44세",
       "photo": null,
-      "title": "아이폰이 나오자\n자판 폰 설계를 다시 하다",
+      "title": "아이폰을 보고\n자판 시제품을 접다",
       "body": [
-        "Android의 첫 시제품은 BlackBerry처럼 물리 자판이 달린 휴대폰이었다.",
-        "2007년 1월 Apple이 터치스크린 iPhone을 공개하자, 이를 접고 터치스크린 중심으로 설계를 바꿨다(스티브 잡스 · Apple 편).",
-        "11월 휴대폰 제조사·통신사 등과 함께 Android를 공동 플랫폼으로 쓰는 'Open Handset Alliance'를 발표했다."
+        "Android의 첫 시제품 'Sooner'는 BlackBerry처럼 물리 자판이 달린 휴대폰이었다.",
+        "2007년 1월 Apple이 터치스크린 iPhone을 공개한 것을 보고, 루빈은 자판 중심 설계를 접고 터치스크린 중심으로 다시 설계하기로 했다(스티브 잡스 · Apple 편).",
+        "그해 11월 휴대폰 제조사·통신사 등과 함께 Android를 공동 플랫폼으로 쓰는 'Open Handset Alliance'를 발표했다."
       ],
       "photo_hint": "Open Handset Alliance announcement November 2007, or Android early prototype 'Sooner' phone",
       "value": "Google 인수 후(별도 가치 없음)",
@@ -130,7 +131,7 @@
       "body": [
         "Android는 소스 코드를 공개하고 제조사에 사용료를 받지 않았다.",
         "자체 운영체제를 만들 여력이 없던 제조사들이 돈을 내지 않고 스마트폰을 만들 수 있게 됐다.",
-        "2008년 9월 첫 Android 폰 HTC Dream(T-Mobile G1)이 나왔고, Google은 폰마다 들어간 검색과 앱 장터로 이용자를 얻었다."
+        "2008년 9월 대만 제조사 HTC가 만든 첫 Android 폰 HTC Dream(T-Mobile G1)이 나왔고, Google은 폰마다 들어간 검색과 앱 장터로 이용자를 얻었다."
       ],
       "photo_hint": "HTC Dream / T-Mobile G1 launch event, September 2008",
       "value": "Google 인수 후(별도 가치 없음)",
@@ -144,7 +145,7 @@
       "body": [
         "2011년 Android는 세계에서 가장 많이 쓰는 스마트폰 운영체제가 됐다.",
         "2013년 3월까지 7억 5천만 대가 넘는 기기에서 켜졌고, 앱 장터 Google Play에서 250억 개의 앱이 내려받아졌다.",
-        "Samsung이 거절했던 회사의 운영체제로 Samsung의 Galaxy 폰도 만들어졌다."
+        "루빈은 한 제조사에 기대지 않고 여러 제조사가 같은 Android로 각자 폰을 내게 했고, Samsung이 거절했던 회사의 운영체제로 Samsung의 Galaxy 폰도 만들어졌다."
       ],
       "photo_hint": "Andy Rubin on stage with Android phones, 2011-2012, or Samsung Galaxy S running Android",
       "value": "Google 인수 후(별도 가치 없음)",
@@ -157,19 +158,18 @@
       "photo": null,
       "title": "Android를 넘기고\n구글을 떠나다",
       "body": [
-        "2013년 3월 Android를 순다르 피차이에게 넘기고 로봇 사업으로 옮겼으며, 2014년 10월 Google을 떠났다.",
-        "2018년 NYT는 사내 성추행 조사 뒤 9천만 달러 퇴직 보상을 받았다고 보도했고, 그는 부인했다."
+        "2013년 3월 Android를 순다르 피차이(Chrome·앱 담당 수석부사장)에게 넘기고 로봇 사업을 맡았다. 2014년 10월 Google을 떠났고, 2015년 투자회사 <Playground Global>을 세웠다."
       ],
       "photo_hint": "1) Andy Rubin with Android robot / Android phones at Google event (2013) / 2) Android logo and phones 2013 / 3) Andy Rubin 2013-2014",
       "stats": [
         {
-          "cap": "떠날 때 Android 기기 수 (2013년 3월)",
-          "num": "약 7.5",
-          "unit": "억 대"
+          "cap": "떠날 때 회사 가치 (Android가 속한 Google 시가총액, 2013년 3월)",
+          "num": "약 2,700",
+          "unit": "억 달러"
         },
         {
-          "cap": "Android 창업부터 떠날 때까지",
-          "num": "약 10",
+          "cap": "Android 창업(2003년 10월)부터 넘길 때(2013년 3월)까지",
+          "num": "약 9.5",
           "unit": "년"
         }
       ],
@@ -181,14 +181,14 @@
       "photo": null,
       "title": "공짜 운영체제가 만든\n스마트폰 표준",
       "points": [
-        "카메라를 버리고 휴대폰으로 바꾼 빠른 전환",
-        "구글에 팔아 더 크게 키운 판단",
-        "운영체제를 무료로 풀어 제조사를 끌어들인 전략"
+        "투자자가 외면한 카메라 계획을 접고 휴대폰으로 바꾼 2004년의 전환",
+        "iPhone을 보고 자판 시제품을 접은 2007년의 결단",
+        "사용료 0원으로 기기 7억 5천만 대에 깔린 운영체제"
       ],
       "button": "지금 팔로우 →",
       "photo_hint": "Andy Rubin portrait (person photo for the closing slide)",
       "photo_note": "2010년대 Google 본사(Googleplex) 마당에 있던 Android 버전별 조형물(도넛·진저브레드·킷캣 등)"
     }
   ],
-  "caption": "Samsung이 거절한 디지털카메라 운영체제 회사.\n8년 뒤, 그 운영체제가 기기 7억 5천만 대에서 켜졌습니다.\n\n2003년, 앤디 루빈은 디지털카메라 운영체제 회사 Android를 세웠습니다.\n2004년, 투자자를 설득하지 못해 휴대폰 운영체제로 방향을 바꿨습니다.\n\n2005년, Samsung에 거절당한 뒤 Google에 약 5천만 달러에 팔렸습니다.\n\n2007년, iPhone이 나오자 자판 폰 설계를 접고 터치스크린으로 다시 설계했습니다.\n2008년, 첫 Android 폰 T-Mobile G1. 운영체제는 제조사에 무료로 풀었습니다.\n\n2013년 3월, 기기 7억 5천만 대. 그는 Android를 넘기고 로봇 사업으로 옮겼습니다.\n\n첫 스마트폰은 Android였나요, iPhone이었나요?\n댓글로 알려 주세요.\n\n🔗 검색 시리즈. Android를 산 Google 이야기는 래리 페이지·세르게이 브린 · Google 편, 설계를 바꾸게 한 iPhone 이야기는 스티브 잡스 · Apple 편에서 볼 수 있습니다.\n\n#기업집중탐구 #검색시리즈 #앤디루빈 #안드로이드 #Android #구글 #스마트폰 #창업 #창업스토리 #스타트업 #자기계발"
+  "caption": "Samsung이 거절한 휴대폰 운영체제 회사.\n8년 뒤, 그 운영체제가 기기 7억 5천만 대에서 켜졌습니다.\n\n2003년, 앤디 루빈은 디지털카메라 운영체제 회사 Android를 세웠습니다.\n2004년, 투자자를 설득하지 못해 휴대폰 운영체제로 방향을 바꿨습니다. 그해 말 Samsung은 이 회사를 비웃었습니다.\n\n2005년, Google에 약 5천만 달러에 팔렸습니다.\n\n2007년, iPhone이 나오자 자판 폰 설계를 접고 터치스크린으로 다시 설계했습니다.\n2008년, 첫 Android 폰 T-Mobile G1. 운영체제는 제조사에 무료로 풀었습니다.\n\n2013년 3월, 기기 7억 5천만 대. 그는 Android를 넘기고 로봇 사업으로 옮겼습니다.\n\n첫 스마트폰은 Android였나요, iPhone이었나요?\n댓글로 알려 주세요.\n\n🔗 검색 시리즈. Android를 산 Google 이야기는 래리 페이지·세르게이 브린 · Google 편, 설계를 바꾸게 한 iPhone 이야기는 스티브 잡스 · Apple 편에서 볼 수 있습니다.\n\n#기업집중탐구 #검색시리즈 #앤디루빈 #안드로이드 #Android #구글 #스마트폰 #창업 #창업스토리 #스타트업 #자기계발"
 }
