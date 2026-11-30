@@ -96,32 +96,44 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;
 .sl .edf{position:absolute;pointer-events:auto;cursor:move;outline:calc(2px / var(--k,1)) solid var(--star)}
 .sl .hd{position:absolute;width:calc(16px / var(--k,1));height:calc(16px / var(--k,1));margin:calc(-8px / var(--k,1)) 0 0 calc(-8px / var(--k,1));
   background:#fff;border:calc(1.5px / var(--k,1)) solid var(--star);border-radius:50%;pointer-events:auto}
-.sl .edf.crop{outline-color:#fff}
-.sl .edf.crop .hd{background:#111;border-color:#fff;border-radius:2px}
+.sl .hd[data-h="n"],.sl .hd[data-h="s"]{width:calc(34px / var(--k,1));height:calc(9px / var(--k,1));margin:calc(-4.5px / var(--k,1)) 0 0 calc(-17px / var(--k,1));background:#111;border-color:#fff;border-radius:calc(3px / var(--k,1))}
+.sl .hd[data-h="e"],.sl .hd[data-h="w"]{width:calc(9px / var(--k,1));height:calc(34px / var(--k,1));margin:calc(-17px / var(--k,1)) 0 0 calc(-4.5px / var(--k,1));background:#111;border-color:#fff;border-radius:calc(3px / var(--k,1))}
 .tools{position:relative;z-index:6;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:12px;width:100%}
 .tools .pill{padding:9px 16px}
 .lcol{display:flex;flex-direction:column;align-items:center;min-width:0}
 .sl{position:absolute;left:0;top:0;width:1080px;height:1350px;transform-origin:0 0;color:#fff;
   font-family:"CF Render","Noto Sans KR",sans-serif;font-weight:400;line-height:normal;letter-spacing:normal;word-break:keep-all;text-align:left;pointer-events:none}
 /* 장 보기: 왼쪽 사진(누른 곳에 핀), 오른쪽 의견 목록 */
-.viewer{position:fixed;inset:0;z-index:30;background:rgba(5,4,3,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:auto;
-  padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.vin{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:start}
+/* 장 보기 = 메인 위에 뜬 창. 바깥 여백(어두운 테두리)을 누르면 닫힘 */
+.viewer{position:fixed;inset:0;z-index:30;background:rgba(5,4,3,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;cursor:zoom-out;
+  padding:calc(28px + env(safe-area-inset-top,0px)) max(28px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(28px,env(safe-area-inset-left,0px))}
+.vin{cursor:default;width:100%;max-width:1240px;max-height:100%;overflow:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start;
+  background:linear-gradient(180deg,rgba(28,24,21,.97),rgba(16,14,12,.97));border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+@media (max-width:600px){.viewer{padding:12px}.vin{padding:14px;border-radius:20px}}
 @media (max-width:820px){.vin{grid-template-columns:minmax(0,1fr)}}
-.stage{position:relative;border-radius:18px;overflow:hidden;cursor:crosshair;border:1px solid var(--line);width:min(100%,620px,calc((100dvh - 120px) * .8));justify-self:center}
+.stage{position:relative;border-radius:18px;overflow:hidden;cursor:crosshair;border:1px solid var(--line);width:min(100%,620px,calc((100dvh - 190px) * .8));justify-self:center}
 .stage img{width:100%;display:block;user-select:none;-webkit-user-drag:none}
 .pinm{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:500;color:#1a0f05;
   background:var(--pin);box-shadow:0 0 0 4px rgba(255,179,71,.28),0 4px 14px rgba(0,0,0,.5);border:0;cursor:pointer;font-family:inherit}
 .pinm.new{background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.25)}
 .pinm.hl{transform:scale(1.25)}
-.side{position:relative;z-index:6;display:flex;flex-direction:column;gap:14px;min-width:0}
+.side{position:relative;z-index:6;display:flex;flex-direction:column;gap:14px;min-width:0;background:#171412;box-shadow:0 0 0 12px #171412;border-radius:4px}
 .side .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .side .top .pill{padding:10px 16px}
 .nav{font-size:16px!important;padding:8px 14px!important;letter-spacing:0!important}
 .stt{display:flex;flex-direction:column;gap:8px}
 .stt textarea{min-height:84px;font-size:15px}
 .stt .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.side .top h4{margin:0;font-weight:300;font-size:20px;letter-spacing:-.02em;flex:1;min-width:6em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side .top h4{margin:0;font-weight:300;font-size:20px;letter-spacing:-.02em;flex:1;min-width:6em;white-space:nowrap;overflow:hidden}
+.side .top h4 span{display:inline-block}
+/* 전광판: 제목이 칸보다 길면 왼쪽으로 흘러가며 끝까지 보여 줌 */
+@media (prefers-reduced-motion:no-preference){.side .top h4.mq span{animation:mq var(--t,6s) ease-in-out infinite alternate}}
+@keyframes mq{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(var(--d,0px))}}
+.stt input{font:inherit;font-size:15px;font-weight:400;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--fg);width:100%}
+.stt input:focus{outline:none;border-color:var(--line2)}
+.stt .body{min-height:150px}
+.stt .fl{font-size:11px;letter-spacing:.06em;color:var(--mute);margin-top:4px}
+.uprow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .vform{display:flex;flex-direction:column;gap:10px}
 textarea{font:inherit;font-size:16px;font-weight:400;min-height:96px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--fg);resize:vertical;width:100%}
 textarea:focus{outline:none;border-color:var(--line2)}
@@ -151,22 +163,22 @@ __RENDERCSS__
     <div class="lcol">
       <div class="stage" id="stage"><img id="v-img" alt=""></div>
       <div class="tools" id="e-bar" hidden>
-        <button class="pill" id="e-crop" type="button" aria-pressed="false">자르기</button>
+        <button class="pill" id="e-undo" type="button" aria-label="되돌리기">↶ 되돌리기</button>
+        <button class="pill" id="e-redo" type="button" aria-label="다시 하기">↷ 다시 하기</button>
         <button class="pill" id="e-out" type="button" aria-label="축소">−</button>
         <button class="pill" id="e-in" type="button" aria-label="확대">+</button>
-        <button class="pill" id="e-reset" type="button">원래대로</button>
         <button class="pill warm" id="e-save" type="button">저장</button>
         <button class="pill" id="e-cancel" type="button">취소</button>
       </div>
+      <span class="note" id="e-help" hidden>꼭짓점 = 크기, 변 가운데 = 자르기, 안쪽 끌기 = 이동, Alt(Option) 끌기 = 틀은 두고 사진만 이동</span>
       <span class="state" id="e-status" role="status"></span>
     </div>
     <div class="side">
       <div class="top">
         <button class="pill nav" id="v-prev" type="button" aria-label="이전 장">‹</button>
-        <h4 id="v-title"></h4>
+        <h4 id="v-title"><span id="v-title-t"></span></h4>
         <button class="pill nav" id="v-next" type="button" aria-label="다음 장">›</button>
         <button class="pill" id="e-on" type="button">배경 사진 선택</button>
-        <button class="pill" id="v-close" type="button">닫기</button>
       </div>
       <div class="stt" id="v-stt"></div>
       <div class="note" id="v-hint">사진에서 의견을 달 곳을 누르세요.</div>
@@ -190,7 +202,7 @@ __RENDERCSS__
 const DATA = JSON.parse(document.getElementById("data").textContent);
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-let db = null, notes = [], titleState = {}, decisions = {}, frames = {}, stitles = {}, drafts = {}, ed = null, cur = null, pending = null, hl = null, editing = null;
+let db = null, notes = [], titleState = {}, decisions = {}, frames = {}, stitles = {}, drafts = {}, uploads = {}, armed = null, ed = null, cur = null, pending = null, hl = null, editing = null;
 
 /* 표지 제목 목록: db titles/<stem> = {items:[{id,text,src:"rec"|"own"}], sel}. 없으면 추천 5개로 시작. 렌더 때 sel 제목을 씀 */
 const tItems = ep => (titleState[ep.stem] && titleState[ep.stem].items) || ep.titles.map((t, k) => ({ id: "r" + (k + 1), text: t, src: "rec" }));
@@ -224,8 +236,17 @@ function fade(b, f) {
 /* 장 제목: 표지 = 고른 제목, 나머지 = 저장한 장 제목(stitles) → 없으면 원고 그대로. 입력 중이면 그 글자(drafts) */
 const skey = (ep, s) => fkey(ep, s);
 const toLines = t => (t || "").replace(/\s+\/\s+/g, "\n");
-const slideTitle = (ep, s) => s.n === 1 ? toLines(tSelText(ep)) : drafts[skey(ep, s)] != null ? drafts[skey(ep, s)] : stitles[skey(ep, s)] ? stitles[skey(ep, s)].text : (s.title_raw || "");
-const titleChanged = (ep, s) => s.n !== 1 && (drafts[skey(ep, s)] != null || !!stitles[skey(ep, s)]);
+/* 장 글자: 장 이름(index)·장 제목(text)·본문(body). 입력 중(drafts) → 저장한 것(stitles) → 원고 그대로 */
+const RAW = { text: "title_raw", body: "body_raw", index: "index_raw" };
+const fieldVal = (ep, s, k) => { const d = drafts[skey(ep, s)], t = stitles[skey(ep, s)]; return d && d[k] != null ? d[k] : t && t[k] != null ? t[k] : (s[RAW[k]] || ""); };
+const slideTitle = (ep, s) => s.n === 1 ? toLines(tSelText(ep)) : fieldVal(ep, s, "text");
+const titleChanged = (ep, s) => s.n !== 1 && (!!drafts[skey(ep, s)] || !!stitles[skey(ep, s)]);
+const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function bodyHtml(t) {   // render.py lines()와 같은 규칙: 30자 넘는 줄이 있으면 이어 붙여 자연 줄바꿈, 아니면 줄마다 끊음
+  const xs = t.split("\n").map(x => x.trim()).filter(Boolean);
+  if (xs.some(x => x.length > 30)) return xs.map(esc).join(" ").replace(/&lt;([^&]{1,30})&gt;/g, '<span style="white-space:nowrap">&lt;$1&gt;</span>');
+  return xs.map(esc).join("<br>");
+}
 function compose(ep, s, f, editing) {
   const box = el("div", "live"), L = s.layer;
   const sl = el("div", "sl " + L.cls.split(/\s+/).filter(c => c && c !== "s").join(" ")); sl.style.setProperty("--a", ep.accent);
@@ -236,21 +257,29 @@ function compose(ep, s, f, editing) {
   sl.append(clip);
   const fg = el("img", "fgl"); fg.src = s.fg; fg.alt = ""; sl.append(fg);
   if (L.shade) { const m = el("div", L.shade); m.style.display = "none"; sl.append(m); }   // 렌더의 '.shade.on ~ .txt' 글자 그림자 규칙이 그대로 걸리게
-  if (L.txt) { const t = el("div"); t.innerHTML = L.txt; const h1 = t.querySelector("h1"); if (h1 && !h1.querySelector("img")) h1.textContent = slideTitle(ep, s); sl.append(...t.childNodes); }
+  if (L.idx) { const t = el("div"); t.innerHTML = L.idx; sl.append(...t.childNodes); }
+  if (L.txt) { const t = el("div"); t.innerHTML = L.txt; sl.append(...t.childNodes); }
   let frame = null;
   if (editing) {
     frame = el("div", "edf"); frame.dataset.h = "move";
     for (const h of ["nw", "n", "ne", "e", "se", "s", "sw", "w"]) { const d = el("span", "hd"); d.dataset.h = h; frame.append(d); }
     sl.append(frame);
   }
-  box._title = () => { const h1 = sl.querySelector(".txt h1"); if (h1 && !h1.querySelector("img")) h1.textContent = slideTitle(ep, s); };
-  box._update = (f, crop) => {
+  box._title = () => {
+    const h1 = sl.querySelector(".txt h1"); if (h1 && !h1.querySelector("img")) h1.textContent = slideTitle(ep, s);
+    if (s.n === 1) return;
+    const ix = sl.querySelector(".idx"); if (ix && s.index_raw != null) ix.textContent = fieldVal(ep, s, "index");
+    if (s.body_kind === "p") { const pp = sl.querySelector(".txt p"); if (pp) pp.innerHTML = bodyHtml(fieldVal(ep, s, "body")); }
+    if (s.body_kind === "points") { const txt = sl.querySelector(".txt"), old = txt.querySelectorAll(".pt"); if (old.length) { const at = old[0]; fieldVal(ep, s, "body").split("\n").map(x => x.trim()).filter(Boolean).forEach(x => at.before(el("div", "pt", x))); old.forEach(o => o.remove()); } }
+  };
+  box._title();
+  box._update = f => {
     if (!pb) return; const F = full(f); pb._set(f, F); fade(pb, f);
-    if (ghost) ghost._set(crop ? F : f, F);
-    if (frame) { place(frame, f); frame.classList.toggle("crop", !!crop);
+    if (ghost) ghost._set(F, F);
+    if (frame) { place(frame, f);
       frame.querySelectorAll(".hd").forEach(d => { const h = d.dataset.h; d.style.left = h.includes("w") ? "0" : h.includes("e") ? "100%" : "50%"; d.style.top = h.includes("n") ? "0" : h.includes("s") ? "100%" : "50%"; d.style.cursor = h + "-resize"; }); }
   };
-  if (f) box._update(f, false);
+  if (f) box._update(f);
   box.append(sl); ro.observe(box);
   return box;
 }
@@ -274,6 +303,15 @@ function renderEps() {
     const head = el("div", "ephead");
     head.append(el("h2", null, ep.name), el("span", "co", ep.company), el("span", "cnt", `${ep.slides.length}장`));
     sec.append(lab, head);
+    /* 올리기: 게시 장 수(홍보 장 포함) 10장 이하 = Metricool, 넘으면 Aside. 두 번 눌러야 요청됨(되돌릴 수 없는 게시라서) */
+    const up = el("div", "uprow"), method = ep.count <= 10 ? "metricool" : "aside", u = uploads[ep.stem];
+    const ub = el("button", "pill warm", method === "metricool" ? "Metricool로 올리기" : "Aside로 올리기"); ub.type = "button";
+    const us = el("span", "state"); us.setAttribute("role", "status");
+    if (u && u.done) { ub.disabled = true; us.textContent = "올라갔어요"; us.className = "state ok"; }
+    else if (u) { ub.disabled = true; us.textContent = method === "metricool" ? "요청됨. 지금 편집한 그대로 렌더해서 Metricool로 올려요" : "요청됨. 지금 편집한 그대로 렌더해 대기열 맨 앞에 넣어요. 그다음 맥북 Aside에 게시 프롬프트를 넣으면 올라가요"; us.className = "state ok"; }
+    else if (armed === ep.stem) { ub.textContent = "한 번 더 누르면 올려요"; ub.addEventListener("click", () => requestUpload(ep, method)); us.textContent = `${ep.count}장 (홍보 장 포함)`; }
+    else { ub.addEventListener("click", () => { armed = ep.stem; renderEps(); setTimeout(() => { if (armed === ep.stem) { armed = null; renderEps(); } }, 6000); }); us.textContent = `${ep.count}장 (홍보 장 포함)`; }
+    up.append(ub, us); sec.append(up);
 
     const tp = el("div", "panel tpanel");
     const tl = el("div", "lbl"); tl.append(el("span", "g", "◇"), el("span", null, "표지 제목"));
@@ -321,7 +359,7 @@ function renderEps() {
       if (live(ep, s)) c.append(compose(ep, s, frameOf(ep, s)));
       else { const img = el("img"); img.src = s.src; img.alt = `${s.label} ${s.title}`; img.loading = "lazy"; c.append(img); }
       const n = slideNotes(ep.stem, s.n).length;
-      const tags = [n ? `의견 ${n}` : "", frames[fkey(ep, s)] ? "사진 수정" : "", stitles[skey(ep, s)] ? "제목 수정" : ""].filter(Boolean);
+      const tags = [n ? `의견 ${n}` : "", frames[fkey(ep, s)] ? "사진 수정" : "", stitles[skey(ep, s)] ? "글 수정" : ""].filter(Boolean);
       if (tags.length) c.append(el("span", "badge", tags.join(" · ")));
       const cap = el("div", "cap"); cap.append(el("b", null, s.label), el("span", null, slideTitle(ep, s).replace(/\n/g, " / "))); c.append(cap);
       c.addEventListener("click", () => openViewer(ep, s));
@@ -369,7 +407,7 @@ function renderBottom() {
 function openViewer(ep, s) {
   cur = { ep, s }; pending = null; hl = null; ed = null; $("#e-status").textContent = "";
   setStage(); renderStt();
-  $("#v-title").textContent = `${ep.name} · ${s.label}`;
+  setMarquee(`${ep.name} · ${s.label}`);
   const k = ep.slides.indexOf(s); $("#v-prev").disabled = k <= 0; $("#v-next").disabled = k >= ep.slides.length - 1;
   $("#v-status").textContent = "";
   $("#viewer").hidden = false; document.body.style.overflow = "hidden";
@@ -378,14 +416,17 @@ function openViewer(ep, s) {
 function setStage() {
   const { ep, s } = cur, st = $("#stage"), old = st.querySelector(".live"); if (old) { ro.unobserve(old); old.remove(); }
   st.classList.toggle("editing", !!ed);
-  if (ed) { $("#v-img").hidden = true; ed.box = compose(ep, s, ed.f, true); st.prepend(ed.box); ed.box._update(ed.f, ed.crop); }
+  if (ed) { $("#v-img").hidden = true; ed.box = compose(ep, s, ed.f, true); st.prepend(ed.box); }
   else if (live(ep, s)) { $("#v-img").hidden = true; st.prepend(compose(ep, s, frameOf(ep, s))); }
   else { $("#v-img").hidden = false; $("#v-img").src = s.src; $("#v-img").alt = `${s.label} ${s.title}`; }
-  $("#e-on").hidden = !s.photo || !s.layer; $("#e-on").setAttribute("aria-pressed", ed ? "true" : "false"); $("#e-bar").hidden = !ed;
-  $("#e-crop").setAttribute("aria-pressed", ed && ed.crop ? "true" : "false");
+  $("#e-on").hidden = !s.photo || !s.layer; $("#e-on").setAttribute("aria-pressed", ed ? "true" : "false"); $("#e-bar").hidden = !ed; $("#e-help").hidden = !ed;
 }
 
 /* 사진 편집: 안쪽 끌기 = 이동(자르기 땐 상자 안에서 사진만 이동), 손잡이 = 비율 유지 확대·축소(자르기 땐 그 변을 잘라 냄) */
+function setMarquee(t) {
+  const h = $("#v-title"), sp = $("#v-title-t"); sp.textContent = t; h.classList.remove("mq");
+  requestAnimationFrame(() => { const d = sp.scrollWidth - h.clientWidth; if (d > 2) { h.style.setProperty("--d", -d - 8 + "px"); h.style.setProperty("--t", Math.max(3, d / 30) + "s"); h.classList.add("mq"); } });
+}
 function go(d) { if (!cur) return; const sl = cur.ep.slides, k = sl.indexOf(cur.s) + d; if (k >= 0 && k < sl.length) openViewer(cur.ep, sl[k]); }
 $("#v-prev").addEventListener("click", () => go(-1)); $("#v-next").addEventListener("click", () => go(1));
 
@@ -407,70 +448,85 @@ function renderStt() {
     });
     box.append(list); return;
   }
-  const lab = el("label", "lbl"); lab.htmlFor = "v-stt-text"; lab.append(el("span", "g", "◇"), el("span", null, "장 제목"));
-  const ta = el("textarea"); ta.id = "v-stt-text"; ta.value = slideTitle(ep, s); ta.rows = 2;
-  const row = el("div", "row"), rs = el("button", "pill", "원래대로"), st = el("span", "state"); rs.type = "button"; st.setAttribute("role", "status");
-  const key = skey(ep, s);
+  const key = skey(ep, s), st = el("span", "state"); st.setAttribute("role", "status");
+  const fields = [["index", "장 이름", "input"], ["text", "장 제목", "textarea"], ["body", s.body_kind === "points" ? "본문 (줄마다 한 항목)" : "본문", "textarea"]].filter(([k]) => s[RAW[k]] != null && (k !== "body" || s.body_kind));
   const changed = () => {
-    drafts[key] = ta.value; const b = $("#stage .live");
-    if (b && b._title && !ed) b._title(); else if (!ed) setStage(); else if (ed.box) ed.box._title();
-    clearTimeout(sttTimer); st.textContent = ""; sttTimer = setTimeout(() => saveStitle(ep, s, ta.value, st), 700);
+    const b = $("#stage .live");
+    if (ed && ed.box) ed.box._title(); else if (b && b._title) b._title(); else setStage();
+    clearTimeout(sttTimer); st.textContent = ""; sttTimer = setTimeout(() => saveStitle(ep, s, st), 700);
   };
-  ta.addEventListener("input", changed);
-  rs.addEventListener("click", () => { ta.value = s.title_raw || ""; changed(); });
-  row.append(rs, st); box.append(lab, ta, row);
+  for (const [k, label, tag] of fields) {
+    const id = "v-stt-" + k, lab = el("label", "fl", label); lab.htmlFor = id;
+    const inp = el(tag, tag === "textarea" && k === "body" ? "body" : null); inp.id = id; inp.value = fieldVal(ep, s, k); if (tag === "textarea" && k === "text") inp.rows = 2;
+    inp.addEventListener("input", () => { (drafts[key] = drafts[key] || {})[k] = inp.value; changed(); });
+    box.append(lab, inp);
+  }
+  const row = el("div", "row"), rs = el("button", "pill", "원고대로"); rs.type = "button";
+  rs.addEventListener("click", () => { drafts[key] = {}; for (const [k] of fields) { drafts[key][k] = s[RAW[k]] || ""; const i = document.getElementById("v-stt-" + k); if (i) i.value = drafts[key][k]; } changed(); });
+  row.append(rs, st); box.append(row);
 }
-async function saveStitle(ep, s, text, st) {
+async function requestUpload(ep, method) {
+  armed = null;
+  if (!db) { off(); renderEps(); return; }
+  const doc = { stem: ep.stem, method, count: ep.count, date: DATA.date, at: Date.now(), done: false };
+  try { await db.collection("uploads").doc(ep.stem).set(doc); uploads[ep.stem] = doc; } catch (e) { off("올리기 요청을 저장하지 못했어요. 잠시 뒤 다시 눌러 주세요."); }
+  renderEps();
+}
+async function saveStitle(ep, s, st) {
   const key = skey(ep, s);
   if (!db) { off(); return; }
-  const doc = { stem: ep.stem, slide: s.n, text, orig: s.title_raw || "", date: DATA.date, at: Date.now(), done: false };
-  try { await db.collection("stitles").doc(key).set(doc); stitles[key] = doc; if (drafts[key] === text) delete drafts[key]; if (st) { st.textContent = "저장됨"; st.className = "state ok"; } }
+  const snap = { ...(drafts[key] || {}) };
+  const doc = { stem: ep.stem, slide: s.n, text: fieldVal(ep, s, "text"), body: fieldVal(ep, s, "body"), index: fieldVal(ep, s, "index"),
+    orig: { text: s.title_raw || "", body: s.body_raw || "", index: s.index_raw || "" }, date: DATA.date, at: Date.now(), done: false };
+  try { await db.collection("stitles").doc(key).set(doc); stitles[key] = doc;
+    const d = drafts[key]; if (d && Object.keys(snap).every(k => d[k] === snap[k])) delete drafts[key];
+    if (st) { st.textContent = "저장됨"; st.className = "state ok"; } }
   catch (e) { if (st) { st.textContent = "저장하지 못했어요"; st.className = "state no"; } }
 }
 
-function startEdit() { if (ed) { stopEdit(); return; } if (!cur || !cur.s.photo) return; pending = null; ed = { f: frameOf(cur.ep, cur.s), crop: false }; $("#e-status").textContent = ""; setStage(); drawPins(); }
+function startEdit() { if (ed) { stopEdit(); return; } if (!cur || !cur.s.photo) return; pending = null; const f = frameOf(cur.ep, cur.s); ed = { f, hist: [{ ...f }], hi: 0 }; $("#e-status").textContent = ""; setStage(); drawPins(); undoState(); }
 function stopEdit() { ed = null; setStage(); drawPins(); }
+/* 되돌리기·다시 하기: 끌기 한 번, ± 한 번이 한 단계 */
+function commit() { if (!ed) return; const last = ed.hist[ed.hi]; if (JSON.stringify(last) === JSON.stringify(ed.f)) return; ed.hist = ed.hist.slice(0, ed.hi + 1); ed.hist.push({ ...ed.f }); ed.hi++; undoState(); }
+function undoState() { $("#e-undo").disabled = !ed || ed.hi <= 0; $("#e-redo").disabled = !ed || ed.hi >= ed.hist.length - 1; }
+function stepHist(d) { if (!ed) return; const k = ed.hi + d; if (k < 0 || k >= ed.hist.length) return; ed.hi = k; ed.f = { ...ed.hist[k] }; ed.box._update(ed.f); undoState(); }
 function zoom(r) {
-  if (!ed) return; const f = ed.f, F = full(f), cx = f.x + f.w / 2, cy = f.y + f.h / 2;
-  if (ed.crop) { const nF = { w: F.w * r, h: F.h * r, x: cx - (cx - F.x) * r, y: cy - (cy - F.y) * r };   // 자르기: 상자는 그대로, 사진만 확대·축소
-    if (nF.w < f.w || nF.h < f.h) return;
-    nF.x = Math.min(f.x, Math.max(f.x + f.w - nF.w, nF.x)); nF.y = Math.min(f.y, Math.max(f.y + f.h - nF.h, nF.y));
-    ed.f = fromFull(nF, f.x, f.y, f.w, f.h);
-  } else ed.f = { ...f, w: f.w * r, h: f.h * r, x: cx - f.w * r / 2, y: cy - f.h * r / 2 };
-  ed.box._update(ed.f, ed.crop);
+  if (!ed) return; const f = ed.f, cx = f.x + f.w / 2, cy = f.y + f.h / 2;
+  ed.f = { ...f, w: f.w * r, h: f.h * r, x: cx - f.w * r / 2, y: cy - f.h * r / 2 };
+  ed.box._update(ed.f); commit();
 }
+/* 손잡이: 꼭짓점 = 비율 유지 확대·축소, 변 가운데 = 그 변 자르기(잘린 부분은 흐리게 보임). 안쪽 끌기 = 이동, Alt(Option) 누르고 끌기 = 틀은 두고 사진만 이동 */
 let drag = null;
 $("#stage").addEventListener("pointerdown", e => {
-  if (!ed || e.pointerType !== "mouse" || e.button !== 0) return; const h = e.target.dataset && e.target.dataset.h; if (!h) return;   // 사진 조작은 마우스로만(터치·트랙패드 스크롤은 화면 이동)
+  if (!ed || e.pointerType !== "mouse" || e.button !== 0) return; const h = e.target.dataset && e.target.dataset.h; if (!h) return;   // 사진 조작은 마우스로만
   e.preventDefault(); e.stopPropagation(); e.target.setPointerCapture(e.pointerId);
-  drag = { h, x: e.clientX, y: e.clientY, f0: { ...ed.f }, k: ed.box.clientWidth / 1080 };
+  drag = { h, alt: e.altKey, x: e.clientX, y: e.clientY, f0: { ...ed.f }, k: ed.box.clientWidth / 1080 };
 });
 $("#stage").addEventListener("pointermove", e => {
   if (!drag || !ed) return;
   const dx = (e.clientX - drag.x) / drag.k, dy = (e.clientY - drag.y) / drag.k, f0 = drag.f0, h = drag.h, MIN = 40;
   const sx = h.includes("e") ? 1 : h.includes("w") ? -1 : 0, sy = h.includes("s") ? 1 : h.includes("n") ? -1 : 0;
   if (h === "move") {
-    if (ed.crop) { const F = full(f0), nF = { ...F, x: Math.min(f0.x, Math.max(f0.x + f0.w - F.w, F.x + dx)), y: Math.min(f0.y, Math.max(f0.y + f0.h - F.h, F.y + dy)) }; ed.f = fromFull(nF, f0.x, f0.y, f0.w, f0.h); }
+    if (drag.alt) { const F = full(f0), nF = { ...F, x: Math.min(f0.x, Math.max(f0.x + f0.w - F.w, F.x + dx)), y: Math.min(f0.y, Math.max(f0.y + f0.h - F.h, F.y + dy)) }; ed.f = fromFull(nF, f0.x, f0.y, f0.w, f0.h); }
     else ed.f = { ...f0, x: f0.x + dx, y: f0.y + dy };
-  } else if (ed.crop) {
+  } else if (h.length === 1) {   // 변 = 자르기
     const F = full(f0); let x = f0.x, y = f0.y, r = f0.x + f0.w, b = f0.y + f0.h;
     if (sx < 0) x = Math.min(r - MIN, Math.max(F.x, f0.x + dx)); if (sx > 0) r = Math.max(x + MIN, Math.min(F.x + F.w, r + dx));
     if (sy < 0) y = Math.min(b - MIN, Math.max(F.y, f0.y + dy)); if (sy > 0) b = Math.max(y + MIN, Math.min(F.y + F.h, b + dy));
     ed.f = fromFull(F, x, y, r - x, b - y);
-  } else {
+  } else {   // 꼭짓점 = 확대·축소
     const rw = (f0.w + sx * dx) / f0.w, rh = (f0.h + sy * dy) / f0.h;
-    const r = Math.max(MIN / Math.min(f0.w, f0.h), sx && sy ? (rw + rh) / 2 : sx ? rw : rh), w = f0.w * r, hh = f0.h * r;
-    ed.f = { ...f0, w, h: hh, x: sx > 0 ? f0.x : sx < 0 ? f0.x + f0.w - w : f0.x + (f0.w - w) / 2, y: sy > 0 ? f0.y : sy < 0 ? f0.y + f0.h - hh : f0.y + (f0.h - hh) / 2 };
+    const r = Math.max(MIN / Math.min(f0.w, f0.h), (rw + rh) / 2), w = f0.w * r, hh = f0.h * r;
+    ed.f = { ...f0, w, h: hh, x: sx > 0 ? f0.x : f0.x + f0.w - w, y: sy > 0 ? f0.y : f0.y + f0.h - hh };
   }
-  ed.box._update(ed.f, ed.crop);
+  ed.box._update(ed.f);
 });
-const endDrag = () => { drag = null; };
+const endDrag = () => { if (drag) { drag = null; commit(); } };
 $("#stage").addEventListener("pointerup", endDrag); $("#stage").addEventListener("pointercancel", endDrag);
 $("#e-on").addEventListener("click", startEdit);
 $("#e-cancel").addEventListener("click", stopEdit);
-$("#e-crop").addEventListener("click", () => { if (!ed) return; ed.crop = !ed.crop; $("#e-crop").setAttribute("aria-pressed", ed.crop ? "true" : "false"); ed.box._update(ed.f, ed.crop); });
+$("#e-undo").addEventListener("click", () => stepHist(-1)); $("#e-redo").addEventListener("click", () => stepHist(1));
 $("#e-in").addEventListener("click", () => zoom(1.1)); $("#e-out").addEventListener("click", () => zoom(1 / 1.1));
-$("#e-reset").addEventListener("click", () => { if (!ed) return; ed.f = { ...cur.s.frame0 }; ed.box._update(ed.f, ed.crop); });
 $("#e-save").addEventListener("click", async () => {
   if (!ed || !cur) return; const st = $("#e-status");
   if (!db) { off(); st.textContent = "저장이 꺼져 있어요"; st.className = "state no"; return; }
@@ -511,7 +567,10 @@ $("#stage").addEventListener("click", e => {
   hl = null; drawPins(); $("#v-text").focus({ preventScroll: true });
 });
 $("#v-cancel").addEventListener("click", () => { pending = null; $("#v-text").value = ""; drawPins(); });
-$("#v-close").addEventListener("click", closeViewer);
+/* 창 바깥(어두운 여백)을 누르면 닫힘. 창 안에서 시작한 끌기가 바깥에서 끝나도 닫히지 않게 누른 곳·뗀 곳 둘 다 바깥일 때만 */
+let downOut = false;
+$("#viewer").addEventListener("pointerdown", e => { downOut = e.target === $("#viewer"); });
+$("#viewer").addEventListener("click", e => { if (downOut && e.target === $("#viewer") && !drag) closeViewer(); downOut = false; });
 document.addEventListener("keydown", e => {
   if ($("#viewer").hidden) return;
   if (e.key === "Escape") { if (ed) stopEdit(); else closeViewer(); return; }
@@ -547,6 +606,7 @@ renderEps();
   db.collection("titles").onSnapshot(s => { s.docs.forEach(d => { if (stems.has(d.id)) titleState[d.id] = d.data(); }); renderEps(); }, () => {});
   db.collection("frames").onSnapshot(s => { frames = {}; s.docs.forEach(d => { const x = d.data(); if (x && stems.has(x.stem)) frames[d.id] = x; }); renderEps(); }, () => {});
   db.collection("stitles").onSnapshot(s => { stitles = {}; s.docs.forEach(d => { const x = d.data(); if (x && stems.has(x.stem)) stitles[d.id] = x; }); renderEps(); }, () => {});
+  db.collection("uploads").onSnapshot(s => { uploads = {}; s.docs.forEach(d => { const x = d.data(); if (x && stems.has(x.stem)) uploads[d.id] = x; }); renderEps(); }, () => {});
   db.collection("decisions").onSnapshot(s => { decisions = {}; s.docs.forEach(d => { decisions[d.id] = d.data(); }); renderBottom(); }, () => {});
 })();
 </script>

@@ -98,6 +98,11 @@ def build(stems):
             if d.get("fg") and lay["slides"].get(f"{i:02d}"):
                 d["layer"] = lay["slides"][f"{i:02d}"]
                 d["title_raw"] = s.get("title") or ""
+                b = s.get("points") if s.get("type") == "outro" else s.get("body")
+                if i > 1 and b:   # 본문: 마무리 = 줄마다 한 항목, 짧은 줄 본문 = 줄바꿈, 긴 문장 본문 = 한 덩어리(render lines()와 같은 기준)
+                    d["body_raw"] = "\n".join(b) if (s.get("type") == "outro" or not any(len(x) > 30 for x in b)) else " ".join(b)
+                    d["body_kind"] = "points" if s.get("type") == "outro" else "p"
+                d["index_raw"] = s.get("index") or ""
             slides.append(d)
         tf, wf = src / "titles.json", src / "warnings.txt"
         eps.append({
@@ -110,6 +115,7 @@ def build(stems):
             "fixed": json.loads((src / "fixed.json").read_text()) if (src / "fixed.json").exists() else [],
             "slides": slides,
             "accent": lay["accent"],
+            "count": len(ep["slides"]) + (0 if ep.get("no_promo") else 1),   # 게시 장 수(홍보 장 포함): 10장 이하 = Metricool, 넘으면 Aside
         })
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
     data = {"date": now.strftime("%m/%d"), "updated": now.strftime("%m/%d %H:%M"), "episodes": eps}
