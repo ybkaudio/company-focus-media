@@ -10,7 +10,7 @@
 그다음 이 스크립트 → out/preview/site/index.html + img/ → Artifact로 같은 file_path에 다시 게시(주소 고정).
 피드백은 페이지의 db 컬렉션 'feedback'(stem, slide, text, at). 10장 '코멘트할 때'대로 처리.
 """
-import json, sys, html, datetime, pathlib
+import re, shutil, json, sys, html, datetime, pathlib
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -32,23 +32,49 @@ def default_frame(s, iw, ih):
 def photo_layer(ep, s, i, stem, src):
     """사진 편집용: 원본 사진(줄임) + 사진 뺀 글자 층(render --preview의 fg/NN.png) + 시작 틀."""
     fg = src / "fg" / f"{i:02d}.png"
+    if not fg.exists():
+        return {}
     ph = s.get("photo") or ""
     pp = ROOT / "episodes" / ph if ph else None
     if not pp or not pp.exists():
         cand = ROOT / "episodes" / stem / "photos" / f"{i:02d}.jpg"
         pp = cand if cand.exists() else None
-    if not pp or not fg.exists():
-        return {}
-    (SITE / "img" / stem / "p").mkdir(parents=True, exist_ok=True)
     (SITE / "img" / stem / "fg").mkdir(parents=True, exist_ok=True)
-    im = Image.open(pp).convert("RGB")
-    iw, ih = im.size
-    im.thumbnail((1400, 1400))
-    im.save(SITE / "img" / stem / "p" / f"{i:02d}.jpg", quality=84, optimize=True)
     f = Image.open(fg)
     f.thumbnail((720, 900))
     f.save(SITE / "img" / stem / "fg" / f"{i:02d}.png", optimize=True)
-    return {"photo": f"img/{stem}/p/{i:02d}.jpg", "fg": f"img/{stem}/fg/{i:02d}.png", "frame0": default_frame(s, iw, ih)}
+    d = {"fg": f"img/{stem}/fg/{i:02d}.png"}
+    if pp:
+        (SITE / "img" / stem / "p").mkdir(parents=True, exist_ok=True)
+        im = Image.open(pp).convert("RGB")
+        iw, ih = im.size
+        im.thumbnail((1400, 1400))
+        im.save(SITE / "img" / stem / "p" / f"{i:02d}.jpg", quality=84, optimize=True)
+        d.update({"photo": f"img/{stem}/p/{i:02d}.jpg", "frame0": default_frame(s, iw, ih)})
+    return d
+
+
+def render_css():
+    """render.py의 장 CSS를 페이지의 .sl 안으로 한정(같은 글꼴 파일·같은 규칙 → 렌더와 같은 글자)."""
+    src = (ROOT / "render.py").read_text()
+    css = re.search(r'CSS = """(.*?)"""', src, re.S).group(1)
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    out = []
+    for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+        parts = []
+        for x in sel.split(","):
+            x = x.strip()
+            if not x or x in ("html", "body", ".s"):
+                continue
+            if x.startswith(".cover"):
+                parts.append(".sl" + x)
+            elif x == "*":
+                parts.append(".sl *")
+            else:
+                parts.append(".sl " + x)
+        if parts:
+            out.append(",".join(parts) + "{" + body.strip() + "}")
+    return "\n".join(out)
 
 
 def build(stems):
@@ -58,6 +84,7 @@ def build(stems):
         src = ROOT / "out" / "preview" / stem
         (SITE / "img" / stem).mkdir(parents=True, exist_ok=True)
         slides = []
+        lay = json.loads((src / "layers.json").read_text()) if (src / "layers.json").exists() else {"accent": ep.get("accent", "#1f6fb2"), "slides": {}}
         for i, s in enumerate(ep["slides"], 1):
             f = src / f"{i:02d}.png"
             if not f.exists():
@@ -68,8 +95,10 @@ def build(stems):
             label = "표지" if i == 1 else s.get("index", f"{i - 1:02d}")
             d = {"n": i, "label": label, "title": (s.get("title") or "").replace("\n", " / "), "src": f"img/{stem}/{i:02d}.jpg"}
             d.update(photo_layer(ep, s, i, stem, src))
+            if d.get("fg") and lay["slides"].get(f"{i:02d}"):
+                d["layer"] = lay["slides"][f"{i:02d}"]
+                d["title_raw"] = s.get("title") or ""
             slides.append(d)
-        cover = json.loads((src / "cover.json").read_text()) if (src / "cover.json").exists() else None
         tf, wf = src / "titles.json", src / "warnings.txt"
         eps.append({
             "stem": stem,
@@ -80,11 +109,14 @@ def build(stems):
             "recs": json.loads((src / "recs.json").read_text()) if (src / "recs.json").exists() else [],
             "fixed": json.loads((src / "fixed.json").read_text()) if (src / "fixed.json").exists() else [],
             "slides": slides,
-            "cover": cover,
+            "accent": lay["accent"],
         })
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
     data = {"date": now.strftime("%m/%d"), "updated": now.strftime("%m/%d %H:%M"), "episodes": eps}
-    out = TPL.read_text().replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
+    (SITE / "fonts").mkdir(parents=True, exist_ok=True)
+    for ff in (ROOT / "publisher" / "fonts").glob("*.woff2"):
+        shutil.copy(ff, SITE / "fonts" / ff.name)
+    out = TPL.read_text().replace("__RENDERCSS__", render_css()).replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
     (SITE / "index.html").write_text(out)
     print(SITE / "index.html", sum(len(e["slides"]) for e in eps), "장")
 

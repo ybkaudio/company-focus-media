@@ -388,6 +388,7 @@ def main(path, check_only=False, legacy=False, preview=False):
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("[0-9]*.png"):
         old.unlink()
+    layers = {}
     with sync_playwright() as pw:
         b = pw.chromium.launch(executable_path="/usr/bin/google-chrome")
         pg = b.new_page(viewport={"width": W, "height": H})
@@ -418,20 +419,19 @@ def main(path, check_only=False, legacy=False, preview=False):
             if bad:
                 sys.exit(f"{i:02d}장 레이아웃 문제: {bad}. 본문·제목을 줄이고 다시 렌더")
             pg.screenshot(path=str(out / f"{i:02d}.png"))
-            if preview:   # 9장 프리뷰 페이지: 사진 뺀 글자·그라데이션 층(fg/NN.png, 투명) → 페이지에서 사진을 옮기고 자르며 실시간으로 봄
-                info = pg.evaluate("""(cover) => { const t = document.querySelector('.txt'), sh = document.querySelector('.shade');
-                  const r = {txt: t ? t.outerHTML : '', shadeOn: !!(sh && sh.classList.contains('on'))};
+            if preview:   # 9장 프리뷰 페이지: 사진·글자 블록을 뺀 층(fg/NN.png, 투명) + 글자 블록 HTML → 페이지가 사진 틀·제목을 바꾸며 실시간으로 합성
+                info = pg.evaluate("""() => { const s = document.querySelector('.s'), t = document.querySelector('.txt'), sh = document.querySelector('.shade');
+                  const r = {cls: s.className, txt: t ? t.outerHTML : '', shade: sh ? sh.className : ''};
                   document.querySelectorAll('.bg').forEach(e => e.style.display = 'none');
                   document.documentElement.style.background = document.body.style.background = 'transparent';
-                  document.querySelector('.s').style.background = 'transparent';
-                  if (cover && t) t.style.visibility = 'hidden';   // 표지 글자는 페이지가 고른 제목으로 다시 얹음
-                  return r; }""", s.get("type") == "cover")
+                  s.style.background = 'transparent'; if (t) t.style.visibility = 'hidden';
+                  return r; }""")
                 (out / "fg").mkdir(exist_ok=True)
                 pg.screenshot(path=str(out / "fg" / f"{i:02d}.png"), omit_background=True)
-                if s.get("type") == "cover":
-                    info["accent"] = ep["accent"]
-                    (out / "cover.json").write_text(json.dumps(info, ensure_ascii=False))
+                layers[f"{i:02d}"] = info
         b.close()
+    if preview:
+        (out / "layers.json").write_text(json.dumps({"accent": ep["accent"], "slides": layers}, ensure_ascii=False))
     (out / "caption.txt").write_text(final_caption(ep))
     if preview:
         (out / "warnings.txt").write_text("\n".join(warn) + ("\n" if warn else ""))
