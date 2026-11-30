@@ -6,6 +6,7 @@
   doc2episode.py <문서> "<탭>" <stem> --apply --preview
   render.py --preview episodes/<stem>.json        → out/preview/<stem>/NN.png, warnings.txt
   out/preview/<stem>/titles.json                    ← 표지 제목 추천 5개(6장, 학습자료 먼저)
+  out/preview/<stem>/recs.json, fixed.json          ← 결정이 필요한 수정 [{id,text,detail}], 알아서 고친 것 [문장]
 그다음 이 스크립트 → out/preview/site/index.html + img/ → Artifact로 같은 file_path에 다시 게시(주소 고정).
 피드백은 페이지의 db 컬렉션 'feedback'(stem, slide, text, at). 10장 '코멘트할 때'대로 처리.
 """
@@ -41,6 +42,8 @@ def build(stems):
             "company": ep.get("company_ko") or ep.get("company") or "",
             "titles": json.loads(tf.read_text()) if tf.exists() else [],
             "warnings": [w for w in (wf.read_text().splitlines() if wf.exists() else []) if w.strip()],
+            "recs": json.loads((src / "recs.json").read_text()) if (src / "recs.json").exists() else [],
+            "fixed": json.loads((src / "fixed.json").read_text()) if (src / "fixed.json").exists() else [],
             "slides": slides,
         })
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))

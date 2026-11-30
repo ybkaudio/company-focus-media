@@ -161,7 +161,7 @@ def _rename(o):
 # 낯선 영어 회사명은 제목에서 빼고, 알려진 회사는 한글(구글·애플·인텔·엔비디아…)로. (11/26 사용자 결정 카드, textbook 6장)
 TITLE_LATIN_OK = {"CEO", "CTO", "COO", "AI", "PC", "CD", "DVD", "GPU", "CPU", "VR", "IPO", "OS", "BASIC", "IBM", "HP",
                   "LG", "SK", "KAIST", "MIT", "CIA", "CES", "TSMC", "HBM", "HBM3E", "D", "A8", "II", "C.C.", "SNS",
-                  "Android", "YouTube", "Blogger", "Sidekick", "Altair", "Micro-Soft", "Falcon", "GTX", "iPhone"}
+                  "Android", "YouTube", "Blogger", "Sidekick", "Altair", "Micro-Soft", "Falcon", "GTX", "iPhone", "Gopher", "info.cern.ch"}
 
 
 INDEX_OK = {"배경", "계기", "창업", "자금", "투자", "상장", "첫 성과", "방향 전환", "혁신", "성장", "확장",
@@ -361,6 +361,8 @@ def main(path, check_only=False, legacy=False, preview=False):
         sys.exit("규칙 점검에 걸림(textbook/ 참고). 고치고 다시:\n- " + "\n- ".join(bad))
     if not legacy and not preview and len(slides) <= 19 and not ep.get("no_promo"):
         slides.append({"type": "promo", "index": "홍보"}); ep["_promo"] = True
+    if preview and not legacy and not ep.get("no_promo"):
+        ep["_promo"] = True   # 프리뷰엔 홍보 장을 붙이지 않지만 마무리는 실제 게시본과 같게(팔로우 버튼 없음)
     if check_only:
         print(f"규칙 점검 통과: {path.stem} ({len(slides)}장{', 홍보 장 포함' if ep.get('_promo') else ''})")
         return
