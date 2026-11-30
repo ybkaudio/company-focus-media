@@ -18,6 +18,39 @@ SITE = ROOT / "out" / "preview" / "site"
 TPL = ROOT / "publisher" / "preview_page.html"
 
 
+def default_frame(s, iw, ih):
+    """render.py가 photo_frame 없이 놓는 자리(편집 시작점). 가로로 긴 사진 = 폭 맞춰 위, 아니면 꽉 채우고 가운데 위."""
+    if s.get("photo_frame"):
+        return s["photo_frame"]
+    if iw / ih >= 1.0 and not s.get("bgsize") and not s.get("photo_fade"):
+        return {"x": 0, "y": 0, "w": 1080, "h": round(1080 * ih / iw, 1), "cl": 0, "ct": 0, "cr": 0, "cb": 0}
+    k = max(1080 / iw, 1350 / ih)
+    w, h = iw * k, ih * k
+    return {"x": round((1080 - w) / 2, 1), "y": 0, "w": round(w, 1), "h": round(h, 1), "cl": 0, "ct": 0, "cr": 0, "cb": 0}
+
+
+def photo_layer(ep, s, i, stem, src):
+    """사진 편집용: 원본 사진(줄임) + 사진 뺀 글자 층(render --preview의 fg/NN.png) + 시작 틀."""
+    fg = src / "fg" / f"{i:02d}.png"
+    ph = s.get("photo") or ""
+    pp = ROOT / "episodes" / ph if ph else None
+    if not pp or not pp.exists():
+        cand = ROOT / "episodes" / stem / "photos" / f"{i:02d}.jpg"
+        pp = cand if cand.exists() else None
+    if not pp or not fg.exists():
+        return {}
+    (SITE / "img" / stem / "p").mkdir(parents=True, exist_ok=True)
+    (SITE / "img" / stem / "fg").mkdir(parents=True, exist_ok=True)
+    im = Image.open(pp).convert("RGB")
+    iw, ih = im.size
+    im.thumbnail((1400, 1400))
+    im.save(SITE / "img" / stem / "p" / f"{i:02d}.jpg", quality=84, optimize=True)
+    f = Image.open(fg)
+    f.thumbnail((720, 900))
+    f.save(SITE / "img" / stem / "fg" / f"{i:02d}.png", optimize=True)
+    return {"photo": f"img/{stem}/p/{i:02d}.jpg", "fg": f"img/{stem}/fg/{i:02d}.png", "frame0": default_frame(s, iw, ih)}
+
+
 def build(stems):
     eps = []
     for stem in stems:
@@ -33,14 +66,10 @@ def build(stems):
             im.thumbnail((720, 900))
             im.save(SITE / "img" / stem / f"{i:02d}.jpg", quality=82, optimize=True)
             label = "표지" if i == 1 else s.get("index", f"{i - 1:02d}")
-            slides.append({"n": i, "label": label, "title": (s.get("title") or "").replace("\n", " / "),
-                           "src": f"img/{stem}/{i:02d}.jpg"})
-        cover = None
-        if (src / "cover-bg.png").exists() and (src / "cover.json").exists():   # 고른 제목을 표지에 실시간으로 얹기(render --preview가 만듦)
-            im = Image.open(src / "cover-bg.png").convert("RGB")
-            im.thumbnail((720, 900))
-            im.save(SITE / "img" / stem / "cover-bg.jpg", quality=82, optimize=True)
-            cover = {**json.loads((src / "cover.json").read_text()), "bg": f"img/{stem}/cover-bg.jpg"}
+            d = {"n": i, "label": label, "title": (s.get("title") or "").replace("\n", " / "), "src": f"img/{stem}/{i:02d}.jpg"}
+            d.update(photo_layer(ep, s, i, stem, src))
+            slides.append(d)
+        cover = json.loads((src / "cover.json").read_text()) if (src / "cover.json").exists() else None
         tf, wf = src / "titles.json", src / "warnings.txt"
         eps.append({
             "stem": stem,

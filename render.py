@@ -86,6 +86,8 @@ def slide_html(ep, s, i, n, base):
             a, b = s["photo_fade"].split("-")
             extra += f';-webkit-mask-image:linear-gradient(180deg,#000 {a}%,transparent {b}%);mask-image:linear-gradient(180deg,#000 {a}%,transparent {b}%)'
         bg = f'<div class="bg" style="background-image:url({uri}){extra}"></div>'
+        if s.get("photo_frame"):   # 11/30 사용자: 프리뷰 페이지에서 사진 이동·자르기·확대축소(파워포인트처럼) → 그 틀 그대로
+            bg = frame_html(uri, s["photo_frame"])
     else:
         bg = '<div class="ph"><span>사진 자리</span></div>'
     shade = 'shade' + (' on' if s.get('photo') else '') + (' tall' if t in ('stats', 'outro') else '') + (' strong' if s.get('shade') == 'strong' else '')
@@ -169,6 +171,20 @@ INDEX_OK = {"배경", "계기", "창업", "자금", "투자", "상장", "첫 성
 DARK_KEYS = ("filter", "brightness", "blur", "dim", "darken", "opacity")   # textbook/10-렌더.md: 사진 어둡게·흐리게 금지 (11/09)
 
 WIDE = 1.0   # 가로:세로 1:1 이상 = 가로로 긴 사진(11/26 사용자). 이보다 세로로 긴 사진만 꽉 채우기(cover)
+
+
+def frame_html(uri, f):
+    """photo_frame = 보이는 사진 상자(x,y,w,h: 1080×1350 장 기준 px) + 자른 비율(cl,ct,cr,cb: 원본 대비 0~1).
+    상자 아래가 장 바닥보다 위면 상자 아래쪽을 검정으로 흐리게(가로 사진 배치와 같은 그라데이션). 프리뷰 페이지 compose()와 같은 계산."""
+    x, y, w, h = (float(f[k]) for k in ("x", "y", "w", "h"))
+    cl, ct, cr, cb = (float(f.get(k, 0)) for k in ("cl", "ct", "cr", "cb"))
+    fw, fh = w / max(1e-6, 1 - cl - cr), h / max(1e-6, 1 - ct - cb)
+    mask = ""
+    if y + h < H - 1:
+        a = max(h - 220, h * 0.7)
+        mask = f";-webkit-mask-image:linear-gradient(180deg,#000 {a:.0f}px,transparent {h:.0f}px);mask-image:linear-gradient(180deg,#000 {a:.0f}px,transparent {h:.0f}px)"
+    return (f'<div class="bg" style="background:none;overflow:hidden"><div style="position:absolute;left:{x:.1f}px;top:{y:.1f}px;width:{w:.1f}px;height:{h:.1f}px;overflow:hidden{mask}">'
+            f'<img src="{uri}" style="position:absolute;left:{-cl * fw:.1f}px;top:{-ct * fh:.1f}px;width:{fw:.1f}px;height:{fh:.1f}px;max-width:none"></div></div>')
 
 
 def wide_ratio(p):
@@ -402,12 +418,19 @@ def main(path, check_only=False, legacy=False, preview=False):
             if bad:
                 sys.exit(f"{i:02d}장 레이아웃 문제: {bad}. 본문·제목을 줄이고 다시 렌더")
             pg.screenshot(path=str(out / f"{i:02d}.png"))
-            if preview and s.get("type") == "cover":   # 9장 프리뷰 페이지: 표지 글자 블록 + 글자 뺀 배경 → 고른 제목을 실시간으로 얹어 보여 줌
-                info = pg.evaluate("""() => { const t = document.querySelector('.txt'), sh = document.querySelector('.shade');
-                  const r = {txt: t.outerHTML, shadeOn: !!(sh && sh.classList.contains('on'))}; t.style.visibility = 'hidden'; return r; }""")
-                pg.screenshot(path=str(out / "cover-bg.png"))
-                info["accent"] = ep["accent"]
-                (out / "cover.json").write_text(json.dumps(info, ensure_ascii=False))
+            if preview:   # 9장 프리뷰 페이지: 사진 뺀 글자·그라데이션 층(fg/NN.png, 투명) → 페이지에서 사진을 옮기고 자르며 실시간으로 봄
+                info = pg.evaluate("""(cover) => { const t = document.querySelector('.txt'), sh = document.querySelector('.shade');
+                  const r = {txt: t ? t.outerHTML : '', shadeOn: !!(sh && sh.classList.contains('on'))};
+                  document.querySelectorAll('.bg').forEach(e => e.style.display = 'none');
+                  document.documentElement.style.background = document.body.style.background = 'transparent';
+                  document.querySelector('.s').style.background = 'transparent';
+                  if (cover && t) t.style.visibility = 'hidden';   // 표지 글자는 페이지가 고른 제목으로 다시 얹음
+                  return r; }""", s.get("type") == "cover")
+                (out / "fg").mkdir(exist_ok=True)
+                pg.screenshot(path=str(out / "fg" / f"{i:02d}.png"), omit_background=True)
+                if s.get("type") == "cover":
+                    info["accent"] = ep["accent"]
+                    (out / "cover.json").write_text(json.dumps(info, ensure_ascii=False))
         b.close()
     (out / "caption.txt").write_text(final_caption(ep))
     if preview:
