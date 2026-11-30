@@ -5,41 +5,50 @@
   "person": "에번 윌리엄스",
   "accent": "#1DA1F2",
   "handle": "@company.focus",
-  "music": "Nebraska – Bruce Springsteen (윌리엄스의 고향 네브래스카, 시골 농장에서 시작한 이야기) / 없으면 검색어 'springsteen nebraska'",
+  "music": "Nebraska – Bruce Springsteen (윌리엄스의 고향 네브래스카, 시골 농장에서 시작한 이야기) / 없으면 검색어 'springsteen nebraska' / 대안: Rockin' Robin – Bobby Day (1958년, 새가 '트윗 트윗' 지저귀는 가사가 Twitter와 이어짐)",
   "slides": [
     {
       "type": "cover",
       "photo": null,
-      "title": "인터넷에 글쓰기를\n퍼뜨린 남자",
+      "title": "",
       "body": [
         "기업집중탐구"
       ],
-      "photo_hint": "Evan Williams with Twitter logo, around 2009-2010 (if no logo visible, production adds a Twitter bird logo sticker) / COVER LOGO: Twitter logo as a transparent PNG (required unless the logo is clearly visible in the cover photo)"
+      "photo_hint": "Evan Williams with Twitter logo, around 2009-2010 (if no logo visible, production adds a Twitter bird logo sticker) / COVER LOGO: Twitter logo as a transparent PNG (required unless the logo is clearly visible in the cover photo)",
+      "photo_note": "2008~10년 Twitter CEO 시절 기조연설하는 에번 윌리엄스",
+      "sticker": {
+        "src": "36-twitter-williams/sticker-logo.png",
+        "size": 260,
+        "right": 80,
+        "top": 1100
+      }
     },
     {
       "index": "01 · 배경",
       "when": "1997 · 25세",
       "photo": null,
-      "title": "네브래스카 농장을 떠나\n실리콘밸리로 가다",
+      "title": "네브래스카 농장에서\n실리콘밸리로",
       "body": [
         "1972년 네브래스카의 농가에서 자랐고, 여름이면 밭에 물 대는 일을 도왔다.",
         "네브래스카대를 1년 반 만에 그만두고 고향에서 작은 인터넷 사업을 하다가 캘리포니아로 옮겼다.",
         "웹으로 누구나 무언가를 펴낼 수 있다는 데 관심이 많았다."
       ],
       "photo_hint": "Young Evan Williams, late 1990s",
-      "value": "Odeo 설립 전"
+      "value": "Odeo 설립 전",
+      "photo_note": "1997년 에번 윌리엄스가 떠난 고향 네브래스카주의 작은 마을 거리(최근 모습)"
     },
     {
       "index": "02 · 창업",
       "when": "1999 · 26세",
       "photo": null,
-      "title": "할 일 관리 프로그램 회사\nPyra를 세우다",
+      "title": "할 일 관리 프로그램으로\n시작한 첫 회사",
       "body": [
         "1999년 1월 멕 후리한과 <Pyra Labs>를 세웠다.",
         "처음 만들던 제품은 프로젝트 관리·연락처·할 일 목록을 합친 웹 프로그램 'Pyra'였다."
       ],
       "photo_hint": "Evan Williams and Meg Hourihan at Pyra Labs, 1999-2000 (crop others if unclear)",
-      "value": "Odeo 설립 전"
+      "value": "Odeo 설립 전",
+      "photo_note": "윌리엄스가 1999년 세운 Pyra Labs 로고"
     },
     {
       "index": "03 · 방향 전환",
@@ -52,71 +61,77 @@
         "회사는 본래 제품 대신 Blogger에 집중했고, 그는 '블로거'라는 말을 널리 퍼뜨렸다."
       ],
       "photo_hint": "Blogger homepage screenshot, 1999-2001",
-      "value": "Odeo 설립 전"
+      "value": "Odeo 설립 전",
+      "photo_note": "1999년 Pyra Labs가 내놓은 Blogger의 로고"
     },
     {
       "index": "04 · 위기",
       "when": "2001 · 28세",
       "photo": null,
-      "title": "돈이 떨어져\n혼자 남다",
+      "title": "돈이 떨어져\n혼자 남은 창업자",
       "body": [
         "2001년 1월 초기 투자금이 바닥났다.",
         "직원들은 몇 주를 월급 없이 일하다 공동 창업자 후리한까지 모두 떠났고, 그는 1월 31일 '돈이 없고 팀을 잃었다'고 공개했다.",
         "혼자 서비스를 이어 가다 4월 소프트웨어 회사 <Trellix>의 투자를 받아 살아남았다."
       ],
       "photo_hint": "1) Evan Williams working alone at Pyra Labs / Blogger office (2001) / 2) early Blogger homepage 2001 / 3) Evan Williams 2001",
-      "value": "Odeo 설립 전"
+      "value": "Odeo 설립 전",
+      "photo_note": "2001년 웨비 어워드"
     },
     {
       "index": "05 · 매각",
       "when": "2003 · 30세",
       "photo": null,
-      "title": "버텨 낸 Blogger를\nGoogle에 팔다",
+      "title": "버텨 낸 Blogger를\n구글에 팔다",
       "body": [
         "2003년 2월 Google이 Pyra Labs를 샀다(래리 페이지·세르게이 브린 · Google 편).",
         "그는 Google에서 Blogger를 계속 맡았고, 2004년 10월 Google을 떠났다."
       ],
       "photo_hint": "Evan Williams at Google around 2003-2004, or Blogger with Google branding 2003",
-      "value": "Odeo 설립 전"
+      "value": "Odeo 설립 전",
+      "photo_note": "2003년 Google의 Blogger 인수 기념 파티"
     },
     {
       "index": "06 · 경쟁",
       "when": "2005 · 33세",
       "photo": null,
-      "title": "팟캐스트 회사 Odeo,\nApple에 밀리다",
+      "title": "애플에 밀린\n팟캐스트 회사",
       "body": [
         "이웃 노아 글래스와 팟캐스트 회사 <Odeo>를 세우고 초기 자금을 댔다(노아 글래스 · Twitter 편).",
         "2005년 Apple이 iTunes에 팟캐스트를 넣자 Odeo는 설 자리를 잃었다.",
         "회사는 새 아이디어를 찾아야 했다."
       ],
       "photo_hint": "Odeo office San Francisco 2005-2006, or Evan Williams 2005",
-      "value": "회사 가치 약 500만 달러(추정)"
+      "value": "회사 가치 약 500만 달러(추정)",
+      "photo_note": "Odeo 웹사이트(2005~07년 운영한 팟캐스트 서비스)"
     },
     {
       "index": "07 · 방향 전환",
       "when": "2006 · 34세",
       "photo": null,
-      "title": "Odeo를 되사고\nTwitter에 걸다",
+      "title": "팟캐스트 회사를 되사고\n트위터에 걸다",
       "body": [
-        "2006년 Odeo 안에서 짧은 글로 근황을 알리는 'Twttr'가 만들어졌다.",
-        "그는 Twttr를 이끌던 글래스를 내보냈고, 2006년 말 비즈 스톤 등과 <Obvious Corp>를 세워 투자자들에게서 Odeo의 자산을 되샀다.",
-        "투자자 돈이 아닌 자기 돈으로 Twitter의 미래를 산 셈이었다."
+        "2006년 Odeo 내부에서 단문으로 소식을 공유하는 서비스인 'Twttr'가 시작되었다.",
+        "그는 Twttr 개발을 주도하던 노아 글래스를 내보낸 뒤, 같은 해 말 비즈 스톤 등과 함께 <Obvious Corp>를 설립하고 외부 투자자들로부터 Odeo의 자산을 되샀다.",
+        "타인의 투자금이 아닌 본인의 자금으로 Twitter의 가능성에 사활을 건 결정이었다."
       ],
       "photo_hint": "Early Twitter (twttr) team at Odeo office 2006, or Evan Williams and Biz Stone (crop others if unclear)",
-      "value": "회사 가치 약 500만 달러(되산 값, 추정)"
+      "value": "회사 가치 약 500만 달러(되산 값, 추정)",
+      "photo_note": "2006년 7월 twttr(트위터 첫 이름) 화면"
     },
     {
       "index": "08 · 성장",
       "when": "2007 · 35세",
       "photo": null,
-      "title": "SXSW에서 하루 글이\n3배로 늘다",
+      "title": "축제 하나로\n하루 글이 3배",
       "body": [
         "2007년 3월 기술·음악 축제 SXSW 기간에 하루 트윗이 약 2만 개에서 6만 개로 늘었다.",
         "행사장 사람들이 지금 어디서 무엇을 하는지 실시간으로 나누는 데 Twitter를 썼다.",
         "4월 Twitter는 별도 회사로 독립했다."
       ],
       "photo_hint": "SXSW 2007 Twitter screens in Austin, or Twitter founders at SXSW 2007",
-      "value": "회사 가치 약 2,000만 달러(투자 기준)"
+      "value": "회사 가치 약 2,000만 달러(투자 기준)",
+      "photo_note": "2007년 SXSW"
     },
     {
       "index": "09 · 위기",
@@ -129,33 +144,36 @@
         "그는 서비스 안정과 제품을 직접 챙겼다."
       ],
       "photo_hint": "Twitter 'fail whale' error page, 2008, or Evan Williams 2008",
-      "value": "회사 가치 약 8,000만 달러(투자 기준)"
+      "value": "회사 가치 약 8,000만 달러(투자 기준)",
+      "photo_note": "2008년 CEO가 된 장면을 위해 Twitter 로고 앞에 에번 윌리엄스를 붙인 합성 이미지(인물 사진 연도 미상)"
     },
     {
       "index": "10 · 성장",
       "when": "2008 · 36세",
       "photo": null,
-      "title": "Facebook의 인수 제안을\n거절하다",
+      "title": "페이스북의 인수 제안을\n거절하다",
       "body": [
         "2008년 10월 말 Facebook이 Twitter 인수를 논의했고, Twitter 측은 회사 가치로 5억 달러를 내세웠다.",
         "그는 Twitter가 10억 달러 회사의 '몇 배'가 될 것이며, 회사 문화도 맞지 않는다는 이메일을 이사회에 보냈다.",
         "이사회는 인수를 거절했다."
       ],
       "photo_hint": "1) Evan Williams in Twitter office with Twitter logo (2008-2009) / 2) Twitter office San Francisco 2009 / 3) Evan Williams 2008-2009",
-      "value": "회사 가치 약 5억 달러(Facebook 제안가)"
+      "value": "회사 가치 약 5억 달러(Facebook 제안가)",
+      "photo_note": "2006년 4월 비즈 스톤(Twitter 공동 창업자)과 에번 윌리엄스"
     },
     {
       "index": "11 · 첫 성과",
       "when": "2010 · 38세",
       "photo": null,
-      "title": "검색 광고로\n첫 수입원을 만들다",
+      "title": "검색 광고,\n트위터의 첫 수입원",
       "body": [
         "2010년 4월 검색 결과 맨 위에 기업 트윗을 올려 주는 광고를 시작했다.",
         "몇 달 만에 30곳이 넘는 기업과 광고 계약을 맺었다.",
         "그해 6월 하루 트윗은 약 6,500만 개였다."
       ],
       "photo_hint": "Twitter Promoted Tweets announcement 2010, or Evan Williams on stage 2010",
-      "value": "회사 가치 약 10억 달러(투자 기준)"
+      "value": "회사 가치 약 10억 달러(투자 기준)",
+      "photo_note": "2010년 Twitter 첫 화면"
     },
     {
       "index": "12 · 떠날 때",
@@ -179,21 +197,23 @@
           "num": "약 4",
           "unit": "년"
         }
-      ]
+      ],
+      "photo_note": "Twitter 로고 앞에서 발표하는 딕 코스톨로(2010년 9월, 다음 달 CEO가 됨)"
     },
     {
       "type": "outro",
       "index": "마무리",
       "photo": null,
-      "title": "곁가지 아이디어를\n본업으로 키우다",
+      "title": "작은 아이디어를\n본업으로 키우는 법",
       "points": [
         "메모 기능을 블로거로 키운 안목",
         "돈이 떨어져 혼자 남아도 버틴 끈기",
         "오데오를 되사 트위터에 건 판단"
       ],
       "button": "지금 팔로우 →",
-      "photo_hint": "Evan Williams portrait (person photo for the closing slide)"
+      "photo_hint": "Evan Williams portrait (person photo for the closing slide)",
+      "photo_note": "2013년 11월 7일 Twitter 상장 날 뉴욕증권거래소 건물에 걸린 Twitter 현수막"
     }
   ],
-  "caption": "블로그와 Twitter, 두 번 모두 곁가지에서 시작됐어요.\n\n에번 윌리엄스는 할 일 관리 프로그램을 만들다 메모 기능을 떼어 Blogger로 내놨고, 돈이 떨어져 혼자 남고도 버텨 Google에 팔았어요. 팟캐스트 회사 Odeo가 실패하자 그 안의 작은 프로젝트 Twitter를 자기 돈으로 되샀고, CEO가 돼 Facebook의 인수 제안을 거절했어요. 첫 광고 수입을 만든 뒤 2010년 CEO에서 물러났어요.\n\n블로그와 Twitter 중 무엇을 먼저 써 봤나요? 댓글로 알려 주세요.\n\n🔗 Twitter 시리즈. Twitter라는 이름을 지은 노아 글래스 이야기는 노아 글래스 · Twitter 편, 첫 트윗을 올린 잭 도시 이야기는 잭 도시 · Twitter 편에서 이어져요.\n\n출처\n- Wikipedia, Evan Williams / Pyra Labs / History of Twitter\n- Dan Bricklin, Bricklin on Technology: How Blogging Helped Blogger\n- TechCrunch, The Three Reasons Twitter Didn't Sell To Facebook (2013.11.04)\n- UPI, Twitter CEO steps aside (2010.10.04)\n- 장별 회사 가치: Odeo는 2006년 되산 값 약 500만 달러, Twitter는 2007·2008·2009년 투자 라운드 기준, 2008년은 Facebook 주식 제안가\n\n#기업집중탐구 #에번윌리엄스 #트위터 #Twitter #블로거 #Blogger #창업 #창업스토리 #스타트업 #자기계발"
+  "caption": "블로그와 Twitter, 두 번 모두 곁가지 아이디어였습니다.\n두 번째 곁가지는 2013년 뉴욕증권거래소에 상장했습니다.\n\n1999년, 에번 윌리엄스는 할 일 관리 프로그램 회사 Pyra Labs를 세우고 메모 기능을 떼어 Blogger로 내놨습니다.\n\n2001년, 돈이 떨어져 혼자 남았지만 버텼습니다.\n2003년, Blogger를 Google에 팔았습니다.\n\n2006년, 팟캐스트 회사 Odeo를 투자자에게서 되사고 그 안의 작은 프로젝트 Twitter에 걸었습니다.\n\n2008년, 서버가 자주 멈추자 직접 CEO를 맡았고 Facebook의 인수 제안을 거절했습니다.\n\n2010년, 첫 수입원 검색 광고를 만든 뒤 CEO에서 물러났습니다. 2012년, Medium을 세웠습니다.\n\n블로그와 Twitter 중 무엇을 먼저 써 봤나요?\n댓글로 알려 주세요.\n\n🔗 Twitter 시리즈. Twitter라는 이름을 지은 노아 글래스 이야기는 노아 글래스 · Twitter 편, 첫 트윗을 올린 잭 도시 이야기는 잭 도시 · Twitter 편에서 볼 수 있습니다.\n\n#기업집중탐구 #Twitter시리즈 #에번윌리엄스 #트위터 #Twitter #블로거 #Blogger #창업 #창업스토리 #스타트업 #자기계발"
 }
