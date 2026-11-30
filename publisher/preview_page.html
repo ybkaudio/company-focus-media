@@ -134,6 +134,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;
 .stt input:focus{outline:none;border-color:var(--line2)}
 .stt .body{min-height:150px}
 .stt .fl{font-size:11px;letter-spacing:.06em;color:var(--mute);margin-top:4px}
+.capta{min-height:260px;font-size:14px;line-height:1.65;margin-top:8px}
+.ovf{border:1px solid rgba(255,155,133,.45);background:rgba(255,155,133,.1);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--no)}
 .uprow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end;padding-top:6px}
 .vform{display:flex;flex-direction:column;gap:10px}
 textarea{font:inherit;font-size:16px;font-weight:400;min-height:96px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--fg);resize:vertical;width:100%}
@@ -184,6 +186,7 @@ __RENDERCSS__
         <button class="pill" id="p-back" type="button" hidden>원래 사진</button>
         <input type="file" id="p-file" accept="image/jpeg,image/png,image/webp" hidden>
       </div>
+      <div class="ovf" id="v-fit" role="status" hidden></div>
       <div class="stt" id="v-stt"></div>
       <div class="note" id="v-hint">사진에서 의견을 달 곳을 누르세요.</div>
       <div class="vform" id="v-form" hidden>
@@ -207,7 +210,7 @@ __RENDERCSS__
 const DATA = JSON.parse(document.getElementById("data").textContent);
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-let db = null, notes = [], titleState = {}, decisions = {}, frames = {}, photos = {}, assets = null, stitles = {}, drafts = {}, uploads = {}, armed = null, ed = null, cur = null, pending = null, hl = null, editing = null;
+let db = null, notes = [], titleState = {}, decisions = {}, frames = {}, photos = {}, captions = {}, capDraft = {}, capTimer = {}, assets = null, stitles = {}, drafts = {}, uploads = {}, armed = null, ed = null, cur = null, pending = null, hl = null, editing = null;
 
 /* 표지 제목 목록: db titles/<stem> = {items:[{id,text,src:"rec"|"own"}], sel}. 없으면 추천 5개로 시작. 렌더 때 sel 제목을 씀 */
 const tItems = ep => (titleState[ep.stem] && titleState[ep.stem].items) || ep.titles.map((t, k) => ({ id: "r" + (k + 1), text: t, src: "rec" }));
@@ -288,6 +291,7 @@ function compose(ep, s, f, editing) {
     if (s.body_kind === "points") { const txt = sl.querySelector(".txt"), old = txt.querySelectorAll(".pt"); if (old.length) { const at = old[0]; fieldVal(ep, s, "body").split("\n").map(x => x.trim()).filter(Boolean).forEach(x => at.before(el("div", "pt", x))); old.forEach(o => o.remove()); } }
   };
   box._title();
+
   box._update = f => {
     if (!pb) return; const F = full(f); pb._set(f, F); fade(pb, f);
     if (ghost) ghost._set(F, F);
@@ -310,6 +314,7 @@ const slideNotes = (stem, n) => notes.filter(x => x.stem === stem && x.slide ===
 function renderEps() {
   const root = $("#eps");
   const keep = {}; root.querySelectorAll("input").forEach(i => { keep[i.id] = i.value; });
+  const capFocus = document.activeElement && String(document.activeElement.id).startsWith("cap-") ? [document.activeElement.id, document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
   const fid = document.activeElement && document.activeElement.id;
   root.textContent = "";
   DATA.episodes.forEach((ep, ei) => {
@@ -374,6 +379,14 @@ function renderEps() {
     sec.append(grid);
     /* 올리기(편 맨 아래): 게시 장 수(홍보 장 포함) 10장 이하 = Metricool, 넘으면 Aside. 표지 제목·장 제목·본문이 하나라도 비면 버튼 없음.
        누르면 Claude가 최종 점검(사진 설명·오타·규칙 검사) 뒤 렌더해서 올림. 두 번 눌러야 요청됨(되돌릴 수 없는 게시라서) */
+    /* 설명란: 게시될 글 그대로(출처는 문서에만). 고치면 잠시 뒤 저장, 2,200자(이모지 2자) 넘으면 올리기 막힘 */
+    const cp = el("div", "panel tpanel"), cl = el("label", "lbl"); cl.htmlFor = "cap-" + ep.stem; cl.append(el("span", "g", "◇"), el("span", null, "설명란"));
+    const ct = el("textarea", "capta"); ct.id = "cap-" + ep.stem; ct.value = capVal(ep);
+    const cc = el("div", "note"), cst = el("span", "state");
+    const cnt = () => { const n = ct.value.length; cc.textContent = `${n.toLocaleString()} / 2,200자`; cc.style.color = n > 2200 ? "var(--no)" : ""; };
+    ct.addEventListener("input", () => { capDraft[ep.stem] = ct.value; cnt(); clearTimeout(capTimer[ep.stem]); cst.textContent = ""; capTimer[ep.stem] = setTimeout(() => saveCap(ep, ct.value, cst), 800); });
+    cnt(); const crow = el("div", "row"); crow.style.cssText = "display:flex;gap:10px;align-items:center;margin-top:6px"; crow.append(cc, cst);
+    cp.append(cl, ct, crow); sec.append(cp);
     const empty = blanks(ep);
     const up = el("div", "uprow"), method = ep.count <= 10 ? "metricool" : "aside", u = uploads[ep.stem];
     const ub = el("button", "pill warm", method === "metricool" ? "최종 점검 후 Metricool로 올리기" : "최종 점검 후 Aside로 올리기"); ub.type = "button";
@@ -388,6 +401,7 @@ function renderEps() {
   });
   if (fid && (fid.startsWith("own-") || fid.startsWith("edit-"))) { const f = document.getElementById(fid); if (f) f.focus({ preventScroll: true }); }
   renderBottom();
+  if (capFocus) { const t = document.getElementById(capFocus[0]); if (t) { t.focus({ preventScroll: true }); t.setSelectionRange(capFocus[1], capFocus[2]); } }
   if (cur && !ed && live(cur.ep, cur.s)) setStage();
   if (cur && cur.s.n === 1) renderStt();
 }
@@ -437,6 +451,7 @@ function setStage() {
   if (ed) { $("#v-img").hidden = true; ed.box = compose(ep, s, ed.f, true); st.prepend(ed.box); }
   else if (live(ep, s)) { $("#v-img").hidden = true; st.prepend(compose(ep, s, frameOf(ep, s))); }
   else { $("#v-img").hidden = false; $("#v-img").src = s.src; $("#v-img").alt = `${s.label} ${s.title}`; }
+  document.fonts.ready.then(() => requestAnimationFrame(checkFit));
   $("#e-on").hidden = !photoSrc(ep, s) || !s.layer; $("#p-on").hidden = !s.layer || !assets; $("#p-back").hidden = !newPhoto(ep, s) || !!ed; $("#e-on").setAttribute("aria-pressed", ed ? "true" : "false"); $("#e-bar").hidden = !ed; $("#e-help").hidden = !ed;
 }
 
@@ -444,6 +459,17 @@ function setStage() {
 function setMarquee(t) {
   const h = $("#v-title"), sp = $("#v-title-t"); sp.textContent = t; h.classList.remove("mq");
   requestAnimationFrame(() => { const d = sp.scrollWidth - h.clientWidth; if (d > 2) { h.style.setProperty("--d", -d - 8 + "px"); h.style.setProperty("--t", Math.max(3, d / 30) + "s"); h.classList.add("mq"); } });
+}
+/* 렌더와 같은 레이아웃 검사: 글 블록이 위 글자(장 이름·연도·회사 가치)+40px와 겹치거나 장 밖으로 나가면 경고 */
+function checkFit() {
+  const w = $("#v-fit"); if (!w) return; w.hidden = true; w.textContent = "";
+  const b = $("#stage .live"), sl = b && b.querySelector(".sl"); if (!sl) return;
+  const off = e => { let v = 0; while (e && e !== sl) { v += e.offsetTop; e = e.offsetParent; } return v; };   // 슬라이드 원래 크기(1080×1350) 기준, 축소 무시
+  const y = e => off(e), yb = e => off(e) + e.offsetHeight;
+  const t = sl.querySelector(".txt"); if (!t) return;
+  const lim = (cur && cur.s.layer && cur.s.layer.lim) || 0;   // 렌더 때 잰 위 글자 아래 끝(장 이름·연도·회사 가치)
+  if (y(t) < lim + 40) { w.textContent = "글이 위쪽 글자와 겹쳐요. 제목이나 본문을 줄여 주세요(이대로면 렌더 검사에 걸려요)."; w.hidden = false; }
+  else if (yb(t) > 1350) { w.textContent = "글이 장 아래로 넘쳐요. 본문을 줄여 주세요."; w.hidden = false; }
 }
 function go(d) { if (!cur) return; const sl = cur.ep.slides, k = sl.indexOf(cur.s) + d; if (k >= 0 && k < sl.length) openViewer(cur.ep, sl[k]); }
 $("#v-prev").addEventListener("click", () => go(-1)); $("#v-next").addEventListener("click", () => go(1));
@@ -471,6 +497,7 @@ function renderStt() {
   const changed = () => {
     const b = $("#stage .live");
     if (ed && ed.box) ed.box._title(); else if (b && b._title) b._title(); else setStage();
+    requestAnimationFrame(checkFit);
     clearTimeout(sttTimer); st.textContent = ""; sttTimer = setTimeout(() => saveStitle(ep, s, st), 700);
   };
   for (const [k, label, tag] of fields) {
@@ -483,8 +510,16 @@ function renderStt() {
   rs.addEventListener("click", () => { drafts[key] = {}; for (const [k] of fields) { drafts[key][k] = s[RAW[k]] || ""; const i = document.getElementById("v-stt-" + k); if (i) i.value = drafts[key][k]; } changed(); });
   row.append(rs, st); box.append(row);
 }
+const capVal = ep => capDraft[ep.stem] != null ? capDraft[ep.stem] : captions[ep.stem] ? captions[ep.stem].text : (ep.caption || "");
+async function saveCap(ep, text, st) {
+  if (!db) { off(); return; }
+  const doc = { stem: ep.stem, text, orig: ep.caption || "", date: DATA.date, at: Date.now(), done: false };
+  try { await db.collection("captions").doc(ep.stem).set(doc); captions[ep.stem] = doc; if (capDraft[ep.stem] === text) delete capDraft[ep.stem]; st.textContent = "저장됨"; st.className = "state ok"; }
+  catch (e) { st.textContent = "저장하지 못했어요"; st.className = "state no"; }
+}
 function blanks(ep) {   // 올리기 전에 채워져 있어야 하는 칸
   const out = []; if (!tSelText(ep).trim()) out.push("표지 제목");
+  const c = capVal(ep); if (!c.trim()) out.push("설명란"); else if (c.length > 2200) out.push("설명란 2,200자 넘음");
   for (const s of ep.slides) { if (s.n === 1 || !s.layer) continue;
     if (s.title_raw != null && !fieldVal(ep, s, "text").trim()) out.push(`${s.label} 장 제목`);
     if (s.body_kind && !fieldVal(ep, s, "body").trim()) out.push(`${s.label} 본문`); }
@@ -668,6 +703,7 @@ renderEps();
   db.collection("stitles").onSnapshot(s => { stitles = {}; s.docs.forEach(d => { const x = d.data(); if (x && stems.has(x.stem)) stitles[d.id] = x; }); renderEps(); }, () => {});
   db.collection("uploads").onSnapshot(s => { uploads = {}; s.docs.forEach(d => { const x = d.data(); if (x && stems.has(x.stem)) uploads[d.id] = x; }); renderEps(); }, () => {});
   db.collection("photos").onSnapshot(s => { photos = {}; s.docs.forEach(d => { const x = d.data(); if (x && stems.has(x.stem)) photos[d.id] = x; }); renderEps(); if (cur && !ed) setStage(); }, () => {});
+  db.collection("captions").onSnapshot(s => { captions = {}; s.docs.forEach(d => { const x = d.data(); if (x && stems.has(x.stem)) captions[d.id] = x; }); if (!document.activeElement || !String(document.activeElement.id).startsWith("cap-")) renderEps(); }, () => {});
   db.collection("decisions").onSnapshot(s => { decisions = {}; s.docs.forEach(d => { decisions[d.id] = d.data(); }); renderBottom(); }, () => {});
 })();
 </script>

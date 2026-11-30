@@ -77,6 +77,15 @@ def render_css():
     return "\n".join(out)
 
 
+def final_caption(ep):
+    sys.path.insert(0, str(ROOT))
+    import render
+    try:
+        return render.final_caption(ep)
+    except Exception:
+        return ep.get("caption") or ""
+
+
 def build(stems):
     eps = []
     for stem in stems:
@@ -115,6 +124,7 @@ def build(stems):
             "fixed": json.loads((src / "fixed.json").read_text()) if (src / "fixed.json").exists() else [],
             "slides": slides,
             "accent": lay["accent"],
+            "caption": final_caption(ep),   # 게시되는 설명란 그대로(출처 뺌·질문 넣음, render.final_caption)
             "count": len(ep["slides"]) + (0 if ep.get("no_promo") else 1),   # 게시 장 수(홍보 장 포함): 10장 이하 = Metricool, 넘으면 Aside
         })
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))

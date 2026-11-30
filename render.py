@@ -422,7 +422,8 @@ def main(path, check_only=False, legacy=False, preview=False):
             if preview:   # 9장 프리뷰 페이지: 사진·글자 블록을 뺀 층(fg/NN.png, 투명) + 글자 블록 HTML → 페이지가 사진 틀·제목을 바꾸며 실시간으로 합성
                 info = pg.evaluate("""() => { const s = document.querySelector('.s'), t = document.querySelector('.txt'), sh = document.querySelector('.shade');
                   const ix = document.querySelector('.idx');
-                  const r = {cls: s.className, txt: t ? t.outerHTML : '', shade: sh ? sh.className : '', idx: ix ? ix.outerHTML : ''};
+                  let lim = 0; for (const q of ['.idx','.when','.val','.pg']) { const el = document.querySelector(q); if (el) lim = Math.max(lim, el.getBoundingClientRect().bottom); }
+                  const r = {cls: s.className, txt: t ? t.outerHTML : '', shade: sh ? sh.className : '', idx: ix ? ix.outerHTML : '', lim};
                   if (ix) ix.style.visibility = 'hidden';   // 장 이름(01 · 배경)도 페이지에서 고칠 수 있게 따로
                   document.querySelectorAll('.bg').forEach(e => e.style.display = 'none');
                   document.documentElement.style.background = document.body.style.background = 'transparent';
