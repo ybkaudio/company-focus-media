@@ -35,6 +35,12 @@ def build(stems):
             label = "표지" if i == 1 else s.get("index", f"{i - 1:02d}")
             slides.append({"n": i, "label": label, "title": (s.get("title") or "").replace("\n", " / "),
                            "src": f"img/{stem}/{i:02d}.jpg"})
+        cover = None
+        if (src / "cover-bg.png").exists() and (src / "cover.json").exists():   # 고른 제목을 표지에 실시간으로 얹기(render --preview가 만듦)
+            im = Image.open(src / "cover-bg.png").convert("RGB")
+            im.thumbnail((720, 900))
+            im.save(SITE / "img" / stem / "cover-bg.jpg", quality=82, optimize=True)
+            cover = {**json.loads((src / "cover.json").read_text()), "bg": f"img/{stem}/cover-bg.jpg"}
         tf, wf = src / "titles.json", src / "warnings.txt"
         eps.append({
             "stem": stem,
@@ -45,6 +51,7 @@ def build(stems):
             "recs": json.loads((src / "recs.json").read_text()) if (src / "recs.json").exists() else [],
             "fixed": json.loads((src / "fixed.json").read_text()) if (src / "fixed.json").exists() else [],
             "slides": slides,
+            "cover": cover,
         })
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
     data = {"date": now.strftime("%m/%d"), "updated": now.strftime("%m/%d %H:%M"), "episodes": eps}

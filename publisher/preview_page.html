@@ -1,13 +1,13 @@
 <title>기업집중탐구 매일 프리뷰</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap">
 <style>
-/* 레이아웃: 어두운 바탕 + 호박색 빛, 유리 패널(얇은 테두리·큰 둥근 모서리), 알약 버튼. 위 = 편(제목 별점·장 격자), 아래에서 두 번째 = 결정, 맨 아래 = 알아서 고친 것. 사용자 참고 디자인(11/30) */
+/* 레이아웃: 어두운 바탕 + 호박색 빛, 유리 패널(얇은 테두리·큰 둥근 모서리), 알약 버튼. 위 = 편(제목 목록·장 격자, 고른 제목은 표지에 실시간), 아래에서 두 번째 = 결정, 맨 아래 = 알아서 고친 것. 사용자 참고 디자인(11/30) */
 :root{
   --bg:#0b0a09; --fg:#f2efe9; --mute:#a59d93; --faint:#6f6860;
   --glass:rgba(255,255,255,.045); --glass2:rgba(255,255,255,.08); --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.22);
-  --star:#ffb347; --ok:#9fe0b4; --no:#ff9b85; --pin:#ffb347;
+  --star:#ffb347; --a:#1f6fb2; --ok:#9fe0b4; --no:#ff9b85; --pin:#ffb347;
   --sans:"Inter","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;
   color-scheme:dark;
 }
@@ -30,18 +30,25 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;
 .ephead h2{margin:0;font-weight:300;font-size:clamp(30px,5vw,52px);letter-spacing:-.035em;line-height:1.05}
 .ephead .co{color:var(--mute);font-size:15px;padding-bottom:6px}
 .ephead .cnt{margin-left:auto;color:var(--faint);font-size:12px;padding-bottom:8px;font-variant-numeric:tabular-nums}
-.tlist{display:flex;flex-direction:column}
-.trow{display:flex;align-items:center;gap:14px;padding:13px 2px;border-top:1px solid var(--line)}
-.trow:first-child{border-top:0}
-.trow .k{color:var(--faint);font-size:12px;width:1.4em;font-variant-numeric:tabular-nums}
-.trow .t{flex:1;min-width:0;font-size:18px;font-weight:400;letter-spacing:-.01em}
-.stars{display:flex;gap:2px;flex-shrink:0}
-.star{background:none;border:0;padding:4px;cursor:pointer;color:var(--faint);font-size:20px;line-height:1}
-.star.on{color:var(--star)}
-.star:hover{color:var(--star)}
-.own{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.own input{flex:1 1 260px;min-width:0;font:inherit;font-size:16px;font-weight:400;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--fg)}
+.tpanel{padding:16px 18px}
+.tlist{display:flex;flex-direction:column;margin-top:6px}
+.trow{display:flex;align-items:center;gap:10px;padding:2px 6px;border-top:1px solid var(--line);border-radius:10px}
+.trow:first-child{border-top-color:transparent}
+.trow.sel{background:rgba(255,179,71,.09);border-top-color:transparent}
+.trow.sel+.trow{border-top-color:transparent}
+.pick{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:5px 0;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.pick .dot{flex-shrink:0;width:14px;height:14px;border-radius:50%;border:1px solid var(--line2)}
+.trow.sel .pick .dot{border-color:var(--star);background:radial-gradient(circle,var(--star) 0 3.5px,transparent 4.5px)}
+.pick .t{flex:1;min-width:0;font-size:13.5px;font-weight:400;overflow-wrap:anywhere}
+.pick .tag{flex-shrink:0;font-size:10px;letter-spacing:.06em;color:var(--star);border:1px solid rgba(255,179,71,.4);border-radius:999px;padding:1px 7px}
+.mini{font:inherit;font-size:11px;font-weight:400;color:var(--mute);background:none;border:1px solid transparent;border-radius:999px;padding:4px 10px;cursor:pointer;flex-shrink:0}
+.mini:hover{color:var(--fg);border-color:var(--line)}
+.trow input{flex:1;min-width:0;font:inherit;font-size:14px;font-weight:400;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(0,0,0,.35);color:var(--fg)}
+.trow input:focus{outline:none;border-color:var(--star)}
+.own{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.own input{flex:1 1 240px;min-width:0;font:inherit;font-size:14px;font-weight:400;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--fg)}
 .own input:focus{outline:none;border-color:var(--line2)}
+.own .pill{padding:9px 18px}
 .pill{font:inherit;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:12px 22px;cursor:pointer;
   color:var(--fg);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.35)}
 .pill:hover{border-color:var(--line2)}
@@ -69,6 +76,18 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;
 .state.ok{color:var(--ok)} .state.no{color:var(--no)}
 .fitem{display:flex;gap:10px;font-size:14px}
 .fitem .g{color:var(--star);flex-shrink:0}
+/* 표지 실시간: 글자 뺀 표지 배경 위에 렌더와 같은 글자 블록(1080×1350을 줄여서) */
+.live{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:12px;background:#000}
+.stage .live{border-radius:0}
+.sl{position:absolute;left:0;top:0;width:1080px;height:1350px;transform-origin:0 0;background-size:100% 100%;color:#fff;
+  font-family:"Noto Sans KR","Noto Sans CJK KR",sans-serif;font-weight:400;line-height:normal;word-break:keep-all;text-align:left;pointer-events:none}
+.sl .txt{position:absolute;left:80px;right:80px;bottom:120px}
+.sl h1{margin:0;font-size:90px;line-height:1.2;font-weight:900;letter-spacing:-.025em;white-space:pre-line}
+.sl .dv{width:84px;height:5px;background:var(--a);margin:44px 0 40px}
+.sl p{margin:0;font-size:36px;line-height:1.55;color:#ececf0;font-weight:400}
+.sl .who{font-size:42px;font-weight:700;color:#fff;margin-bottom:6px;letter-spacing:-.01em}
+.sl .handle{font-size:30px;letter-spacing:.28em;font-weight:700;margin-bottom:34px;color:#fff}
+.sl.on h1,.sl.on p,.sl.on .who,.sl.on .handle{text-shadow:1px 0 0 rgba(0,0,0,.5),-1px 0 0 rgba(0,0,0,.5),0 1px 0 rgba(0,0,0,.5),0 -1px 0 rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.5)}
 /* 장 보기: 왼쪽 사진(누른 곳에 핀), 오른쪽 의견 목록 */
 .viewer{position:fixed;inset:0;z-index:30;background:rgba(5,4,3,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:auto;
   padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
@@ -130,7 +149,29 @@ textarea:focus{outline:none;border-color:var(--line2)}
 const DATA = JSON.parse(document.getElementById("data").textContent);
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-let db = null, notes = [], ratings = {}, decisions = {}, cur = null, pending = null, hl = null;
+let db = null, notes = [], titleState = {}, decisions = {}, cur = null, pending = null, hl = null, editing = null;
+
+/* 표지 제목 목록: db titles/<stem> = {items:[{id,text,src:"rec"|"own"}], sel}. 없으면 추천 5개로 시작. 렌더 때 sel 제목을 씀 */
+const tItems = ep => (titleState[ep.stem] && titleState[ep.stem].items) || ep.titles.map((t, k) => ({ id: "r" + (k + 1), text: t, src: "rec" }));
+const tSel = ep => (titleState[ep.stem] && titleState[ep.stem].sel) || null;
+const tSelText = ep => { const it = tItems(ep).find(x => x.id === tSel(ep)); return it ? it.text : ""; };
+async function saveTitles(ep, items, sel) {
+  titleState[ep.stem] = { items, sel }; renderEps();
+  if (!db) { off(); return; }
+  try { await db.collection("titles").doc(ep.stem).set({ stem: ep.stem, items, sel, date: DATA.date, at: Date.now() }); }
+  catch (e) { off("제목 목록을 저장하지 못했어요. 잠시 뒤 다시 해 주세요."); }
+}
+
+/* 고른 제목을 얹은 표지(렌더와 같은 글자 블록). 글자 블록은 render.py가 만든 것 그대로, 제목만 바꿔 넣음 */
+const ro = new ResizeObserver(es => { for (const e of es) { const sl = e.target.firstChild; if (sl) sl.style.transform = `scale(${e.target.clientWidth / 1080})`; } });
+function liveCover(ep) {
+  const c = ep.cover, box = el("div", "live"), sl = el("div", "sl" + (c.shadeOn ? " on" : ""));
+  sl.style.backgroundImage = `url("${c.bg}")`; sl.style.setProperty("--a", c.accent);
+  sl.innerHTML = c.txt;
+  const h1 = sl.querySelector("h1"); if (h1) h1.textContent = tSelText(ep).replace(/\s+\/\s+/g, "\n");
+  box.append(sl); ro.observe(box);
+  return box;
+}
 
 $("#stamp").textContent = `DAILY PREVIEW,  ${DATA.updated} 갱신`;
 $("#count").textContent = `${DATA.episodes.length}편`;
@@ -151,51 +192,63 @@ function renderEps() {
     head.append(el("h2", null, ep.name), el("span", "co", ep.company), el("span", "cnt", `${ep.slides.length}장`));
     sec.append(lab, head);
 
-    const tp = el("div", "panel");
-    const tl = el("div", "lbl"); tl.append(el("span", "g", "◇"), el("span", null, "표지 제목 추천"));
+    const tp = el("div", "panel tpanel");
+    const tl = el("div", "lbl"); tl.append(el("span", "g", "◇"), el("span", null, "표지 제목"));
     tp.append(tl);
-    const list = el("div", "tlist");
-    ep.titles.forEach((t, k) => {
-      const row = el("div", "trow");
-      row.append(el("span", "k", String(k + 1)), el("span", "t", t));
-      const st = el("div", "stars"); st.setAttribute("role", "group"); st.setAttribute("aria-label", `${t} 별점`);
-      const now = (ratings[`${ep.stem}-${k}`] || {}).stars || 0;
-      for (let v = 1; v <= 5; v++) {
-        const b = el("button", "star" + (v <= now ? " on" : ""), "★"); b.type = "button";
-        b.setAttribute("aria-label", `${v}점`); b.setAttribute("aria-pressed", v === now ? "true" : "false");
-        b.addEventListener("click", () => rate(ep.stem, k, t, v === now ? 0 : v));
-        st.append(b);
+    const list = el("div", "tlist"), items = tItems(ep), sel = tSel(ep);
+    items.forEach((it, k) => {
+      const row = el("div", "trow" + (it.id === sel ? " sel" : ""));
+      const key = `${ep.stem}:${it.id}`;
+      if (editing === key) {
+        const inp = el("input"); inp.id = "edit-" + ep.stem; inp.value = keep[inp.id] != null ? keep[inp.id] : it.text; inp.setAttribute("aria-label", "제목 수정");
+        const ok = el("button", "mini", "저장"), no = el("button", "mini", "취소"); ok.type = no.type = "button";
+        const done = () => { const v = inp.value.trim(); editing = null; if (v && v !== it.text) saveTitles(ep, items.map(x => x.id === it.id ? { ...x, text: v } : x), sel); else renderEps(); };
+        ok.addEventListener("click", done); no.addEventListener("click", () => { editing = null; renderEps(); });
+        inp.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) done(); if (e.key === "Escape") { editing = null; renderEps(); } });
+        row.append(inp, ok, no);
+        setTimeout(() => { const f = document.getElementById(inp.id); if (f && document.activeElement !== f) f.focus(); }, 0);
+      } else {
+        const pk = el("button", "pick"); pk.type = "button"; pk.setAttribute("aria-pressed", it.id === sel ? "true" : "false");
+        pk.append(el("span", "dot"), el("span", "t", it.text));
+        if (it.src === "own") pk.append(el("span", "tag", "직접"));
+        pk.addEventListener("click", () => saveTitles(ep, items, it.id === sel ? null : it.id));
+        const ed = el("button", "mini", "수정"), del = el("button", "mini", "삭제"); ed.type = del.type = "button";
+        ed.setAttribute("aria-label", `${it.text} 수정`); del.setAttribute("aria-label", `${it.text} 삭제`);
+        ed.addEventListener("click", () => { editing = key; delete keep["edit-" + ep.stem]; renderEps(); });
+        del.addEventListener("click", () => saveTitles(ep, items.filter(x => x.id !== it.id), it.id === sel ? null : sel));
+        row.append(pk, ed, del);
       }
-      row.append(st); list.append(row);
+      list.append(row);
     });
     tp.append(list);
     const own = el("div", "own");
     const inp = el("input"); inp.id = "own-" + ep.stem; inp.setAttribute("aria-label", "표지 제목 직접 쓰기");
     if (keep[inp.id]) inp.value = keep[inp.id];
     const ob = el("button", "pill warm", "직접 쓰기"); ob.type = "button";
-    ob.addEventListener("click", async () => { const v = inp.value.trim(); if (v && await add({ stem: ep.stem, slide: 0, kind: "title", text: v })) inp.value = ""; });
+    const addOwn = () => { const v = inp.value.trim(); if (!v) return; inp.value = ""; keep[inp.id] = ""; const id = "o" + Date.now(); saveTitles(ep, [...items, { id, text: v, src: "own" }], id); };
+    ob.addEventListener("click", addOwn);
+    inp.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) addOwn(); });
     own.append(inp, ob); tp.append(own);
-    const mine = notes.filter(x => x.stem === ep.stem && x.kind === "title");
-    if (mine.length) tp.append(el("div", "note", "직접 쓴 제목: " + mine.map(x => x.text).join(" · ")));
     sec.append(tp);
 
     const grid = el("div", "grid");
     for (const s of ep.slides) {
       const c = el("button", "card"); c.type = "button";
       c.setAttribute("aria-label", `${s.label} 의견 달기`);
-      const img = el("img"); img.src = s.src; img.alt = `${s.label} ${s.title}`; img.loading = "lazy";
-      c.append(img);
+      if (s.n === 1 && ep.cover) c.append(liveCover(ep));
+      else { const img = el("img"); img.src = s.src; img.alt = `${s.label} ${s.title}`; img.loading = "lazy"; c.append(img); }
       const n = slideNotes(ep.stem, s.n).length;
       if (n) c.append(el("span", "badge", `의견 ${n}`));
-      const cap = el("div", "cap"); cap.append(el("b", null, s.label), el("span", null, s.title)); c.append(cap);
+      const cap = el("div", "cap"); cap.append(el("b", null, s.label), el("span", null, s.n === 1 ? tSelText(ep) : s.title)); c.append(cap);
       c.addEventListener("click", () => openViewer(ep, s));
       grid.append(c);
     }
     sec.append(grid);
     root.append(sec);
   });
-  if (fid && fid.startsWith("own-")) { const f = document.getElementById(fid); if (f) f.focus({ preventScroll: true }); }
+  if (fid && (fid.startsWith("own-") || fid.startsWith("edit-"))) { const f = document.getElementById(fid); if (f) f.focus({ preventScroll: true }); }
   renderBottom();
+  if (cur && cur.s.n === 1) setStage();
 }
 
 function renderBottom() {
@@ -230,11 +283,16 @@ function renderBottom() {
 
 function openViewer(ep, s) {
   cur = { ep, s }; pending = null; hl = null;
-  $("#v-img").src = s.src; $("#v-img").alt = `${s.label} ${s.title}`;
+  setStage();
   $("#v-title").textContent = `${ep.name} · ${s.label}`;
   $("#v-status").textContent = "";
   $("#viewer").hidden = false; document.body.style.overflow = "hidden";
   drawPins();
+}
+function setStage() {
+  const { ep, s } = cur, st = $("#stage"), old = st.querySelector(".live"); if (old) { ro.unobserve(old); old.remove(); }
+  if (s.n === 1 && ep.cover) { $("#v-img").hidden = true; st.prepend(liveCover(ep)); }
+  else { $("#v-img").hidden = false; $("#v-img").src = s.src; $("#v-img").alt = `${s.label} ${s.title}`; }
 }
 function closeViewer() { $("#viewer").hidden = true; document.body.style.overflow = ""; cur = null; pending = null; }
 function drawPins() {
@@ -260,7 +318,7 @@ function drawPins() {
   });
 }
 $("#stage").addEventListener("click", e => {
-  const r = $("#v-img").getBoundingClientRect();
+  const r = ($("#stage").querySelector(".live") || $("#v-img")).getBoundingClientRect();
   pending = { x: Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)), y: Math.max(0, Math.min(100, (e.clientY - r.top) / r.height * 100)) };
   hl = null; drawPins(); $("#v-text").focus({ preventScroll: true });
 });
@@ -281,11 +339,6 @@ async function add(doc, st) {
   try { await db.collection("feedback").add({ ...doc, date: DATA.date, at: Date.now(), done: false }); if (st) { st.textContent = "남겼어요"; st.className = "state ok"; } return true; }
   catch (e) { const m = e && e.code === "not_granted" ? "이 계정은 저장할 수 없어요." : "저장하지 못했어요. 잠시 뒤 다시 눌러 주세요."; if (st) { st.textContent = m; st.className = "state no"; } else off(m); return false; }
 }
-async function rate(stem, k, title, stars) {
-  if (!db) { off(); return; }
-  try { await db.collection("ratings").doc(`${stem}-${k}`).set({ stem, k, title, stars, date: DATA.date, at: Date.now() }); }
-  catch (e) { off("별점을 저장하지 못했어요. 잠시 뒤 다시 눌러 주세요."); }
-}
 async function decide(stem, r, choice) {
   if (!db) { off(); return; }
   try { await db.collection("decisions").doc(`${stem}-${r.id}`).set({ stem, id: r.id, text: r.text, choice, date: DATA.date, at: Date.now(), done: false }); }
@@ -298,7 +351,7 @@ renderEps();
   if (!db) { off(); return; }
   const stems = new Set(DATA.episodes.map(e => e.stem));
   db.collection("feedback").orderBy("at", "asc").onSnapshot(s => { notes = s.docs.map(d => d.data()).filter(x => x && stems.has(x.stem)); renderEps(); drawPins(); }, () => {});
-  db.collection("ratings").onSnapshot(s => { ratings = {}; s.docs.forEach(d => { ratings[d.id] = d.data(); }); renderEps(); }, () => {});
+  db.collection("titles").onSnapshot(s => { s.docs.forEach(d => { if (stems.has(d.id)) titleState[d.id] = d.data(); }); renderEps(); }, () => {});
   db.collection("decisions").onSnapshot(s => { decisions = {}; s.docs.forEach(d => { decisions[d.id] = d.data(); }); renderBottom(); }, () => {});
 })();
 </script>

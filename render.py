@@ -402,6 +402,12 @@ def main(path, check_only=False, legacy=False, preview=False):
             if bad:
                 sys.exit(f"{i:02d}장 레이아웃 문제: {bad}. 본문·제목을 줄이고 다시 렌더")
             pg.screenshot(path=str(out / f"{i:02d}.png"))
+            if preview and s.get("type") == "cover":   # 9장 프리뷰 페이지: 표지 글자 블록 + 글자 뺀 배경 → 고른 제목을 실시간으로 얹어 보여 줌
+                info = pg.evaluate("""() => { const t = document.querySelector('.txt'), sh = document.querySelector('.shade');
+                  const r = {txt: t.outerHTML, shadeOn: !!(sh && sh.classList.contains('on'))}; t.style.visibility = 'hidden'; return r; }""")
+                pg.screenshot(path=str(out / "cover-bg.png"))
+                info["accent"] = ep["accent"]
+                (out / "cover.json").write_text(json.dumps(info, ensure_ascii=False))
         b.close()
     (out / "caption.txt").write_text(final_caption(ep))
     if preview:
