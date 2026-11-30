@@ -2,6 +2,7 @@
 """공동 원고 문서의 편 탭(Anthropic 형식, textbook/08-문서.md) → episodes/<stem>.json + photos/.
   python3 publisher/doc2episode.py <read_doc 결과 파일> "<탭 제목 또는 t.탭ID>" <stem>        # 바꿀 것만 보여 줌
   python3 publisher/doc2episode.py <read_doc 결과 파일> "<탭 제목 또는 t.탭ID>" <stem> --apply
+  (--preview 를 붙이면 표지 제목이 비어도 멈추지 않음 = 9장 매일 프리뷰용)
 
 read_doc 결과 파일 = Google Docs 커넥터 read_doc(documentId=공동 문서) 출력(크면 도구가 파일로 저장해 줌).
 문서가 원본(사용자가 사진을 바꾸거나 글을 고침). 이 스크립트는 문서 → JSON 방향으로만 맞춤:
@@ -131,9 +132,9 @@ def main():
                 sl[key2] = val
         if k == 0:
             t = field(L, "표지 제목")
-            if not t:
+            if not t and "--preview" not in sys.argv:
                 sys.exit("표지 제목이 비어 있음 = 아직 확정 아님")
-            setv("title", t.replace(" / ", "\n"), "표지 제목")
+            setv("title", (t or "").replace(" / ", "\n"), "표지 제목")   # --preview: 매일 프리뷰(9장)는 표지 제목 자리를 비워 렌더
         else:
             t = field(L, "장 제목")
             if t:

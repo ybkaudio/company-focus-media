@@ -347,23 +347,26 @@ def ch8_check(ep, cap):
         bad.append("음악: 대안 1곡 없음 (textbook 8장 음악 추천)")
     return bad
 
-def main(path, check_only=False, legacy=False):
+def main(path, check_only=False, legacy=False, preview=False):
     path = pathlib.Path(path)
     ep = _rename(json.loads(path.read_text()))
     slides = ep["slides"]
     assert 1 <= len(slides) <= 20, "인스타 캐러셀은 최대 20장"
     resolve_photos(slides, path)
     bad = rule_check(ep, path, legacy)
+    warn = []   # --preview(9장 매일 프리뷰): 멈추지 않고 걸린 곳을 warnings.txt로
+    if bad and preview:
+        warn += bad; bad = []
     if bad:   # textbook/ 규칙 자동 멈춤 (11/23 규칙 정리)
         sys.exit("규칙 점검에 걸림(textbook/ 참고). 고치고 다시:\n- " + "\n- ".join(bad))
-    if not legacy and len(slides) <= 19 and not ep.get("no_promo"):
+    if not legacy and not preview and len(slides) <= 19 and not ep.get("no_promo"):
         slides.append({"type": "promo", "index": "홍보"}); ep["_promo"] = True
     if check_only:
         print(f"규칙 점검 통과: {path.stem} ({len(slides)}장{', 홍보 장 포함' if ep.get('_promo') else ''})")
         return
     check_font()
     from playwright.sync_api import sync_playwright   # --check는 playwright 없이 돌게
-    out = pathlib.Path("out") / path.stem
+    out = pathlib.Path("out") / ("preview" if preview else "") / path.stem
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("[0-9]*.png"):
         old.unlink()
@@ -392,11 +395,15 @@ def main(path, check_only=False, legacy=False):
                       if (a.left < b.right + 8 && a.right > b.left - 8 && a.top < b.bottom + 8 && a.bottom > b.top - 8)
                         return `스티커가 ${q} 글자와 겹침(스티커 top·size 조정)`; } } } }
               return null; }""")
+            if bad and preview:
+                warn.append(f"{i:02d}장 레이아웃 문제: {bad}"); bad = None
             if bad:
                 sys.exit(f"{i:02d}장 레이아웃 문제: {bad}. 본문·제목을 줄이고 다시 렌더")
             pg.screenshot(path=str(out / f"{i:02d}.png"))
         b.close()
     (out / "caption.txt").write_text(final_caption(ep))
+    if preview:
+        (out / "warnings.txt").write_text("\n".join(warn) + ("\n" if warn else ""))
     (out / "comment.txt").write_text("")
     # 장별 필요한 사진 목록 (photos 폴더에 01.jpg부터 이 순서로 넣으면 자동 반영)
     hints = [f"{i:02d}.jpg  {s.get('index', '표지')}: {s.get('photo_hint', '')}" for i, s in enumerate(slides, 1)]
@@ -416,4 +423,5 @@ if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     # --check: 렌더 없이 규칙 점검만 (textbook/08·10장)
     # --legacy: 이미 게시된 옛 편(번호·옛 장 이름)을 다시 렌더할 때만
-    main(args[0], check_only="--check" in sys.argv, legacy="--legacy" in sys.argv)
+    # --preview: 9장 매일 프리뷰. 규칙·레이아웃에 걸려도 멈추지 않고 out/preview/<stem>/warnings.txt에 적음, 홍보 장 없음
+    main(args[0], check_only="--check" in sys.argv, legacy="--legacy" in sys.argv, preview="--preview" in sys.argv)
