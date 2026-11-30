@@ -92,6 +92,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;
 /* 사진 편집(파워포인트처럼): 테두리 = 고른 사진, 모서리·변 손잡이, 자르기 땐 검은 막대 */
 .stage.editing,.stage.editing .live{overflow:visible;cursor:default}
 .stage.editing{border-color:transparent}
+.stage.drop{outline:2px dashed var(--star);outline-offset:4px}
 .stage.editing .clip{outline:calc(1.5px / var(--k,1)) dashed rgba(255,255,255,.55)}
 .sl .edf{position:absolute;pointer-events:auto;cursor:move;outline:calc(2px / var(--k,1)) solid var(--star)}
 .sl .hd{position:absolute;width:calc(16px / var(--k,1));height:calc(16px / var(--k,1));margin:calc(-8px / var(--k,1)) 0 0 calc(-8px / var(--k,1));
@@ -151,7 +152,7 @@ __RENDERCSS__
 </style>
 
 <div class="wrap">
-  <nav class="bar"><span class="mark">cf.</span><span id="stamp">DAILY PREVIEW</span><span class="sp" id="count"></span></nav>
+  <nav class="bar"><span class="mark">cf.</span><span id="stamp">DAILY PREVIEW</span><span class="sp" id="count"></span><button class="pill" id="install" type="button" hidden>데스크톱 앱으로 설치</button></nav>
   <div class="off" id="offline" hidden>이 화면에서는 저장이 꺼져 있어요. claude.ai에 로그인한 상태로 열면 저장돼요.</div>
   <main id="eps" class="wrap" style="gap:56px"></main>
   <section class="sec" id="decide" hidden><div class="lbl"><span class="g">◇</span>결정이 필요한 수정</div><div class="dlist" id="dlist"></div></section>
@@ -179,6 +180,9 @@ __RENDERCSS__
         <h4 id="v-title"><span id="v-title-t"></span></h4>
         <button class="pill nav" id="v-next" type="button" aria-label="다음 장">›</button>
         <button class="pill" id="e-on" type="button">배경 사진 선택</button>
+        <button class="pill" id="p-on" type="button" hidden>사진 바꾸기</button>
+        <button class="pill" id="p-back" type="button" hidden>원래 사진</button>
+        <input type="file" id="p-file" accept="image/jpeg,image/png,image/webp" hidden>
       </div>
       <div class="stt" id="v-stt"></div>
       <div class="note" id="v-hint">사진에서 의견을 달 곳을 누르세요.</div>
@@ -197,12 +201,13 @@ __RENDERCSS__
   </div>
 </div>
 
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
 <script type="application/json" id="data">__DATA__</script>
 <script>
 const DATA = JSON.parse(document.getElementById("data").textContent);
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-let db = null, notes = [], titleState = {}, decisions = {}, frames = {}, stitles = {}, drafts = {}, uploads = {}, armed = null, ed = null, cur = null, pending = null, hl = null, editing = null;
+let db = null, notes = [], titleState = {}, decisions = {}, frames = {}, photos = {}, assets = null, stitles = {}, drafts = {}, uploads = {}, armed = null, ed = null, cur = null, pending = null, hl = null, editing = null;
 
 /* 표지 제목 목록: db titles/<stem> = {items:[{id,text,src:"rec"|"own"}], sel}. 없으면 추천 5개로 시작. 렌더 때 sel 제목을 씀 */
 const tItems = ep => (titleState[ep.stem] && titleState[ep.stem].items) || ep.titles.map((t, k) => ({ id: "r" + (k + 1), text: t, src: "rec" }));
@@ -219,7 +224,17 @@ async function saveTitles(ep, items, sel) {
    photo_frame = 보이는 사진 상자 x,y,w,h(1080×1350 기준 px) + 원본에서 잘라 낸 비율 cl,ct,cr,cb. render.py frame_html()과 같음 */
 const pad = n => String(n).padStart(2, "0");
 const fkey = (ep, s) => `${ep.stem}-${pad(s.n)}`;
-const frameOf = (ep, s) => { const d = frames[fkey(ep, s)]; return d ? { x: d.x, y: d.y, w: d.w, h: d.h, cl: d.cl, ct: d.ct, cr: d.cr, cb: d.cb } : s.frame0 ? { ...s.frame0 } : null; };
+/* 바꾼 사진: db photos/<stem>-<NN> = {asset(올린 파일 id), w, h}. 있으면 원래 사진 대신 쓰고, 틀은 그 사진에 맞춘 것만 씀 */
+const newPhoto = (ep, s) => { const p = photos[fkey(ep, s)]; return p && p.asset ? p : null; };
+const photoSrc = (ep, s) => { const p = newPhoto(ep, s); return p ? "/_blob/" + p.asset : s.photo; };
+function defaultFrame(w, h) {   // render.py가 photo_frame 없이 놓는 자리와 같음(preview_page.py default_frame)
+  if (w / h >= 1) return { x: 0, y: 0, w: 1080, h: Math.round(1080 * h / w * 10) / 10, cl: 0, ct: 0, cr: 0, cb: 0 };
+  const k = Math.max(1080 / w, 1350 / h); return { x: Math.round((1080 - w * k) / 2 * 10) / 10, y: 0, w: w * k, h: h * k, cl: 0, ct: 0, cr: 0, cb: 0 };
+}
+const frame0Of = (ep, s) => { const p = newPhoto(ep, s); return p ? defaultFrame(p.w, p.h) : s.frame0 ? { ...s.frame0 } : null; };
+const frameOf = (ep, s) => { const d = frames[fkey(ep, s)], p = newPhoto(ep, s);
+  if (d && (d.asset || null) === (p ? p.asset : null)) return { x: d.x, y: d.y, w: d.w, h: d.h, cl: d.cl, ct: d.ct, cr: d.cr, cb: d.cb };
+  return frame0Of(ep, s); };
 const full = f => { const FW = f.w / Math.max(1e-6, 1 - f.cl - f.cr), FH = f.h / Math.max(1e-6, 1 - f.ct - f.cb); return { x: f.x - f.cl * FW, y: f.y - f.ct * FH, w: FW, h: FH }; };
 const fromFull = (F, x, y, w, h) => ({ x, y, w, h, cl: (x - F.x) / F.w, ct: (y - F.y) / F.h, cr: 1 - (x + w - F.x) / F.w, cb: 1 - (y + h - F.y) / F.h });
 const ro = new ResizeObserver(es => { for (const e of es) { const sl = e.target.firstChild; if (sl) { const k = e.target.clientWidth / 1080; sl.style.transform = `scale(${k})`; sl.style.setProperty("--k", k); } } });
@@ -250,10 +265,10 @@ function bodyHtml(t) {   // render.py lines()와 같은 규칙: 30자 넘는 줄
 function compose(ep, s, f, editing) {
   const box = el("div", "live"), L = s.layer;
   const sl = el("div", "sl " + L.cls.split(/\s+/).filter(c => c && c !== "s").join(" ")); sl.style.setProperty("--a", ep.accent);
-  const F = f && s.photo ? full(f) : null, ghost = editing && F ? photoBox(s.photo, f, F, "pbox ghost") : null;
+  const src = photoSrc(ep, s), F = f && src ? full(f) : null, ghost = editing && F ? photoBox(src, f, F, "pbox ghost") : null;
   if (ghost) sl.append(ghost);
   const clip = el("div", "clip"); let pb = null;
-  if (F) { pb = photoBox(s.photo, f, F, "pbox"); fade(pb, f); clip.append(pb); }
+  if (F) { pb = photoBox(src, f, F, "pbox"); fade(pb, f); clip.append(pb); }
   sl.append(clip);
   const fg = el("img", "fgl"); fg.src = s.fg; fg.alt = ""; sl.append(fg);
   if (L.shade) { const m = el("div", L.shade); m.style.display = "none"; sl.append(m); }   // 렌더의 '.shade.on ~ .txt' 글자 그림자 규칙이 그대로 걸리게
@@ -283,7 +298,7 @@ function compose(ep, s, f, editing) {
   box.append(sl); ro.observe(box);
   return box;
 }
-const live = (ep, s) => !!s.layer && (s.n === 1 || !!frames[fkey(ep, s)] || titleChanged(ep, s));
+const live = (ep, s) => !!s.layer && (s.n === 1 || !!frames[fkey(ep, s)] || !!newPhoto(ep, s) || titleChanged(ep, s));
 
 $("#stamp").textContent = `DAILY PREVIEW,  ${DATA.updated} 갱신`;
 $("#count").textContent = `${DATA.episodes.length}편`;
@@ -359,7 +374,7 @@ function renderEps() {
       if (live(ep, s)) c.append(compose(ep, s, frameOf(ep, s)));
       else { const img = el("img"); img.src = s.src; img.alt = `${s.label} ${s.title}`; img.loading = "lazy"; c.append(img); }
       const n = slideNotes(ep.stem, s.n).length;
-      const tags = [n ? `의견 ${n}` : "", frames[fkey(ep, s)] ? "사진 수정" : "", stitles[skey(ep, s)] ? "글 수정" : ""].filter(Boolean);
+      const tags = [n ? `의견 ${n}` : "", newPhoto(ep, s) ? "사진 바꿈" : frames[fkey(ep, s)] ? "사진 수정" : "", stitles[skey(ep, s)] ? "글 수정" : ""].filter(Boolean);
       if (tags.length) c.append(el("span", "badge", tags.join(" · ")));
       const cap = el("div", "cap"); cap.append(el("b", null, s.label), el("span", null, slideTitle(ep, s).replace(/\n/g, " / "))); c.append(cap);
       c.addEventListener("click", () => openViewer(ep, s));
@@ -419,7 +434,7 @@ function setStage() {
   if (ed) { $("#v-img").hidden = true; ed.box = compose(ep, s, ed.f, true); st.prepend(ed.box); }
   else if (live(ep, s)) { $("#v-img").hidden = true; st.prepend(compose(ep, s, frameOf(ep, s))); }
   else { $("#v-img").hidden = false; $("#v-img").src = s.src; $("#v-img").alt = `${s.label} ${s.title}`; }
-  $("#e-on").hidden = !s.photo || !s.layer; $("#e-on").setAttribute("aria-pressed", ed ? "true" : "false"); $("#e-bar").hidden = !ed; $("#e-help").hidden = !ed;
+  $("#e-on").hidden = !photoSrc(ep, s) || !s.layer; $("#p-on").hidden = !s.layer || !assets; $("#p-back").hidden = !newPhoto(ep, s) || !!ed; $("#e-on").setAttribute("aria-pressed", ed ? "true" : "false"); $("#e-bar").hidden = !ed; $("#e-help").hidden = !ed;
 }
 
 /* 사진 편집: 안쪽 끌기 = 이동(자르기 땐 상자 안에서 사진만 이동), 손잡이 = 비율 유지 확대·축소(자르기 땐 그 변을 잘라 냄) */
@@ -484,7 +499,7 @@ async function saveStitle(ep, s, st) {
   catch (e) { if (st) { st.textContent = "저장하지 못했어요"; st.className = "state no"; } }
 }
 
-function startEdit() { if (ed) { stopEdit(); return; } if (!cur || !cur.s.photo) return; pending = null; const f = frameOf(cur.ep, cur.s); ed = { f, hist: [{ ...f }], hi: 0 }; $("#e-status").textContent = ""; setStage(); drawPins(); undoState(); }
+function startEdit() { if (ed) { stopEdit(); return; } if (!cur || !photoSrc(cur.ep, cur.s)) return; pending = null; const f = frameOf(cur.ep, cur.s); ed = { f, hist: [{ ...f }], hi: 0 }; $("#e-status").textContent = ""; setStage(); drawPins(); undoState(); }
 function stopEdit() { ed = null; setStage(); drawPins(); }
 /* 되돌리기·다시 하기: 끌기 한 번, ± 한 번이 한 단계 */
 function commit() { if (!ed) return; const last = ed.hist[ed.hi]; if (JSON.stringify(last) === JSON.stringify(ed.f)) return; ed.hist = ed.hist.slice(0, ed.hi + 1); ed.hist.push({ ...ed.f }); ed.hi++; undoState(); }
@@ -524,6 +539,30 @@ $("#stage").addEventListener("pointermove", e => {
 const endDrag = () => { if (drag) { drag = null; commit(); } };
 $("#stage").addEventListener("pointerup", endDrag); $("#stage").addEventListener("pointercancel", endDrag);
 $("#e-on").addEventListener("click", startEdit);
+/* 사진 바꾸기: 파일을 고르거나 장 위에 끌어다 놓으면 올리고 그 장 사진으로 씀(렌더 때 Claude가 문서 사진·사진 설명도 바꿈) */
+$("#p-on").addEventListener("click", () => $("#p-file").click());
+$("#p-file").addEventListener("change", e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) replacePhoto(f); });
+$("#stage").addEventListener("dragover", e => { if (assets && cur && cur.s.layer && !ed) { e.preventDefault(); $("#stage").classList.add("drop"); } });
+$("#stage").addEventListener("dragleave", () => $("#stage").classList.remove("drop"));
+$("#stage").addEventListener("drop", e => { $("#stage").classList.remove("drop"); if (!assets || !cur || ed) return; e.preventDefault(); const f = [...(e.dataTransfer.files || [])].find(x => /^image\/(jpeg|png|webp)$/.test(x.type)); if (f) replacePhoto(f); });
+$("#p-back").addEventListener("click", async () => {
+  if (!cur || !db) return; const key = fkey(cur.ep, cur.s), st = $("#e-status");
+  try { await db.collection("photos").doc(key).set({ stem: cur.ep.stem, slide: cur.s.n, asset: null, date: DATA.date, at: Date.now(), done: false }); photos[key] = { asset: null }; st.textContent = "원래 사진으로 돌렸어요"; st.className = "state ok"; setStage(); renderEps(); }
+  catch (e) { st.textContent = "되돌리지 못했어요"; st.className = "state no"; }
+});
+async function replacePhoto(file) {
+  const st = $("#e-status"); if (!cur) return; const { ep, s } = cur;
+  if (!assets || !db) { off(); st.textContent = "사진을 올리려면 claude.ai에 로그인한 상태로 열어 주세요"; st.className = "state no"; return; }
+  if (file.size > 20 * 1024 * 1024) { st.textContent = "20MB 넘는 사진은 올릴 수 없어요"; st.className = "state no"; return; }
+  st.textContent = "올리는 중…"; st.className = "state";
+  try {
+    const bmp = await createImageBitmap(file), w = bmp.width, h = bmp.height; bmp.close && bmp.close();
+    const a = await assets.upload(file);
+    const doc = { stem: ep.stem, slide: s.n, asset: a.id, w, h, name: file.name.slice(0, 120), date: DATA.date, at: Date.now(), done: false };
+    await db.collection("photos").doc(fkey(ep, s)).set(doc); photos[fkey(ep, s)] = doc;
+    st.textContent = "사진을 바꿨어요. 배경 사진 선택으로 자리를 맞출 수 있어요"; st.className = "state ok"; setStage(); renderEps();
+  } catch (e) { st.textContent = e && e.code === "not_granted" ? "이 계정은 사진을 올릴 수 없어요" : "사진을 올리지 못했어요. 잠시 뒤 다시 해 주세요"; st.className = "state no"; }
+}
 $("#e-cancel").addEventListener("click", stopEdit);
 $("#e-undo").addEventListener("click", () => stepHist(-1)); $("#e-redo").addEventListener("click", () => stepHist(1));
 $("#e-in").addEventListener("click", () => zoom(1.1)); $("#e-out").addEventListener("click", () => zoom(1 / 1.1));
@@ -531,7 +570,7 @@ $("#e-save").addEventListener("click", async () => {
   if (!ed || !cur) return; const st = $("#e-status");
   if (!db) { off(); st.textContent = "저장이 꺼져 있어요"; st.className = "state no"; return; }
   const r1 = v => Math.round(v * 10) / 10, r4 = v => Math.round(Math.max(0, v) * 10000) / 10000, f = ed.f;
-  const doc = { stem: cur.ep.stem, slide: cur.s.n, x: r1(f.x), y: r1(f.y), w: r1(f.w), h: r1(f.h), cl: r4(f.cl), ct: r4(f.ct), cr: r4(f.cr), cb: r4(f.cb), date: DATA.date, at: Date.now(), done: false };
+  const doc = { stem: cur.ep.stem, slide: cur.s.n, x: r1(f.x), y: r1(f.y), w: r1(f.w), h: r1(f.h), cl: r4(f.cl), ct: r4(f.ct), cr: r4(f.cr), cb: r4(f.cb), asset: newPhoto(cur.ep, cur.s) ? newPhoto(cur.ep, cur.s).asset : null, date: DATA.date, at: Date.now(), done: false };
   $("#e-save").disabled = true;
   try { await db.collection("frames").doc(fkey(cur.ep, cur.s)).set(doc); frames[fkey(cur.ep, cur.s)] = doc; st.textContent = "저장했어요. 렌더할 때 이대로 들어가요"; st.className = "state ok"; stopEdit(); renderEps(); }
   catch (e) { st.textContent = "저장하지 못했어요. 잠시 뒤 다시 눌러 주세요."; st.className = "state no"; }
@@ -598,8 +637,19 @@ async function decide(stem, r, choice) {
 }
 
 renderEps();
+/* 데스크톱 앱: Claude 데스크톱 앱에서 열면 설치 버튼이 보임(브라우저에선 숨김) */
+(async () => {
+  let d = null; try { d = await window.claude?.use?.("desktop"); } catch (e) { d = null; }
+  if (!d || !d.install) return;
+  const st = await d.install.state().catch(() => "unavailable");
+  if (st !== "available") return;
+  const b = $("#install"); b.hidden = false;
+  b.addEventListener("click", () => { d.install.request().then(r => { if (r === "installed") b.hidden = true; }).catch(() => {}); });
+})();
 (async () => {
   try { db = await window.claude?.use?.("db"); } catch (e) { db = null; }
+  try { assets = await window.claude?.use?.("assets"); } catch (e) { assets = null; }
+  if (cur) setStage();
   if (!db) { off(); return; }
   const stems = new Set(DATA.episodes.map(e => e.stem));
   db.collection("feedback").orderBy("at", "asc").onSnapshot(s => { notes = s.docs.map(d => d.data()).filter(x => x && stems.has(x.stem)); renderEps(); drawPins(); }, () => {});
@@ -607,6 +657,7 @@ renderEps();
   db.collection("frames").onSnapshot(s => { frames = {}; s.docs.forEach(d => { const x = d.data(); if (x && stems.has(x.stem)) frames[d.id] = x; }); renderEps(); }, () => {});
   db.collection("stitles").onSnapshot(s => { stitles = {}; s.docs.forEach(d => { const x = d.data(); if (x && stems.has(x.stem)) stitles[d.id] = x; }); renderEps(); }, () => {});
   db.collection("uploads").onSnapshot(s => { uploads = {}; s.docs.forEach(d => { const x = d.data(); if (x && stems.has(x.stem)) uploads[d.id] = x; }); renderEps(); }, () => {});
+  db.collection("photos").onSnapshot(s => { photos = {}; s.docs.forEach(d => { const x = d.data(); if (x && stems.has(x.stem)) photos[d.id] = x; }); renderEps(); if (cur && !ed) setStage(); }, () => {});
   db.collection("decisions").onSnapshot(s => { decisions = {}; s.docs.forEach(d => { decisions[d.id] = d.data(); }); renderBottom(); }, () => {});
 })();
 </script>
