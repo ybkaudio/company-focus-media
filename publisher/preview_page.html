@@ -134,7 +134,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;
 .stt input:focus{outline:none;border-color:var(--line2)}
 .stt .body{min-height:150px}
 .stt .fl{font-size:11px;letter-spacing:.06em;color:var(--mute);margin-top:4px}
-.uprow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.uprow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end;padding-top:6px}
 .vform{display:flex;flex-direction:column;gap:10px}
 textarea{font:inherit;font-size:16px;font-weight:400;min-height:96px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--fg);resize:vertical;width:100%}
 textarea:focus{outline:none;border-color:var(--line2)}
@@ -318,15 +318,6 @@ function renderEps() {
     const head = el("div", "ephead");
     head.append(el("h2", null, ep.name), el("span", "co", ep.company), el("span", "cnt", `${ep.slides.length}장`));
     sec.append(lab, head);
-    /* 올리기: 게시 장 수(홍보 장 포함) 10장 이하 = Metricool, 넘으면 Aside. 두 번 눌러야 요청됨(되돌릴 수 없는 게시라서) */
-    const up = el("div", "uprow"), method = ep.count <= 10 ? "metricool" : "aside", u = uploads[ep.stem];
-    const ub = el("button", "pill warm", method === "metricool" ? "Metricool로 올리기" : "Aside로 올리기"); ub.type = "button";
-    const us = el("span", "state"); us.setAttribute("role", "status");
-    if (u && u.done) { ub.disabled = true; us.textContent = "올라갔어요"; us.className = "state ok"; }
-    else if (u) { ub.disabled = true; us.textContent = method === "metricool" ? "요청됨. 지금 편집한 그대로 렌더해서 Metricool로 올려요" : "요청됨. 지금 편집한 그대로 렌더해 대기열 맨 앞에 넣어요. 그다음 맥북 Aside에 게시 프롬프트를 넣으면 올라가요"; us.className = "state ok"; }
-    else if (armed === ep.stem) { ub.textContent = "한 번 더 누르면 올려요"; ub.addEventListener("click", () => requestUpload(ep, method)); us.textContent = `${ep.count}장 (홍보 장 포함)`; }
-    else { ub.addEventListener("click", () => { armed = ep.stem; renderEps(); setTimeout(() => { if (armed === ep.stem) { armed = null; renderEps(); } }, 6000); }); us.textContent = `${ep.count}장 (홍보 장 포함)`; }
-    up.append(ub, us); sec.append(up);
 
     const tp = el("div", "panel tpanel");
     const tl = el("div", "lbl"); tl.append(el("span", "g", "◇"), el("span", null, "표지 제목"));
@@ -381,6 +372,18 @@ function renderEps() {
       grid.append(c);
     }
     sec.append(grid);
+    /* 올리기(편 맨 아래): 게시 장 수(홍보 장 포함) 10장 이하 = Metricool, 넘으면 Aside. 표지 제목·장 제목·본문이 하나라도 비면 버튼 없음.
+       누르면 Claude가 최종 점검(사진 설명·오타·규칙 검사) 뒤 렌더해서 올림. 두 번 눌러야 요청됨(되돌릴 수 없는 게시라서) */
+    const empty = blanks(ep);
+    const up = el("div", "uprow"), method = ep.count <= 10 ? "metricool" : "aside", u = uploads[ep.stem];
+    const ub = el("button", "pill warm", method === "metricool" ? "최종 점검 후 Metricool로 올리기" : "최종 점검 후 Aside로 올리기"); ub.type = "button";
+    const us = el("span", "state"); us.setAttribute("role", "status");
+    if (u && u.done) { ub.disabled = true; us.textContent = "올라갔어요"; us.className = "state ok"; }
+    else if (u) { ub.disabled = true; us.textContent = method === "metricool" ? "요청됨. 최종 점검 뒤 지금 편집한 그대로 렌더해서 Metricool로 올려요" : "요청됨. 최종 점검 뒤 지금 편집한 그대로 렌더해 대기열 맨 앞에 넣어요. 그다음 맥북 Aside에 게시 프롬프트를 넣으면 올라가요"; us.className = "state ok"; }
+    else if (armed === ep.stem) { ub.textContent = "한 번 더 누르면 올려요"; ub.addEventListener("click", () => requestUpload(ep, method)); us.textContent = `${ep.count}장 (홍보 장 포함)`; }
+    else { ub.addEventListener("click", () => { armed = ep.stem; renderEps(); setTimeout(() => { if (armed === ep.stem) { armed = null; renderEps(); } }, 6000); }); us.textContent = `${ep.count}장 (홍보 장 포함)`; }
+    if (empty.length && !u) { up.append(el("span", "note", "빈칸: " + empty.join(", "))); } else up.append(ub, us);
+    sec.append(up);
     root.append(sec);
   });
   if (fid && (fid.startsWith("own-") || fid.startsWith("edit-"))) { const f = document.getElementById(fid); if (f) f.focus({ preventScroll: true }); }
@@ -479,6 +482,13 @@ function renderStt() {
   const row = el("div", "row"), rs = el("button", "pill", "원고대로"); rs.type = "button";
   rs.addEventListener("click", () => { drafts[key] = {}; for (const [k] of fields) { drafts[key][k] = s[RAW[k]] || ""; const i = document.getElementById("v-stt-" + k); if (i) i.value = drafts[key][k]; } changed(); });
   row.append(rs, st); box.append(row);
+}
+function blanks(ep) {   // 올리기 전에 채워져 있어야 하는 칸
+  const out = []; if (!tSelText(ep).trim()) out.push("표지 제목");
+  for (const s of ep.slides) { if (s.n === 1 || !s.layer) continue;
+    if (s.title_raw != null && !fieldVal(ep, s, "text").trim()) out.push(`${s.label} 장 제목`);
+    if (s.body_kind && !fieldVal(ep, s, "body").trim()) out.push(`${s.label} 본문`); }
+  return out;
 }
 async function requestUpload(ep, method) {
   armed = null;
