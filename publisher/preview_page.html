@@ -64,7 +64,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;
 @media (max-width:860px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:8px;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
-.card:hover,.card:focus-visible{border-color:var(--line2);background:var(--glass2)}
+.card.fixed{cursor:default}
+.card:not(.fixed):hover,.card:focus-visible{border-color:var(--line2);background:var(--glass2)}
 .card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block;background:#1a1816}
 .card .cap{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mute);padding:0 4px 2px;min-width:0}
 .card .cap b{font-weight:400;color:var(--fg);white-space:nowrap}
@@ -321,7 +322,7 @@ function renderEps() {
     const sec = el("section", "ep"); sec.id = ep.stem;
     const lab = el("div", "lbl"); lab.append(el("span", "g", "+"), el("span", null, `${String(ei + 1).padStart(2, "0")} Episode`));
     const head = el("div", "ephead");
-    head.append(el("h2", null, ep.name), el("span", "co", ep.company), el("span", "cnt", `${ep.slides.length}장`));
+    head.append(el("h2", null, ep.name), el("span", "co", ep.company), el("span", "cnt", `${ep.count || ep.slides.length}장`));
     sec.append(lab, head);
 
     const tp = el("div", "panel tpanel");
@@ -374,6 +375,11 @@ function renderEps() {
       if (tags.length) c.append(el("span", "badge", tags.join(" · ")));
       const cap = el("div", "cap"); cap.append(el("b", null, s.label), el("span", null, slideTitle(ep, s).replace(/\n/g, " / "))); c.append(cap);
       c.addEventListener("click", () => openViewer(ep, s));
+      grid.append(c);
+    }
+    if (ep.promo) {   // 맨 끝 고정 홍보 장: 게시본과 같은 그림, 편집하지 않음(12/01 사용자)
+      const c = el("div", "card fixed"), img = el("img"); img.src = ep.promo; img.alt = "고정 홍보 장"; img.loading = "lazy"; c.append(img);
+      const cap = el("div", "cap"); cap.append(el("b", null, "홍보"), el("span", null, "모든 편 끝에 붙는 고정 장")); c.append(cap);
       grid.append(c);
     }
     sec.append(grid);

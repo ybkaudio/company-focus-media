@@ -432,6 +432,12 @@ def main(path, check_only=False, legacy=False, preview=False):
                 (out / "fg").mkdir(exist_ok=True)
                 pg.screenshot(path=str(out / "fg" / f"{i:02d}.png"), omit_background=True)
                 layers[f"{i:02d}"] = info
+        if preview and ep.get("_promo"):   # 12/01 사용자: 맨 끝 고정 홍보 장도 프리뷰에 보이게(편집 대상 아님, 게시본과 같은 그림)
+            n = len(slides) + 1
+            pg.set_content(f'<html><head><meta charset="utf-8"><style>:root{{--a:{ep["accent"]}}}{CSS}</style></head>'
+                           f'<body>{slide_html(ep, {"type": "promo", "index": "홍보"}, n, n, path.parent)}</body></html>')
+            pg.wait_for_timeout(150)
+            pg.screenshot(path=str(out / "promo.png"))
         b.close()
     if preview:
         (out / "layers.json").write_text(json.dumps({"accent": ep["accent"], "slides": layers}, ensure_ascii=False))
@@ -457,5 +463,5 @@ if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     # --check: 렌더 없이 규칙 점검만 (textbook/08·10장)
     # --legacy: 이미 게시된 옛 편(번호·옛 장 이름)을 다시 렌더할 때만
-    # --preview: 9장 매일 프리뷰. 규칙·레이아웃에 걸려도 멈추지 않고 out/preview/<stem>/warnings.txt에 적음, 홍보 장 없음
+    # --preview: 9장 매일 프리뷰. 규칙·레이아웃에 걸려도 멈추지 않고 out/preview/<stem>/warnings.txt에 적음, 홍보 장은 promo.png로 따로(페이지 맨 끝)
     main(args[0], check_only="--check" in sys.argv, legacy="--legacy" in sys.argv, preview="--preview" in sys.argv)

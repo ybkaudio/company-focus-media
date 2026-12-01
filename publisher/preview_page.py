@@ -113,6 +113,10 @@ def build(stems):
                     d["body_kind"] = "points" if s.get("type") == "outro" else "p"
                 d["index_raw"] = s.get("index") or ""
             slides.append(d)
+        promo = None
+        if (src / "promo.png").exists() and not ep.get("no_promo"):   # render --preview가 만든 고정 홍보 장(12/01 사용자)
+            im = Image.open(src / "promo.png").convert("RGB"); im.thumbnail((720, 900))
+            im.save(SITE / "img" / stem / "promo.jpg", quality=82, optimize=True); promo = f"img/{stem}/promo.jpg"
         tf, wf = src / "titles.json", src / "warnings.txt"
         eps.append({
             "stem": stem,
@@ -123,6 +127,7 @@ def build(stems):
             "recs": json.loads((src / "recs.json").read_text()) if (src / "recs.json").exists() else [],
             "fixed": json.loads((src / "fixed.json").read_text()) if (src / "fixed.json").exists() else [],
             "slides": slides,
+            "promo": promo,
             "accent": lay["accent"],
             "caption": final_caption(ep),   # 게시되는 설명란 그대로(출처 뺌·질문 넣음, render.final_caption)
             "count": len(ep["slides"]) + (0 if ep.get("no_promo") else 1),   # 게시 장 수(홍보 장 포함): 10장 이하 = Metricool, 넘으면 Aside
