@@ -28,7 +28,7 @@ def raw_body(s):
     b = s.get("points") if s.get("type") == "outro" else s.get("body")
     if not b:
         return ""
-    return "\n".join(b) if (s.get("type") == "outro" or not any(len(x) > 30 for x in b)) else " ".join(b)
+    return "\n".join(b) if (s.get("type") == "outro" or s.get("body_lines") or not any(len(x) > 30 for x in b)) else " ".join(b)
 
 
 def norm(t):

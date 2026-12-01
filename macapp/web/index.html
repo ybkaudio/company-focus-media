@@ -225,10 +225,11 @@ const tSelText = stem => { const t = work(stem).titles, it = t.items.find(x => x
 
 /* ───────── 장 그림: render.py slide_html()을 그대로 옮김 ───────── */
 const esc = t => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
-function lines(xs) {
+function lines(xs, exact) {
   xs = xs || [];
+  if (exact) return xs.map(esc).join("<br>");   // 사용자가 나눈 줄 그대로(빈 항목 = 빈 줄)
   if (xs.some(x => x.length > 30)) return xs.map(x => x.trim() === "/" ? "<br>" : esc(x)).join(" ").replace(/ <br> /g, "<br>").replace(/&lt;([^&]{1,30})&gt;/g, '<span style="white-space:nowrap">&lt;$1&gt;</span>');
-  return xs.filter(x => x.trim() !== "/").map(esc).join("<br>");
+  return xs.map(esc).join("<br>");
 }
 function photoOf(stem, i) {   // {url, w, h, mine}
   const w = work(stem), nn = pad(i + 1), np = w.newPhotos[nn];
@@ -275,15 +276,15 @@ function slideNode(stem, i, opt) {   // opt: {editing:frame}
     let h1 = esc(toLines(tSelText(stem)));
     if (s.title_logo && s.title_logo.src) { const tl = s.title_logo; h1 = h1.replace("{logo}", `<img src="${fileUrl(stem, tl.src)}" style="height:${tl.height || 96}px;vertical-align:${tl.valign || "-8px"};${tl.css || ""}">`); }
     const chs = s.title_size ? ` style="font-size:${s.title_size}px"` : "";
-    body = `<div class="handle">${esc(ep.handle).toUpperCase()}</div><h1${chs}>${h1}</h1><div class="dv"></div><div class="who">${esc(ep.person)} · ${esc(ep.company_ko || ep.company)}</div><p>${lines(s.body)}</p>`;
+    body = `<div class="handle">${esc(ep.handle).toUpperCase()}</div><h1${chs}>${h1}</h1><div class="dv"></div><div class="who">${esc(ep.person)} · ${esc(ep.company_ko || ep.company)}</div><p>${lines(s.body, s.body_lines)}</p>`;
   } else if (t === "stats") {
     const sts = (s.stats || []).map(x => `<div class="st"><div class="c">${esc(x.cap)}</div><div class="n">${esc(x.num)}<span class="u">${esc(x.unit)}</span></div></div>`).join("");
-    body = `<h1${hs}>${esc(s.title)}</h1><div class="dv"></div><div class="stats">${sts}</div><p>${lines(s.body)}</p>`;
+    body = `<h1${hs}>${esc(s.title)}</h1><div class="dv"></div><div class="stats">${sts}</div><p>${lines(s.body, s.body_lines)}</p>`;
   } else if (t === "outro") {
     const pts = (s.points || []).map(x => `<div class="pt">${esc(x)}</div>`).join("");
     const q = s.question ? `<div class="q">${esc(s.question)}</div><div class="qa">${esc(s.ask || "")}</div>` : "";
     body = `<h1>${esc(s.title)}</h1><div class="dv"></div>${pts}${q}` + (ep.no_promo ? `<div class="ft">${esc(ep.handle).toUpperCase()}</div><div class="btn">${esc(s.button)}</div>` : "");
-  } else body = `<h1${hs}>${esc(s.title)}</h1><div class="dv"></div><p>${lines(s.body)}</p>`;
+  } else body = `<h1${hs}>${esc(s.title)}</h1><div class="dv"></div><p>${lines(s.body, s.body_lines)}</p>`;
   html += `<div class="txt">${body}</div>`;
   root.innerHTML = html;
   // 사진(틀): render.py frame_html()과 같은 계산
@@ -319,13 +320,14 @@ function mount(box, node) { box.querySelectorAll(":scope > .sl").forEach(x => x.
 
 /* ───────── 글 칸 ↔ 원고 값 ───────── */
 const toLines = t => (t || "").replace(/\s*\/\s*/g, "\n").replace(/\n\s*\n/g, "\n");
-function bodyText(s) { const b = s.body || []; return b.some(x => x.length > 30) ? b.join(" ").replace(/ ?(^|\s)\/(\s|$) ?/g, "\n") : b.filter(x => x.trim() !== "/").join("\n"); }
+function bodyText(s) { const b = s.body || []; return s.body_lines || !b.some(x => x.length > 30) ? b.join("\n") : b.join(" "); }
 const sentences = t => t.split(/(?<=[.!?])\s+(?=\S)/).map(x => x.trim()).filter(Boolean);
-function setBody(s, text) {   // render lines()와 같은 기준: 30자 넘는 줄이 있으면 문장으로, 아니면 줄마다
+function setBody(s, text) {
   if (s.type === "stats") { s.body = text.trim() ? [text.replace(/\s*\n\s*/g, " ").trim()] : []; return; }
-  const xs = text.split("\n").map(x => x.trim()).filter(Boolean);
-  // 긴 본문은 문장 목록으로, 엔터 친 곳은 "/" 항목(렌더에서 줄바꿈, 문서에서는 " / ")
-  s.body = xs.some(x => x.length > 30) ? xs.flatMap((x, k) => k ? ["/", ...sentences(x)] : sentences(x)) : xs;
+  // 12/01 사용자 "줄을 내가 원하는 대로": 친 그대로 저장(엔터 = 줄바꿈, 빈 줄 = 빈 줄). 문서에는 " / "
+  const xs = text.replace(/\r/g, "").split("\n").map(x => x.trim());
+  while (xs.length && !xs[0]) xs.shift(); while (xs.length && !xs[xs.length - 1]) xs.pop();
+  s.body = xs; s.body_lines = true;
 }
 let saveT = null;
 function touch() {   // 편집했음 → 이 Mac에 바로 저장, 잠시 뒤 GitHub에
@@ -699,7 +701,7 @@ function merge3(old, theirs, mine, slide, out) {   // 칸 단위 3방향 합치�
     if (k === "slides") continue;
     if (same(old[k], theirs[k]) || same(mine[k], theirs[k])) continue;   // Claude가 안 바꿈 / 이미 같음
     if (same(mine[k], old[k])) setKey(mine, k, theirs[k]);               // 나는 안 바꿈 → Claude 것
-    else out.push({ slide, key: k, theirs: clone(theirs[k] == null ? null : theirs[k]), label: slide == null ? (k === "caption" ? "설명란" : k) : `${slide === 0 ? "표지" : pad(slide + 1) + "장"} ${{ title: "제목", body: "본문", photo_note: "사진 설명", when: "연도", value: "회사 가치", index: "장 이름", photo: "사진" }[k] || k}` });
+    else out.push({ slide, key: k, theirs: clone(theirs[k] == null ? null : theirs[k]), label: slide == null ? (k === "caption" ? "설명란" : k) : `${slide === 0 ? "표지" : pad(slide + 1) + "장"} ${{ title: "제목", body: "본문", body_lines: "본문 줄", photo_note: "사진 설명", when: "연도", value: "회사 가치", index: "장 이름", photo: "사진" }[k] || k}` });
   }
 }
 function rebase(stem, nb) {   // 새 원고(nb)를 받았을 때 이 Mac 편집본에 반영. 반영했으면 true

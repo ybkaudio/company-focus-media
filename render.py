@@ -61,14 +61,16 @@ p{font-size:36px;line-height:1.55;color:#ececf0;font-weight:400}
 def e(t):
     return html.escape(t or "")
 
-def lines(xs):
+def lines(xs, exact=False):
+    # exact(본문 body_lines, 12/01 사용자 "줄을 내가 원하는 대로"): 사용자가 나눈 줄 그대로, 빈 항목 = 빈 줄
+    if exact:
+        return "<br>".join(e(x) for x in xs)
     # 문장 단위로 적힌 본문(한 항목이 길면)은 이어 붙여 자연스럽게 줄바꿈, 짧은 줄 단위면 줄마다 끊음
     if any(len(x) > 30 for x in xs):
         import re
-        # "/" 항목 = 사용자가 넣은 줄바꿈(문서에서는 본문 안 " / ", 12/01)
-        out = " ".join("<br>" if x.strip() == "/" else e(x) for x in xs).replace(" <br> ", "<br>")
+        out = " ".join(e(x) for x in xs)
         return re.sub(r"&lt;([^&]{1,30})&gt;", r'<span style="white-space:nowrap">&lt;\1&gt;</span>', out)
-    return "<br>".join(e(x) for x in xs if x.strip() != "/")   # 짧은 줄 본문은 항목마다 이미 줄바꿈
+    return "<br>".join(e(x) for x in xs)
 
 def slide_html(ep, s, i, n, base):
     t = s.get("type", "text")
@@ -117,7 +119,7 @@ def slide_html(ep, s, i, n, base):
             h1 = h1.replace("{logo}", f'<img src="{lu}" style="height:{tl.get("height",96)}px;vertical-align:{tl.get("valign","-8px")};{tl.get("css","")}">')
         chs = f' style="font-size:{s["title_size"]}px"' if s.get("title_size") else ''
         body = (f'<div class="handle">{e(ep["handle"]).upper()}</div><h1{chs}>{h1}</h1>'
-                f'<div class="dv"></div><div class="who">{e(ep["person"])} · {e(ep.get("company_ko") or ep["company"])}</div><p>{lines(s["body"])}</p>')
+                f'<div class="dv"></div><div class="who">{e(ep["person"])} · {e(ep.get("company_ko") or ep["company"])}</div><p>{lines(s["body"], s.get("body_lines"))}</p>')
         return f'<div class="s cover">{bg}<div class="{shade}"></div>{head}<div class="txt">{body}</div></div>'
     hs = f' style="font-size:{s["title_size"]}px"' if s.get("title_size") else ''
     if t == "promo":   # 11/23 사용자: 모든 편 맨 끝 고정 홍보 장(assets/promo/01~06.jpg 6분할, 문구 고정)
@@ -131,14 +133,14 @@ def slide_html(ep, s, i, n, base):
         return f'<div class="s">{grid}<div class="shade on tall"></div><div class="txt">{body}</div></div>'
     if t == "stats":
         st = "".join(f'<div class="st"><div class="c">{e(x["cap"])}</div><div class="n">{e(x["num"])}<span class="u">{e(x["unit"])}</span></div></div>' for x in s["stats"])
-        body = f'<h1{hs}>{e(s["title"])}</h1><div class="dv"></div><div class="stats">{st}</div><p>{lines(s["body"])}</p>'
+        body = f'<h1{hs}>{e(s["title"])}</h1><div class="dv"></div><div class="stats">{st}</div><p>{lines(s["body"], s.get("body_lines"))}</p>'
     elif t == "outro":
         pts = "".join(f'<div class="pt">{e(x)}</div>' for x in s["points"])
         q = (f'<div class="q">{e(s["question"])}</div><div class="qa">{e(s.get("ask",""))}</div>' if s.get("question") else '')
         body = (f'<h1>{e(s["title"])}</h1><div class="dv"></div>{pts}{q}'
                 + (f'<div class="ft">{e(ep["handle"]).upper()}</div><div class="btn">{e(s["button"])}</div>' if not ep.get("_promo") else ''))
     else:
-        body = f'<h1{hs}>{e(s["title"])}</h1><div class="dv"></div><p>{lines(s["body"])}</p>'
+        body = f'<h1{hs}>{e(s["title"])}</h1><div class="dv"></div><p>{lines(s["body"], s.get("body_lines"))}</p>'
     return f'<div class="s">{bg}<div class="{shade}"></div>{head}<div class="txt">{body}</div></div>'
 
 PROMO_DIR = pathlib.Path(__file__).resolve().parent / "assets" / "promo"

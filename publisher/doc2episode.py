@@ -78,13 +78,15 @@ def field(lines, name):
 
 
 def sentences(t):
-    # 본문 안 " / " = 줄바꿈(12/01, 맥 앱 엔터) → 문장 목록 사이에 "/" 항목
-    out = []
-    for k, part in enumerate(re.split(r"\s+/\s+", t)):
-        if k:
-            out.append("/")
-        out += [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=\S)", part) if s.strip()]
-    return out
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=\S)", t) if s.strip()]
+
+
+SLASH = re.compile(r"\s*(?<!\S)/(?!\S)\s*")   # 본문 안 홀로 선 "/" = 줄바꿈(12/01), "/ /" = 빈 줄
+
+
+def body_form(sl):   # 문서 '본문:' 줄에 쓰는 모양
+    b = sl.get("body") or []
+    return " / ".join(b) if sl.get("body_lines") else " ".join(b)
 
 
 def first_sentence(t):
@@ -146,8 +148,13 @@ def main():
             if t:
                 setv("title", t.replace(" / ", "\n"), "장 제목")
             b = field(L, "본문")
-            if b and " ".join(sl.get("body") or []).split() != b.split():   # 문장 나눔만 다르면 그대로
+            if b and sl.get("type") != "stats" and SLASH.search(b):   # 사용자가 줄을 직접 나눔 → 그대로
+                if body_form(sl).split() != b.split() or not sl.get("body_lines"):
+                    setv("body", [x.strip() for x in SLASH.split(b)], "본문")
+                    sl["body_lines"] = True
+            elif b and " ".join(sl.get("body") or []).split() != b.split():   # 문장 나눔만 다르면 그대로
                 setv("body", sentences(b) if sl.get("type") != "stats" else [b], "본문")
+                sl.pop("body_lines", None)
             v = field(L, "회사 가치 줄")
             if v:
                 setv("value", v, "회사 가치 줄")

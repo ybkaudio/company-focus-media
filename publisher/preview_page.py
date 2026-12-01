@@ -109,7 +109,7 @@ def build(stems):
                 d["title_raw"] = s.get("title") or ""
                 b = s.get("points") if s.get("type") == "outro" else s.get("body")
                 if i > 1 and b:   # 본문: 마무리 = 줄마다 한 항목, 짧은 줄 본문 = 줄바꿈, 긴 문장 본문 = 한 덩어리(render lines()와 같은 기준)
-                    d["body_raw"] = "\n".join(b) if (s.get("type") == "outro" or not any(len(x) > 30 for x in b)) else " ".join(b)
+                    d["body_raw"] = "\n".join(b) if (s.get("type") == "outro" or s.get("body_lines") or not any(len(x) > 30 for x in b)) else " ".join(b)
                     d["body_kind"] = "points" if s.get("type") == "outro" else "p"
                 d["index_raw"] = s.get("index") or ""
             slides.append(d)

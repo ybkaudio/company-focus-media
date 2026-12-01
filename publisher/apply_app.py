@@ -56,6 +56,11 @@ def diff(stem):
         for k, label, where in FIELDS:
             if i == 0 and k == "title":
                 label = "표지 제목"
+            if k == "body":   # 줄 나눔도 편집으로 봄(문서 모양 " / ")
+                bf = lambda s: s and (" / ".join(s.get("body") or []) if s.get("body_lines") else s.get("body"))
+                a, c = dict(a, body=bf(a)), dict(c, body=bf(c))
+                if b is not None:
+                    b = dict(b, body=bf(b))
             va, vc = norm(a.get(k)), norm(c.get(k))
             if va == vc:
                 continue
