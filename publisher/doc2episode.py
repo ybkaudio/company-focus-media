@@ -90,7 +90,15 @@ def body_form(sl):   # 문서 '본문:' 줄에 쓰는 모양
 
 
 def first_sentence(t):
-    s = re.split(r"(?<=[.])\s+", t.strip())[0].strip()
+    # 따옴표 안의 마침표('It is time. #...')에서는 자르지 않음(12/02 액턴 편)
+    t = t.strip()
+    for m in re.finditer(r"(?<=[.])\s+", t):
+        head = t[:m.start()]
+        q = re.sub(r"(?<=[A-Za-z])'(?=[A-Za-z])", "", head)   # Buck's 같은 영어 아포스트로피는 따옴표로 안 셈
+        if q.count("'") % 2 == 0 and q.count('"') % 2 == 0:
+            t = head
+            break
+    s = t.strip()
     return s[:-1] if s.endswith(".") else s
 
 

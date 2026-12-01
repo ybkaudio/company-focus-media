@@ -1,226 +1,223 @@
 {
- "company": "WhatsApp",
- "company_ko": "왓츠앱",
- "person": "브라이언 액턴",
- "accent": "#25D366",
- "handle": "@company.focus",
- "music": "Walk Away – Franz Ferdinand (2005년 곡, 떠나 버리겠다는 가사가 8억 5천만 달러를 두고 Facebook을 나온 12장과 이어짐) / 없으면 검색어 'franz ferdinand walk away' / 대안: Private Life – Grace Jones (1980년 곡, '사생활'이라는 제목이 10억 명의 대화를 잠근 암호화 장과 이어짐)",
- "caption": "트위터와 페이스북에 떨어진 개발자.\n5년 뒤 그 페이스북에 회사를 190억 달러에 팔았습니다.\n\n2009년, Yahoo를 나온 브라이언 액턴은 Twitter와 Facebook에 연달아 떨어졌습니다.\n\n같은 해 10월, 옛 Yahoo 동료 5명에게서 25만 달러를 모아 얀 쿰의 WhatsApp에 공동 창업자로 들어갔습니다.\n\n광고도, 게임도, 잔재주도 없다. 쿰의 책상에 붙은 쪽지 한 장이 회사의 원칙이었습니다.\n\n2014년, 직원 약 50명에 사용자 4억 5천만 명. Facebook이 190억 달러에 샀습니다.\n\n2016년, 10억 명의 대화를 회사도 읽지 못하게 잠갔습니다.\n\n2017년, 수익화를 두고 Facebook과 부딪힌 그는 받을 주식 약 8억 5천만 달러를 두고 떠났습니다.\n\n2018년, 자기 돈 5천만 달러를 넣어 경쟁 메신저 Signal의 비영리 재단을 세웠습니다.\n\n\"저는 사용자들의 개인정보를 더 큰 이익에 팔았습니다. 매일 그 사실을 안고 삽니다.\" - 브라이언 액턴\n\n여러분이라면 8억 5천만 달러를 두고 떠날 수 있었을까요?\n댓글로 알려 주세요.\n\n🔗 함께 회사를 세운 이야기는 얀 쿰 · WhatsApp 편, 사들인 쪽 이야기는 마크 저커버그 · Facebook 편에서.\n\n#기업집중탐구 #브라이언액턴 #왓츠앱 #WhatsApp #페이스북 #시그널 #개인정보 #창업",
- "slides": [
-  {
-   "type": "cover",
-   "photo": null,
-   "title": "",
-   "body": [
-    "기업집중탐구"
-   ],
-   "photo_note": "2016년 WhatsApp 사무실의 큰 로고 벽 앞에 선 브라이언 액턴(왼쪽)과 얀 쿰(WhatsApp 공동 창업자·CEO). 종단간 암호화를 다룬 WIRED 기사 사진(WIRED).",
-   "photo_hint": "Brian Acton and Jan Koum in front of WhatsApp logo wall (WIRED 2016) / COVER LOGO: 표지 사진에 WhatsApp 로고가 또렷해 생략"
-  },
-  {
-   "index": "01 · 배경",
-   "when": "1996 · 24세",
-   "photo": null,
-   "title": "광고를 팔던 야후에서\n보낸 11년",
-   "body": [
-    "브라이언 액턴은 1994년 스탠퍼드대에서 컴퓨터과학을 전공하고 Apple·Adobe에서 제품 테스트를 했다.",
-    "1996년 검색 포털 <Yahoo>에 초기 직원으로 들어갔다.",
-    "그곳에서 회계법인 Ernst & Young의 보안 점검 담당으로 온 얀 쿰(뒤의 WhatsApp 공동 창업자, 얀 쿰 · WhatsApp 편)을 만났고, 쿰도 곧 Yahoo에 들어왔다.",
-    "쿰은 뒤에 두 사람이 Yahoo에서 합쳐 20년 동안 광고를 파는 일을 했다고 적었다(WhatsApp 블로그, 2012)."
-   ],
-   "photo_hint": "1) Brian Acton at Yahoo 1990s / 2) Early Yahoo staff photo mid-1990s / 3) Yahoo homepage 1996",
-   "photo_note": "1990년대 중반 Yahoo 직원 단체 사진. 액턴이 1996년 들어간 무렵의 초기 Yahoo 사람들이며, 이 사진에 액턴이 있는지는 확인되지 않음(Search Engine Roundtable).",
-   "value": "회사 설립 전"
-  },
-  {
-   "index": "02 · 배경",
-   "when": "2009 · 37세",
-   "photo": null,
-   "title": "트위터와 페이스북의\n불합격 통보",
-   "body": [
-    "2007년 9월 Yahoo를 그만둔 액턴은 1년 동안 남미를 여행했다.",
-    "2009년 5월 <Twitter> 본사에 지원했다가 떨어졌고, 트위터에 '괜찮다, 출퇴근이 길었을 것'이라고 적었다.",
-    "8월에는 <Facebook>에서도 떨어졌다.",
-    "그는 '좋은 사람들을 만날 기회였다, 인생의 다음 모험을 기대한다'고 썼다."
-   ],
-   "photo_hint": "1) Brian Acton 2009 tweets 'Got denied by Twitter HQ' / 'Facebook turned me down' / 2) BGR 2014 article / 3) Twitter and Facebook logos 2009",
-   "photo_note": "2014년 2월 BGR 기사 'WhatsApp은 Twitter와 Facebook 덕분에 생겼다' 화면. 액턴이 2009년 5월 23일·8월 3일 트위터에 쓴 불합격 글을 옮겼다.",
-   "value": "회사 설립 전"
-  },
-  {
-   "index": "03 · 계기",
-   "when": "2009 · 37세",
-   "photo": null,
-   "title": "상태 표시 앱이\n메신저로 바뀐 순간",
-   "body": [
-    "2009년 2월 쿰은 iPhone을 산 뒤 <WhatsApp>을 세웠다.",
-    "처음엔 연락처 옆에 '회의 중' 같은 상태를 띄우는 앱이었고, 앱이 자주 멈춰 쿰은 그만둘 생각까지 했지만 액턴은 몇 달만 더 해 보라고 말렸다.",
-    "6월 Apple이 푸시 알림을 열면서 상태가 바뀔 때마다 친구에게 알림이 갔고, 사용자들은 상태 칸으로 서로 말을 걸었다.",
-    "8월 메시지 기능을 넣은 2.0을 낸 뒤 활성 사용자는 25만 명으로 늘었다."
-   ],
-   "photo_hint": "1) Early WhatsApp iPhone app screenshots 2009 / 2) WhatsApp push notification iOS 3 / 3) Jan Koum and Brian Acton 2009",
-   "photo_note": "2009년 무렵 iPhone(iOS 3)에서 돌아가던 초기 WhatsApp 화면. 왼쪽은 푸시 알림, 오른쪽은 대화 목록과 대화 창(24horas, 2023).",
-   "value": "회사 가치 비공개(설립 직후)"
-  },
-  {
-   "index": "04 · 자금",
-   "when": "2009 · 37세",
-   "photo": null,
-   "title": "옛 동료 5명이 모은\n첫 투자금 25만 달러",
-   "body": [
-    "2009년 10월 액턴은 Yahoo에서 함께 일한 옛 동료 5명을 설득해 시드 투자금 25만 달러를 모았다.",
-    "회사의 첫 외부 투자였고, 투자자들은 Yahoo에서 그와 오래 일한 사람들이었다.",
-    "그는 이 돈을 가져온 대가로 공동 창업자 지위와 지분을 받아 11월 1일 정식 합류했다.",
-    "Forbes는 뒤에 그의 지분을 20%대, 쿰의 지분을 약 45%로 추정했다."
-   ],
-   "photo_hint": "1) Ex-Yahoo seed investors of WhatsApp 2009 / 2) Yahoo homepage 2000s / 3) WhatsApp early office 2009",
-   "photo_note": "2002년 12월 Yahoo 첫 화면. 액턴에게 첫 투자금 25만 달러를 댄 5명은 이 시절 Yahoo에서 그와 함께 일한 동료들이었다(KQED).",
-   "value": "회사 가치 비공개(시드 투자 25만 달러)"
-  },
-  {
-   "index": "05 · 투자",
-   "when": "2011 · 39세",
-   "photo": null,
-   "title": "800만 달러를 들고\n몇 달을 쫓아온 투자사",
-   "body": [
-    "가입할 때 보내는 인증 문자 비용을 대려고 WhatsApp은 무료 앱을 유료로 바꿨다.",
-    "광고 없이 사용자에게 직접 돈을 받는 구조였다.",
-    "2011년 4월 투자사 <Sequoia Capital>의 파트너 짐 괴츠가 몇 달을 설득한 끝에 약 800만 달러를 넣었다.",
-    "회사 가치는 약 8천만 달러로 매겨졌고, 괴츠는 뒤에 광고 없이 메시지에만 집중하는 점을 이 회사의 강점으로 꼽았다."
-   ],
-   "photo_hint": "1) Jim Goetz (Sequoia partner) with WhatsApp founders 2011 / 2) TechCrunch 2014 WhatsApp funding rounds article / 3) Sequoia Capital logo",
-   "photo_note": "2014년 2월 21일 TechCrunch 기사 'WhatsApp, 매각 전 마지막 투자에서 약 15억 달러로 평가' 화면. 2009년 25만 달러 시드, 2011년 약 8천만 달러 가치의 800만 달러 투자가 적혀 있다.",
-   "value": "회사 가치 약 8천만 달러(2011년 투자 기준)"
-  },
-  {
-   "index": "06 · 혁신",
-   "when": "2012 · 40세",
-   "photo": null,
-   "title": "광고·게임·잔재주 없이,\n책상 위의 쪽지 한 장",
-   "body": [
-    "액턴은 쿰에게 'No Ads! No Games! No Gimmicks!(광고도, 게임도, 잔재주도 없다)'라고 쓴 쪽지를 건넸고, 쿰은 이를 책상에 붙여 두었다(Sequoia 짐 괴츠).",
-    "2012년 6월 회사 블로그에는 광고를 팔면 사용자가 곧 상품이 된다며 광고를 팔지 않는 이유를 밝혔다.",
-    "개인정보를 모으는 데 엔지니어를 쓰지 않고 버그 수정과 새 기능에만 시간을 쓴다는 설명이었다."
-   ],
-   "photo_hint": "1) Brian Acton's handwritten note 'No Ads! No Games! No Gimmicks!' / 2) WhatsApp blog 'Why we don't sell ads' 2012 / 3) Jan Koum desk",
-   "photo_note": "2014년 Sequoia Capital이 공개한 쪽지. 'No Ads! No Games! No Gimmicks!' 아래 액턴의 서명이 있다. 짐 괴츠(Sequoia 파트너)는 쿰이 이 쪽지를 책상에 붙여 두었다고 적었다(Quartz).",
-   "value": "회사 가치 약 8천만 달러(2011년 투자 기준)"
-  },
-  {
-   "index": "07 · 성장",
-   "when": "2013 · 41세",
-   "photo": null,
-   "title": "직원 단 50명이\n돌리던 메신저",
-   "body": [
-    "2013년 2월 WhatsApp의 활성 사용자는 약 2억 명, 직원은 50명이었다.",
-    "7월 Sequoia가 약 5천만 달러를 더 넣으며 회사 가치를 약 15억 달러로 매겼고, 같은 달 첫해 무료 뒤 연 1달러를 받는 요금제로 바꿨다.",
-    "그해 매출은 1,020만 달러였고, 순손실 1억 3,800만 달러는 대부분 직원에게 준 주식 보상 비용이었다(2014년 공시)."
-   ],
-   "photo_hint": "1) WhatsApp 50 employees office 2013 / 2) Fortune 2014 WhatsApp $138M loss article / 3) WhatsApp app screens 2013",
-   "photo_note": "2014년 10월 28일 Fortune 기사 'WhatsApp, 지난해 1억 3,800만 달러 손실' 화면. 오른쪽은 당시 WhatsApp 앱 화면(WhatsApp 제공).",
-   "value": "회사 가치 약 15억 달러(2013년 투자 기준)"
-  },
-  {
-   "index": "08 · 매각",
-   "when": "2014 · 42세",
-   "photo": null,
-   "title": "자신을 떨어뜨린 페이스북에\n190억 달러에 팔다",
-   "body": [
-    "2014년 2월 19일 Facebook은 WhatsApp을 190억 달러에 사겠다고 발표했다.",
-    "현금 40억 달러, Facebook 주식 120억 달러, 창업자와 직원 몫 제한 주식 30억 달러였다.",
-    "당시 사용자는 4억 5천만 명, 직원은 약 50명이었다.",
-    "5년 전 액턴을 뽑지 않은 회사였고, NBC는 그의 몫을 약 30억 달러로 추정했다.",
-    "액턴은 뒤에 거래가 주말 사이 급히 정해져 세부 조건을 따져 볼 시간이 적었다고 말했다(Forbes, 2018)."
-   ],
-   "photo_hint": "1) Facebook and WhatsApp logos together 2014 / 2) Zuckerberg and Koum at deal signing 2014 / 3) Facebook WhatsApp $19B headline",
-   "photo_note": "2014년 2월 Facebook의 WhatsApp 인수 발표 무렵, Facebook 화면 앞 WhatsApp 로고가 뜬 휴대폰(Al Jazeera).",
-   "value": "회사 가치 약 190억 달러(매각가)"
-  },
-  {
-   "index": "09 · 정점",
-   "when": "2016 · 44세",
-   "photo": null,
-   "title": "10억 명의 대화를\n회사도 못 읽게 잠그다",
-   "body": [
-    "액턴은 2013년부터 WhatsApp에 암호화를 넣는 작업을 시작했다.",
-    "사용자들이 계속 요구했고, 그는 '대화를 엿보는 사업은 하고 싶지 않다'고 말했다.",
-    "이어 암호화 앱 Signal을 만든 모시 말린스파이크(Open Whisper Systems 창업자)를 만나 함께 작업했다.",
-    "2016년 4월 5일 모든 메시지·통화에 종단간 암호화를 켰고, 10억 명이 넘는 사용자의 대화를 WhatsApp 직원도 읽을 수 없게 됐다.",
-    "이 일을 한 엔지니어는 15명이었다(WIRED)."
-   ],
-   "photo_hint": "1) Brian Acton and Jan Koum 2016 encryption launch / 2) WhatsApp encryption screen 'messages are end-to-end encrypted' / 3) Moxie Marlinspike 2016",
-   "photo_note": "2016년 4월 WhatsApp 종단간 암호화 기사에 실린 얀 쿰(WhatsApp 공동 창업자·CEO, 왼쪽)과 브라이언 액턴(오른쪽)(WIRED).",
-   "value": "Facebook 인수 후(별도 가치 없음)"
-  },
-  {
-   "index": "10 · 갈등",
-   "when": "2017 · 45세",
-   "photo": null,
-   "title": "광고 대신 0.1센트,\n거절당한 수익 모델",
-   "body": [
-    "Facebook은 WhatsApp에서 돈을 벌라고 재촉했다.",
-    "액턴에 따르면 마크 저커버그(Facebook CEO, 마크 저커버그 · Facebook 편)는 WhatsApp 직원 회의에서 매출 성장이 필요하다고 했고, 회사는 수익화 뒤 5년 안 연 매출 100억 달러를 목표로 잡았다.",
-    "액턴은 많은 무료 메시지 뒤 한 건당 0.1센트를 받자고 했지만 셰릴 샌드버그(Facebook COO)는 규모가 커지지 않는다고 답했다(Forbes, 2018)."
-   ],
-   "photo_hint": "1) Brian Acton and Sheryl Sandberg 2017 / 2) Forbes 2018 Acton interview / 3) TechCrunch 2018 article on Acton and Facebook",
-   "photo_note": "2018년 9월 26일 TechCrunch 기사 화면. 액턴이 Forbes 인터뷰에서 밝힌 2017년 수익화 갈등과 두고 나온 약 8억 5천만 달러를 다뤘다.",
-   "value": "Facebook 인수 후(별도 가치 없음)"
-  },
-  {
-   "index": "11 · 떠날 때",
-   "when": "2017 · 45세",
-   "photo": null,
-   "type": "stats",
-   "title": "8억 5천만 달러를\n두고 떠나다",
-   "body": [
-    "인수 계약에는 창업자 동의 없이 수익화를 시행하면 남은 주식을 바로 받는 조항이 있었지만, Facebook 변호사들은 아직 검토 중일 뿐이라고 맞섰다.",
-    "2017년 9월 액턴은 몇 달 뒤 받을 주식 약 8억 5천만 달러를 두고 Facebook을 떠났다.",
-    "비밀 유지 조건이 붙은 합의안도 받지 않았다(Forbes, 2018).",
-    "떠난 뒤 2018년 3월 그는 트위터에 'It is time. #deletefacebook(때가 됐다, 페이스북을 지우자)'이라고 썼다."
-   ],
-   "photo_hint": "1) Brian Acton #deletefacebook tweet March 2018 / 2) Brian Acton 2017 leaving Facebook / 3) Facebook logo 2018",
-   "photo_note": "2018년 3월 21일 액턴이 트위터에 쓴 'It is time. #deletefacebook(때가 됐다, 페이스북을 지우자)' 글과 Facebook 앱 화면(Rappler).",
-   "stats": [
+  "company": "WhatsApp",
+  "company_ko": "왓츠앱",
+  "person": "브라이언 액턴",
+  "accent": "#25D366",
+  "handle": "@company.focus",
+  "music": "Walk Away – Franz Ferdinand (2005년 곡, 떠나 버리겠다는 가사가 8억 5천만 달러를 두고 Facebook을 나온 12장과 이어짐) / 없으면 검색어 'franz ferdinand walk away' / 대안: Private Life – Grace Jones (1980년 곡, '사생활'이라는 제목이 10억 명의 대화를 잠근 암호화 장과 이어짐)",
+  "caption": "트위터와 페이스북에 떨어진 개발자.\n5년 뒤 그 페이스북에 회사를 190억 달러에 팔았습니다.\n\n2009년, Yahoo를 나온 브라이언 액턴은 Twitter와 Facebook에 연달아 떨어졌습니다.\n\n같은 해 10월, 옛 Yahoo 동료 5명에게서 25만 달러를 모아 얀 쿰의 WhatsApp에 공동 창업자로 들어갔습니다.\n\n광고도, 게임도, 잔재주도 없다. 쿰의 책상에 붙은 쪽지 한 장이 회사의 원칙이었습니다.\n\n2014년, 직원 약 50명에 사용자 4억 5천만 명. Facebook이 190억 달러에 샀습니다.\n\n2016년, 10억 명의 대화를 회사도 읽지 못하게 잠갔습니다.\n\n2017년, 수익화를 두고 Facebook과 부딪힌 그는 받을 주식 약 8억 5천만 달러를 두고 떠났습니다.\n\n2018년, 자기 돈 5천만 달러를 넣어 경쟁 메신저 Signal의 비영리 재단을 세웠습니다.\n\n\"저는 사용자들의 개인정보를 더 큰 이익에 팔았습니다. 매일 그 사실을 안고 삽니다.\" - 브라이언 액턴\n\n여러분이라면 8억 5천만 달러를 두고 떠날 수 있었을까요?\n댓글로 알려 주세요.\n\n🔗 함께 회사를 세운 이야기는 얀 쿰 · WhatsApp 편, 사들인 쪽 이야기는 마크 저커버그 · Facebook 편에서.\n\n#기업집중탐구 #브라이언액턴 #왓츠앱 #WhatsApp #페이스북 #시그널 #개인정보 #창업",
+  "slides": [
     {
-     "cap": "떠날 때 회사 가치 (WhatsApp 매각가, 2014년)",
-     "num": "약 190",
-     "unit": "억 달러"
+      "type": "cover",
+      "photo": null,
+      "title": "",
+      "body": [
+        "기업집중탐구"
+      ],
+      "photo_note": "2016년 WhatsApp 사무실의 큰 로고 벽 앞에 선 브라이언 액턴(왼쪽)과 얀 쿰(WhatsApp 공동 창업자·CEO)",
+      "photo_hint": "Brian Acton and Jan Koum in front of WhatsApp logo wall (WIRED 2016) / COVER LOGO: 표지 사진에 WhatsApp 로고가 또렷해 생략"
     },
     {
-     "cap": "합류(2009년 11월)부터 떠날 때(2017년 9월)까지",
-     "num": "약 8",
-     "unit": "년"
+      "index": "01 · 배경",
+      "when": "1996 · 24세",
+      "photo": null,
+      "title": "광고를 팔던 야후에서\n보낸 11년",
+      "body": [
+        "브라이언 액턴은 1994년 스탠퍼드대에서 컴퓨터과학을 전공하고 Apple·Adobe에서 제품 테스트를 했다.",
+        "1996년 검색 포털 <Yahoo>에 초기 직원으로 들어갔다.",
+        "그곳에서 회계법인 Ernst & Young의 보안 점검 담당으로 온 얀 쿰(뒤의 WhatsApp 공동 창업자, 얀 쿰 · WhatsApp 편)을 만났고, 쿰도 곧 Yahoo에 들어왔다.",
+        "쿰은 뒤에 두 사람이 Yahoo에서 합쳐 20년 동안 광고를 파는 일을 했다고 적었다(WhatsApp 블로그, 2012)."
+      ],
+      "photo_hint": "1) Brian Acton at Yahoo 1990s / 2) Early Yahoo staff photo mid-1990s / 3) Yahoo homepage 1996",
+      "photo_note": "1990년대 중반 Yahoo 직원 단체 사진",
+      "value": "회사 설립 전"
+    },
+    {
+      "index": "02 · 배경",
+      "when": "2009 · 37세",
+      "photo": null,
+      "title": "트위터와 페이스북의\n불합격 통보",
+      "body": [
+        "2007년 9월 Yahoo를 그만둔 액턴은 1년 동안 남미를 여행했다.",
+        "2009년 5월 <Twitter> 본사에 지원했다가 떨어졌고, 트위터에 '괜찮다, 출퇴근이 길었을 것'이라고 적었다.",
+        "8월에는 <Facebook>에서도 떨어졌다.",
+        "그는 '좋은 사람들을 만날 기회였다, 인생의 다음 모험을 기대한다'고 썼다."
+      ],
+      "photo_hint": "1) Brian Acton 2009 tweets 'Got denied by Twitter HQ' / 'Facebook turned me down' / 2) BGR 2014 article / 3) Twitter and Facebook logos 2009",
+      "photo_note": "2014년 2월 BGR 기사 'WhatsApp은 Twitter와 Facebook 덕분에 생겼다' 화면",
+      "value": "회사 설립 전"
+    },
+    {
+      "index": "03 · 계기",
+      "when": "2009 · 37세",
+      "photo": null,
+      "title": "상태 표시 앱이\n메신저로 바뀐 순간",
+      "body": [
+        "2009년 2월 쿰은 iPhone을 산 뒤 <WhatsApp>을 세웠다.",
+        "처음엔 연락처 옆에 '회의 중' 같은 상태를 띄우는 앱이었고, 앱이 자주 멈춰 쿰은 그만둘 생각까지 했지만 액턴은 몇 달만 더 해 보라고 말렸다.",
+        "6월 Apple이 푸시 알림을 열면서 상태가 바뀔 때마다 친구에게 알림이 갔고, 사용자들은 상태 칸으로 서로 말을 걸었다.",
+        "8월 메시지 기능을 넣은 2.0을 낸 뒤 활성 사용자는 25만 명으로 늘었다."
+      ],
+      "photo_hint": "1) Early WhatsApp iPhone app screenshots 2009 / 2) WhatsApp push notification iOS 3 / 3) Jan Koum and Brian Acton 2009",
+      "photo_note": "2009년 무렵 iPhone(iOS 3)에서 돌아가던 초기 WhatsApp 화면",
+      "value": "회사 가치 비공개(설립 직후)"
+    },
+    {
+      "index": "04 · 자금",
+      "when": "2009 · 37세",
+      "photo": null,
+      "title": "옛 동료 5명이 모은\n첫 투자금 25만 달러",
+      "body": [
+        "2009년 10월 액턴은 Yahoo에서 함께 일한 옛 동료 5명을 설득해 시드 투자금 25만 달러를 모았다.",
+        "회사의 첫 외부 투자였고, 투자자들은 Yahoo에서 그와 오래 일한 사람들이었다.",
+        "그는 이 돈을 가져온 대가로 공동 창업자 지위와 지분을 받아 11월 1일 정식 합류했다.",
+        "Forbes는 뒤에 그의 지분을 20%대, 쿰의 지분을 약 45%로 추정했다."
+      ],
+      "photo_hint": "1) Ex-Yahoo seed investors of WhatsApp 2009 / 2) Yahoo homepage 2000s / 3) WhatsApp early office 2009",
+      "photo_note": "2002년 12월 Yahoo 첫 화면",
+      "value": "회사 가치 비공개(시드 투자 25만 달러)"
+    },
+    {
+      "index": "05 · 투자",
+      "when": "2011 · 39세",
+      "photo": null,
+      "title": "800만 달러를 들고\n몇 달을 쫓아온 투자사",
+      "body": [
+        "가입할 때 보내는 인증 문자 비용을 대려고 WhatsApp은 무료 앱을 유료로 바꿨다.",
+        "광고 없이 사용자에게 직접 돈을 받는 구조였다.",
+        "2011년 4월 투자사 <Sequoia Capital>의 파트너 짐 괴츠가 몇 달을 설득한 끝에 약 800만 달러를 넣었다.",
+        "회사 가치는 약 8천만 달러로 매겨졌고, 괴츠는 뒤에 광고 없이 메시지에만 집중하는 점을 이 회사의 강점으로 꼽았다."
+      ],
+      "photo_hint": "1) Jim Goetz (Sequoia partner) with WhatsApp founders 2011 / 2) TechCrunch 2014 WhatsApp funding rounds article / 3) Sequoia Capital logo",
+      "photo_note": "2014년 2월 21일 TechCrunch 기사 'WhatsApp, 매각 전 마지막 투자에서 약 15억 달러로 평가' 화면",
+      "value": "회사 가치 약 8천만 달러(2011년 투자 기준)"
+    },
+    {
+      "index": "06 · 혁신",
+      "when": "2012 · 40세",
+      "photo": null,
+      "title": "광고·게임·잔재주 없이,\n책상 위의 쪽지 한 장",
+      "body": [
+        "액턴은 쿰에게 'No Ads! No Games! No Gimmicks!(광고도, 게임도, 잔재주도 없다)'라고 쓴 쪽지를 건넸고, 쿰은 이를 책상에 붙여 두었다(Sequoia 짐 괴츠).",
+        "2012년 6월 회사 블로그에는 광고를 팔면 사용자가 곧 상품이 된다며 광고를 팔지 않는 이유를 밝혔다.",
+        "개인정보를 모으는 데 엔지니어를 쓰지 않고 버그 수정과 새 기능에만 시간을 쓴다는 설명이었다."
+      ],
+      "photo_hint": "1) Brian Acton's handwritten note 'No Ads! No Games! No Gimmicks!' / 2) WhatsApp blog 'Why we don't sell ads' 2012 / 3) Jan Koum desk",
+      "photo_note": "2014년 Sequoia Capital이 공개한 쪽지",
+      "value": "회사 가치 약 8천만 달러(2011년 투자 기준)"
+    },
+    {
+      "index": "07 · 성장",
+      "when": "2013 · 41세",
+      "photo": null,
+      "title": "직원 단 50명이\n돌리던 메신저",
+      "body": [
+        "2013년 2월 WhatsApp의 활성 사용자는 약 2억 명, 직원은 50명이었다.",
+        "7월 Sequoia가 약 5천만 달러를 더 넣으며 회사 가치를 약 15억 달러로 매겼고, 같은 달 첫해 무료 뒤 연 1달러를 받는 요금제로 바꿨다.",
+        "그해 매출은 1,020만 달러였고, 순손실 1억 3,800만 달러는 대부분 직원에게 준 주식 보상 비용이었다(2014년 공시)."
+      ],
+      "photo_hint": "1) WhatsApp 50 employees office 2013 / 2) Fortune 2014 WhatsApp $138M loss article / 3) WhatsApp app screens 2013",
+      "photo_note": "2014년 10월 28일 Fortune 기사 'WhatsApp, 지난해 1억 3,800만 달러 손실' 화면",
+      "value": "회사 가치 약 15억 달러(2013년 투자 기준)"
+    },
+    {
+      "index": "08 · 매각",
+      "when": "2014 · 42세",
+      "photo": null,
+      "title": "자신을 떨어뜨린 페이스북에\n190억 달러에 팔다",
+      "body": [
+        "2014년 2월 19일 Facebook은 WhatsApp을 190억 달러에 사겠다고 발표했다.",
+        "현금 40억 달러, Facebook 주식 120억 달러, 창업자와 직원 몫 제한 주식 30억 달러였다.",
+        "당시 사용자는 4억 5천만 명, 직원은 약 50명이었다.",
+        "5년 전 액턴을 뽑지 않은 회사였고, NBC는 그의 몫을 약 30억 달러로 추정했다.",
+        "액턴은 뒤에 거래가 주말 사이 급히 정해져 세부 조건을 따져 볼 시간이 적었다고 말했다(Forbes, 2018)."
+      ],
+      "photo_hint": "1) Facebook and WhatsApp logos together 2014 / 2) Zuckerberg and Koum at deal signing 2014 / 3) Facebook WhatsApp $19B headline",
+      "photo_note": "2014년 2월 Facebook의 WhatsApp 인수 발표 무렵, Facebook 화면 앞 WhatsApp 로고가 뜬 휴대폰(Al Jazeera)",
+      "value": "회사 가치 약 190억 달러(매각가)"
+    },
+    {
+      "index": "09 · 정점",
+      "when": "2016 · 44세",
+      "photo": null,
+      "title": "10억 명의 대화를\n회사도 못 읽게 잠그다",
+      "body": [
+        "액턴은 2013년부터 WhatsApp에 암호화를 넣는 작업을 시작했다.",
+        "사용자들이 계속 요구했고, 그는 '대화를 엿보는 사업은 하고 싶지 않다'고 말했다.",
+        "이어 암호화 앱 Signal을 만든 모시 말린스파이크(Open Whisper Systems 창업자)를 만나 함께 작업했다.",
+        "2016년 4월 5일 모든 메시지·통화에 종단간 암호화를 켰고, 10억 명이 넘는 사용자의 대화를 WhatsApp 직원도 읽을 수 없게 됐다.",
+        "이 일을 한 엔지니어는 15명이었다(WIRED)."
+      ],
+      "photo_hint": "1) Brian Acton and Jan Koum 2016 encryption launch / 2) WhatsApp encryption screen 'messages are end-to-end encrypted' / 3) Moxie Marlinspike 2016",
+      "photo_note": "2016년 4월 WhatsApp 종단간 암호화 기사에 실린 얀 쿰(WhatsApp 공동 창업자·CEO, 왼쪽)과 브라이언 액턴(오른쪽)(WIRED)",
+      "value": "Facebook 인수 후(별도 가치 없음)"
+    },
+    {
+      "index": "10 · 갈등",
+      "when": "2017 · 45세",
+      "photo": null,
+      "title": "광고 대신 0.1센트,\n거절당한 수익 모델",
+      "body": [
+        "Facebook은 WhatsApp에서 돈을 벌라고 재촉했다.",
+        "액턴에 따르면 마크 저커버그(Facebook CEO, 마크 저커버그 · Facebook 편)는 WhatsApp 직원 회의에서 매출 성장이 필요하다고 했고, 회사는 수익화 뒤 5년 안 연 매출 100억 달러를 목표로 잡았다.",
+        "액턴은 많은 무료 메시지 뒤 한 건당 0.1센트를 받자고 했지만 셰릴 샌드버그(Facebook COO)는 규모가 커지지 않는다고 답했다(Forbes, 2018)."
+      ],
+      "photo_hint": "1) Brian Acton and Sheryl Sandberg 2017 / 2) Forbes 2018 Acton interview / 3) TechCrunch 2018 article on Acton and Facebook",
+      "photo_note": "2018년 9월 26일 TechCrunch 기사 화면",
+      "value": "Facebook 인수 후(별도 가치 없음)"
+    },
+    {
+      "index": "11 · 떠날 때",
+      "when": "2017 · 45세",
+      "photo": null,
+      "type": "stats",
+      "title": "8억 5천만 달러를\n두고 떠나다",
+      "body": [
+        "2017년 9월 액턴은 몇 달 뒤 받을 주식 약 8억 5천만 달러를 두고 Facebook을 떠났다(Forbes, 2018). 떠난 뒤 2018년 3월 그는 트위터에 'It is time. #deletefacebook(때가 됐다, 페이스북을 지우자)'이라고 썼다."
+      ],
+      "photo_hint": "1) Brian Acton #deletefacebook tweet March 2018 / 2) Brian Acton 2017 leaving Facebook / 3) Facebook logo 2018",
+      "photo_note": "2018년 3월 21일 액턴이 트위터에 쓴 'It is time. #deletefacebook(때가 됐다, 페이스북을 지우자)' 글과 Facebook 앱 화면(Rappler)",
+      "stats": [
+        {
+          "cap": "떠날 때 회사 가치 (WhatsApp 매각가, 2014년)",
+          "num": "약 190",
+          "unit": "억 달러"
+        },
+        {
+          "cap": "합류(2009년 11월)부터 떠날 때(2017년 9월)까지",
+          "num": "약 8",
+          "unit": "년"
+        }
+      ]
+    },
+    {
+      "index": "12 · 그 뒤",
+      "when": "2018 · 46세",
+      "photo": null,
+      "title": "5천만 달러를 넣은\n경쟁 메신저 시그널",
+      "body": [
+        "2018년 2월 그는 모시 말린스파이크(Signal 개발자)와 비영리 재단 <Signal Foundation>을 세우고 자기 돈 5천만 달러를 넣었다.",
+        "지분을 받는 투자가 아니라 무이자 대출이었고, 2018년 말 약 1억 500만 달러로 늘었다.",
+        "광고도 투자자도 없이 기부로 운영하는 구조였고, 그는 재단 의장을 맡았다.",
+        "2022년 1월 말린스파이크가 물러난 뒤에는 Signal 임시 CEO도 맡았다."
+      ],
+      "photo_hint": "1) Brian Acton and Moxie Marlinspike Signal Foundation 2018 / 2) Signal app logo / 3) Signal Foundation announcement 2018",
+      "photo_note": "모시 말린스파이크(Signal 개발자, 왼쪽)와 브라이언 액턴(Signal Foundation 의장, 오른쪽)의 사진을 나란히 붙인 것(South China Morning Post, 2025)",
+      "value": "Signal Foundation은 비영리 재단(회사 가치 없음)"
+    },
+    {
+      "type": "outro",
+      "index": "마무리",
+      "photo": null,
+      "title": "광고 없는 메신저를\n두 번 만든 사람",
+      "points": [
+        "Twitter·Facebook에 떨어진 2009년, Yahoo 옛 동료 5명에게서 25만 달러를 모아 시작한 실행력",
+        "'광고·게임·잔재주 없이' 쪽지 한 장으로 4억 5천만 명이 쓰는 메신저를 만든 원칙",
+        "2013년 직접 시작해 2016년 10억 명의 대화를 잠근 암호화"
+      ],
+      "button": "지금 팔로우 →",
+      "photo_hint": "Brian Acton on stage in WhatsApp shirt",
+      "photo_note": "2016년 10월 미국 라구나비치 WSJD Live 무대에서 말하는 액턴으로 보임(2018년 Newsweek 기사 사진)"
     }
-   ]
-  },
-  {
-   "index": "12 · 그 뒤",
-   "when": "2018 · 46세",
-   "photo": null,
-   "title": "5천만 달러를 넣은\n경쟁 메신저 시그널",
-   "body": [
-    "2018년 2월 그는 모시 말린스파이크(Signal 개발자)와 비영리 재단 <Signal Foundation>을 세우고 자기 돈 5천만 달러를 넣었다.",
-    "지분을 받는 투자가 아니라 무이자 대출이었고, 2018년 말 약 1억 500만 달러로 늘었다.",
-    "광고도 투자자도 없이 기부로 운영하는 구조였고, 그는 재단 의장을 맡았다.",
-    "2022년 1월 말린스파이크가 물러난 뒤에는 Signal 임시 CEO도 맡았다."
-   ],
-   "photo_hint": "1) Brian Acton and Moxie Marlinspike Signal Foundation 2018 / 2) Signal app logo / 3) Signal Foundation announcement 2018",
-   "photo_note": "모시 말린스파이크(Signal 개발자, 왼쪽)와 브라이언 액턴(Signal Foundation 의장, 오른쪽)의 사진을 나란히 붙인 것(South China Morning Post, 2025).",
-   "value": "Signal Foundation은 비영리 재단(회사 가치 없음)"
-  },
-  {
-   "type": "outro",
-   "index": "마무리",
-   "photo": null,
-   "title": "광고 없는 메신저를\n두 번 만든 사람",
-   "points": [
-    "Twitter·Facebook에 떨어진 2009년, Yahoo 옛 동료 5명에게서 25만 달러를 모아 시작한 실행력",
-    "'광고·게임·잔재주 없이' 쪽지 한 장으로 4억 5천만 명이 쓰는 메신저를 만든 원칙",
-    "2013년 직접 시작해 2016년 10억 명의 대화를 잠근 암호화"
-   ],
-   "button": "지금 팔로우 →",
-   "photo_hint": "Brian Acton on stage in WhatsApp shirt",
-   "photo_note": "2016년 10월 미국 라구나비치 WSJD Live 무대에서 말하는 액턴으로 보임(2018년 Newsweek 기사 사진)."
-  }
- ]
+  ]
 }

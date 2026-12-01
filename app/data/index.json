@@ -1,11 +1,77 @@
 {
- "synced": "12/01 11:42",
+ "synced": "12/02 06:55",
  "episodes": [
   {
-   "stem": "46-www-berners-lee",
-   "name": "팀 버너스리",
-   "company": "월드와이드웹",
-   "version": "c165e5eaa51c"
+   "stem": "35-nexon",
+   "name": "김정주",
+   "company": "넥슨",
+   "version": "6d74e4682eee"
+  },
+  {
+   "stem": "36-twitter-williams",
+   "name": "에번 윌리엄스",
+   "company": "Twitter",
+   "version": "c750df99fc6b"
+  },
+  {
+   "stem": "37-twitter-dorsey",
+   "name": "잭 도시",
+   "company": "Twitter",
+   "version": "928e2d10664a"
+  },
+  {
+   "stem": "38-mcdonalds-kroc",
+   "name": "레이 크록",
+   "company": "McDonald's",
+   "version": "07d59611d686"
+  },
+  {
+   "stem": "39-starbucks-schultz",
+   "name": "하워드 슐츠",
+   "company": "스타벅스",
+   "version": "520af7267bd1"
+  },
+  {
+   "stem": "40-netflix-hastings",
+   "name": "리드 헤이스팅스",
+   "company": "Netflix",
+   "version": "d9a1becc9eb1"
+  },
+  {
+   "stem": "41-microsoft-allen",
+   "name": "폴 앨런",
+   "company": "Microsoft",
+   "version": "a66f0f3803d2"
+  },
+  {
+   "stem": "42-apple-wozniak",
+   "name": "스티브 워즈니악",
+   "company": "Apple",
+   "version": "0b656d49ec74"
+  },
+  {
+   "stem": "44-tsmc",
+   "name": "모리스 창",
+   "company": "TSMC",
+   "version": "5b3a8c28883d"
+  },
+  {
+   "stem": "45-skhynix",
+   "name": "최태원",
+   "company": "SK하이닉스",
+   "version": "1c1d0ee38741"
+  },
+  {
+   "stem": "47-whatsapp-acton",
+   "name": "브라이언 액턴",
+   "company": "왓츠앱",
+   "version": "f49d7a3f1186"
+  },
+  {
+   "stem": "48-tesla-eberhard",
+   "name": "마틴 에버하드",
+   "company": "테슬라",
+   "version": "08be99692834"
   }
  ],
  "promo": {

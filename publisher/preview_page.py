@@ -116,7 +116,10 @@ def build(stems):
         promo = None
         if (src / "promo.png").exists() and not ep.get("no_promo"):   # render --preview가 만든 고정 홍보 장(12/01 사용자)
             im = Image.open(src / "promo.png").convert("RGB"); im.thumbnail((720, 900))
-            im.save(SITE / "img" / stem / "promo.jpg", quality=82, optimize=True); promo = f"img/{stem}/promo.jpg"
+            # 12/02: 게시 파일 수 한도(한 판 511개) 때문에 홍보 장은 파일 대신 페이지 안에 넣음
+            import io, base64
+            buf = io.BytesIO(); im.save(buf, "JPEG", quality=78, optimize=True)
+            promo = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
         tf, wf = src / "titles.json", src / "warnings.txt"
         eps.append({
             "stem": stem,
