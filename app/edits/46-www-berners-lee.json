@@ -1,7 +1,7 @@
 {
  "stem": "46-www-berners-lee",
  "base_version": "ac68b4d9bc3a",
- "at": "2026-12-01T01:14:29.607Z",
+ "at": "2026-12-01T01:14:40.025Z",
  "ep": {
   "company": "World Wide Web",
   "company_ko": "월드와이드웹",
@@ -114,7 +114,17 @@
     ],
     "photo_hint": "1) Berners-Lee's August 1991 alt.hypertext post / 2) SLAC first US web server 1991 / 3) Line Mode Browser screen",
     "photo_note": "1991년 8월 6일 버너스리가 alt.hypertext 게시판에 웹을 소개한 글을 옮겨 그린 그림(Popular Science)",
-    "value": "웹은 회사가 아님(CERN 연구 프로젝트)"
+    "value": "웹은 회사가 아님(CERN 연구 프로젝트)",
+    "photo_frame": {
+     "x": 0,
+     "y": 66.7,
+     "w": 1080,
+     "h": 607.5,
+     "cl": 0,
+     "ct": 0,
+     "cr": 0,
+     "cb": 0
+    }
    },
    {
     "index": "06 · 방향 전환",
