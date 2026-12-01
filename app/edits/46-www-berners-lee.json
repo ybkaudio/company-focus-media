@@ -1,7 +1,7 @@
 {
  "stem": "46-www-berners-lee",
  "base_version": "ac68b4d9bc3a",
- "at": "2026-12-01T01:13:59.888Z",
+ "at": "2026-12-01T01:14:15.226Z",
  "ep": {
   "company": "World Wide Web",
   "company_ko": "월드와이드웹",
@@ -47,7 +47,17 @@
     "photo_hint": "1) Vint Cerf and Bob Kahn together (1970s) / 2) Cerf-Kahn 1974 TCP paper first page / 3) ARPANET map 1983",
     "photo_note": "1974년 5월 IEEE 학술지에 실린 빈트 서프(TCP/IP 공동 설계자)와 밥 칸(TCP/IP 공동 설계자)의 논문 'A Protocol for Packet Network Intercommunication' 첫 쪽",
     "value": "회사 설립 전",
-    "body_lines": true
+    "body_lines": true,
+    "photo_frame": {
+     "x": 0,
+     "y": 0,
+     "w": 1136.7,
+     "h": 753.9,
+     "cl": 0,
+     "ct": 0,
+     "cr": 0,
+     "cb": 0
+    }
    },
    {
     "index": "03 · 계기",
