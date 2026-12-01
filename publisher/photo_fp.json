@@ -1282,6 +1282,99 @@
    }
   ]
  },
+ "[기업인] 마틴 에버하드": {
+  "01": [
+   {
+    "id": "kix.u0c2o3lftje8",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/48-tesla-eberhard/made/b01-eberhard-2006.jpg",
+    "note": "2006년 산카를로스 Tesla 본사에서 'TESLA MOTORS'가 새겨진 전기 모터 옆에 선 마틴 에버하드(AP, IEEE Spectrum)."
+   }
+  ],
+  "02": [
+   {
+    "id": "kix.3bi67wtnin3d",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/48-tesla-eberhard/made/b02-rocket-ebook.png",
+    "note": "1998~2000년에 팔린 NuvoMedia의 전자책 단말기 Rocket eBook과 가죽 케이스·펜(Westport Tech Museum 소장품)."
+   }
+  ],
+  "03": [
+   {
+    "id": "kix.433lw7qjwhck",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/48-tesla-eberhard/made/b03-tzero-cocconi.jpg",
+    "note": "2000년대 초 tzero 옆에 선 앨런 코코니(AC Propulsion 창업자). 노란 tzero가 에버하드가 리튬이온 배터리로 바꾸게 한 차다(사진 마틴 에버하드, IEEE Spectrum)."
+   }
+  ],
+  "04": [
+   {
+    "id": "kix.4weqjtjxabk7",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/48-tesla-eberhard/made/b04-bucks-2003.jpg",
+    "note": "2003년 12월 13일 투자자들이 모이는 식당 Buck's of Woodside 앞에 에버하드가 세운 노란 tzero. 옆의 흰 차는 AC Propulsion이 전기차로 바꾸려던 Scion xB(사진 마틴 에버하드, IEEE Spectrum)."
+   }
+  ],
+  "05": [
+   {
+    "id": "kix.ccvdbxp6aksg",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/48-tesla-eberhard/made/b05-collage.jpg",
+    "note": "tzero(노란 차)가 Roadster(빨간 차)로 바뀐 과정의 인물을 모은 IEEE Spectrum의 2026년 합성 그림. 왼쪽 아래부터 톰 게이지(AC Propulsion CEO), 앨런 코코니(AC Propulsion 창업자), 일론 머스크(Tesla 투자자·이사회 의장), 마틴 에버하드."
+   }
+  ],
+  "06": [
+   {
+    "id": "kix.ss95or8zxwc9",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/48-tesla-eberhard/made/b06-mule-2004.jpg",
+    "note": "2004년 4~5월 Lotus Elise 차체로 만든 첫 시험차 '뮬'을 손보는 Tesla 엔지니어들. 분홍 셔츠가 진 베르데체프스키(기계 엔지니어), 파란 셔츠가 데이브 라이언스(기계 엔지니어)(사진 마틴 에버하드, IEEE Spectrum)."
+   }
+  ],
+  "07": [
+   {
+    "id": "kix.504jrphiupgh",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/48-tesla-eberhard/made/b07-unveil-2006.jpg",
+    "note": "2006년 7월 19일 산타모니카 공항 Roadster 공개 행사에서 시제품에 앉은 아널드 슈워제네거(당시 캘리포니아 주지사). 이날 첫 예약자 중 하나였다(Los Angeles Times/Getty, IEEE Spectrum)."
+   }
+  ],
+  "08": [
+   {
+    "id": "kix.uahrsaroctf9",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/48-tesla-eberhard/made/b08-roadster-2006.jpg",
+    "note": "2006년 7월 산타모니카 공항 공개 행사에서 격납고를 빠져나가는 빨간 Roadster 시제품(Electrek 2016년 10주년 사진첩)."
+   }
+  ],
+  "09": [
+   {
+    "id": "kix.jkr3wu3ju2tu",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/48-tesla-eberhard/made/b09-fortune-2008.png",
+    "note": "2008년 7월 21일 Fortune 기사 'Tesla's wild ride' 화면. 2007년 원가 분석과 이사회 갈등을 처음 자세히 다뤘고, 사진은 산카를로스 본사의 일론 머스크(Tesla 이사회 의장)."
+   }
+  ],
+  "10": [
+   {
+    "id": "kix.y5zspmhujcvu",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/48-tesla-eberhard/made/b10-engadget-2007.png",
+    "note": "2007년 8월 13일 Engadget 기사 'Tesla, CEO이자 공동 창업자를 기술 담당 사장으로 강등' 화면. 임시 CEO는 마이클 마크스(Flextronics 전 CEO)."
+   }
+  ],
+  "11": [
+   {
+    "id": "kix.gxebtizc9k5i",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/48-tesla-eberhard/made/b11-register-2009.png",
+    "note": "2009년 6월 11일 The Register 기사 'Tesla Motors 창업자 에버하드, 일론 머스크를 고소' 화면. 부제는 '자기 Roadster를 망가진 채로 받았다고 주장'."
+   }
+  ],
+  "12": [
+   {
+    "id": "kix.f51nj8b0plsu",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/48-tesla-eberhard/made/b12-inevit.png",
+    "note": "2017년 Electrek 기사에 실린 에버하드의 회사 InEVit 로고. 그해 10월 SF Motors(지금의 Seres)에 팔렸다."
+   }
+  ],
+  "13": [
+   {
+    "id": "kix.m0oiymmrt3f0",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/48-tesla-eberhard/made/b13-eberhard-roadster.jpg",
+    "note": "2008년 만들어진 2번 Roadster(창업자용 회색·주황 줄무늬)를 모는 에버하드. 2023년 Insider 기사에 실린 사진(마틴 에버하드 제공)."
+   }
+  ]
+ },
  "[기업인] 앤디 루빈": {
   "01": [
    {
