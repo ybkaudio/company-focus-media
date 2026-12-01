@@ -1,7 +1,7 @@
 {
  "stem": "46-www-berners-lee",
  "base_version": "ac68b4d9bc3a",
- "at": "2026-12-01T01:22:27.908Z",
+ "at": "2026-12-01T01:23:00.739Z",
  "ep": {
   "company": "World Wide Web",
   "company_ko": "월드와이드웹",
@@ -273,7 +273,7 @@
     "value": "회사 가치 비공개(Inrupt 설립)"
    },
    {
-    "index": "14 · 자금",
+    "index": "14 · 투자",
     "when": "2021 · 66세",
     "photo": null,
     "title": "인터넷 비자 Inrupt,\n3,000만 달러를 투자받다",
