@@ -2,7 +2,7 @@
  "stem": "46-www-berners-lee",
  "title": "팀 버너스리 · World Wide Web",
  "account": "kiupin",
- "step": 9,
+ "step": 11,
  "history": [
   {
    "step": 2,
@@ -37,6 +37,16 @@
    "step": 8,
    "done_at": "2026-11-29 15:11",
    "checked": 9
+  },
+  {
+   "step": 9,
+   "done_at": "2026-12-01 11:42",
+   "checked": 1
+  },
+  {
+   "step": 10,
+   "done_at": "2026-12-01 11:42",
+   "checked": 8
   }
  ]
 }

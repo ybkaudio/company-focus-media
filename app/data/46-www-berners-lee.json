@@ -2,7 +2,7 @@
  "stem": "46-www-berners-lee",
  "name": "팀 버너스리",
  "company": "월드와이드웹",
- "version": "ac68b4d9bc3a",
+ "version": "c165e5eaa51c",
  "ep": {
   "company": "World Wide Web",
   "company_ko": "월드와이드웹",
@@ -10,23 +10,26 @@
   "accent": "#005A9C",
   "handle": "@company.focus",
   "music": "Everything Is Free – Gillian Welch (2001년 곡, 내 일을 공짜로 내주겠다는 가사가 1993년 모든 권리를 포기한 장면과 이어짐) / 없으면 검색어 'gillian welch everything is free' / 대안: Connected – Stereo MC's (1992년 곡, 웹이 막 퍼지던 해에 나온 '연결'이라는 제목)",
-  "caption": "63억 명이 쓰는 발명품, 특허료는 0원.\n웹을 만든 사람은 1993년 모든 권리를 내려놓았습니다.\n\n1980년, CERN 계약직이던 버너스리는 문서끼리 잇는 프로그램을 만들었습니다.\n\n1989년 3월, 웹의 첫 제안서. 상사의 평은 '막연하지만 흥미롭다' 한 줄이었습니다.\n\n1990년 말, 세계 첫 웹사이트. 서버에는 '끄지 마시오' 스티커가 붙었습니다.\n\n1993년, 경쟁자 Gopher는 사용료를 받겠다고 했다가 멈춰 섰습니다.\n같은 해 4월 30일, CERN은 웹의 모든 권리를 포기했습니다.\n\n1993년 6월 130개였던 웹사이트는 1년 반 만에 1만 개를 넘었습니다.\n\n1994년, MIT에서 W3C를 세우고 표준은 사용료 없는 기술로만 만들었습니다.\n\n2018년, 63세에 스타트업 Inrupt를 세웠습니다. 내 데이터는 내 저장소에 두자는 회사입니다.\n\n\"기술이 독점이었다면 아마 퍼지지 못했을 것입니다.\" - 팀 버너스리\n\n여러분이라면 부자가 될 기회를 내려놓을 수 있었을까요?\n댓글로 알려 주세요.\n\n#기업집중탐구 #팀버너스리 #월드와이드웹 #인터넷 #CERN #W3C #창업",
+  "caption": "63억 명이 쓰는 발명품, 특허료는 0원.\n웹을 만든 사람은 1993년 모든 권리를 내려놓았습니다.\n\n1980년, CERN 계약직이던 버너스리는 문서끼리 잇는 프로그램을 만들었습니다.\n\n1989년 3월, 웹의 첫 제안서. 상사의 평은 '막연하지만 흥미롭다' 한 줄이었습니다.\n\n1990년 말, 세계 첫 웹사이트. 서버에는 '끄지 마시오' 스티커가 붙었습니다.\n\n1993년, 경쟁자 Gopher는 사용료를 받겠다고 했다가 멈춰 섰습니다.\n같은 해 4월 30일, CERN은 웹의 모든 권리를 포기했습니다.\n\n1993년 6월 130개였던 웹사이트는 1년 반 만에 1만 개를 넘었습니다.\n\n1994년, MIT에서 W3C를 세웠습니다. 2004년부터 표준은 사용료 없는 기술로만 만듭니다.\n\n2018년, 63세에 스타트업 Inrupt를 세웠습니다. 내 데이터는 내 저장소에 두자는 회사입니다.\n\n\"기술이 독점이었다면 아마 퍼지지 못했을 것입니다.\" - 팀 버너스리\n\n여러분이라면 부자가 될 기회를 내려놓을 수 있었을까요?\n댓글로 알려 주세요.\n\n#기업집중탐구 #팀버너스리 #월드와이드웹 #인터넷 #CERN #W3C #창업",
   "slides": [
    {
     "type": "cover",
     "photo": null,
-    "title": "",
+    "title": "웹을 만들었지만\n한 푼도 벌지 못했다",
     "body": [
      "기업집중탐구"
     ],
     "photo_note": "2019년 3월 12일 CERN에서 열린 웹 30주년 행사에서 말하는 팀 버너스리",
-    "photo_hint": "Tim Berners-Lee at CERN Web@30 (2019) with CERN logo / COVER LOGO: 표지 사진에 CERN 로고가 또렷해 생략"
+    "photo_hint": "Tim Berners-Lee at CERN Web@30 (2019) with CERN logo / COVER LOGO: 표지 사진에 CERN 로고가 또렷해 생략",
+    "user_edit": [
+     "title"
+    ]
    },
    {
     "index": "01 · 배경",
     "when": "1980 · 25세",
     "photo": null,
-    "title": "수학자 부부 아래 태어난,\n통신 연구원",
+    "title": "수학자 부부 아래 태어난\n통신 연구원",
     "body": [
      "팀 버너스리는 1955년 런던에서 태어났다. 부모는 둘 다 영국의 첫 상용 컴퓨터 Ferranti Mark 1 개발에 참여한 수학자였다.",
      "1976년 옥스퍼드대 물리학과를 졸업하고 통신회사와 인쇄 소프트웨어 회사에서 일했다.",
@@ -35,28 +38,45 @@
     ],
     "photo_hint": "1) ENQUIRE manual page (CERN, 1980) / 2) Ferranti Mark 1 at Manchester / 3) Oxford Queen's College",
     "photo_note": "Ferranti Mark 1(1951년 맨체스터대에 들어온 영국 첫 상용 컴퓨터)",
-    "value": "회사 설립 전"
+    "value": "회사 설립 전",
+    "user_edit": [
+     "title"
+    ]
    },
    {
     "index": "02 · 배경",
     "when": "1974 · 19세",
     "photo": null,
-    "title": "인터넷의 시작,\n“데이터 꾸러미 전송”",
+    "title": "인터넷의 시작은\n데이터 꾸러미 전송",
     "body": [
-     "웹보다 먼저 '길'이 있었다. 1974년 5월 스탠퍼드대 교수 빈트 서프와 미국 국방부 연구기관 DARPA의 밥 칸은 서로 다른 컴퓨터 네트워크를 하나로 잇는 규칙 TCP를 논문으로 냈다.",
-     "데이터를 작은 꾸러미로 나눠 보내고, 받는 쪽이 순서를 맞춰 다시 조립하는 방식이다.",
-     "1983년 1월 1일 미국 국방부 연구망 ARPANET이 이 규칙(TCP/IP)으로 완전히 바뀌었고, 이날을 흔히 인터넷의 시작으로 본다.",
-     "다만 인터넷은 파일과 이메일을 나르는 길이었고, 문서를 클릭해 찾아가는 방법은 없었다."
+     "웹보다 먼저 '데이터 전송'이 있었다. 1974년 5월 스탠퍼드대 교수 빈트 서프와 미국 국방부 연구기관 DARPA의 밥 칸은 서로 다른 컴퓨터 네트워크를 하나로 잇는 규칙 TCP를 논문으로 냈다. 데이터를 작은 꾸러미로 나눠 보내고, 받는 쪽이 순서를 맞춰 다시 조립하는 방식이다.",
+     "",
+     "1983년 1월 1일 미국 국방부 연구망 ARPANET이 이 규칙(TCP/IP)으로 완전히 바뀌었고, 이날을 흔히 인터넷의 시작으로 본다. 다만 인터넷은 파일과 이메일을 나르는 길이었고, 문서를 클릭해 찾아가는 방법은 없었다."
     ],
     "photo_hint": "1) Vint Cerf and Bob Kahn together (1970s) / 2) Cerf-Kahn 1974 TCP paper first page / 3) ARPANET map 1983",
     "photo_note": "1974년 5월 IEEE 학술지에 실린 빈트 서프(TCP/IP 공동 설계자)와 밥 칸(TCP/IP 공동 설계자)의 논문 'A Protocol for Packet Network Intercommunication' 첫 쪽",
-    "value": "회사 설립 전"
+    "value": "회사 설립 전",
+    "body_lines": true,
+    "user_edit": [
+     "body",
+     "title"
+    ],
+    "photo_frame": {
+     "x": 0,
+     "y": 0,
+     "w": 1136.7,
+     "h": 753.9,
+     "cl": 0,
+     "ct": 0,
+     "cr": 0,
+     "cb": 0
+    }
    },
    {
     "index": "03 · 계기",
     "when": "1989 · 34세",
     "photo": null,
-    "title": "문서끼리 연결된\n하이퍼링크 “하이퍼텍스트”",
+    "title": "문서 간 하이퍼링크\n“하이퍼텍스트”",
     "body": [
      "CERN에는 여러 나라 대학에 흩어진 연구자들이 드나들었고, 자료는 서로 다른 컴퓨터에 서로 다른 형식으로 쌓였다.",
      "1989년 3월 버너스리는 인터넷 위에 문서끼리 연결된 거대한 하이퍼텍스트(하이퍼링크(Hyperlink)를 통해 다른 문서나 정보로 즉시 이동할 수 있도록 연결된 비선형적 텍스트)를 올리자는 제안서 'Information Management: A Proposal'을 냈다.",
@@ -65,7 +85,20 @@
     ],
     "photo_hint": "1) Original 1989 proposal with Mike Sendall's note 'Vague but exciting' / 2) Tim Berners-Lee at CERN 1989 / 3) CERN 1989",
     "photo_note": "1989년 3월 버너스리가 낸 제안서 'Information Management: A Proposal' 원본",
-    "value": "웹은 회사가 아님(CERN 연구 프로젝트)"
+    "value": "웹은 회사가 아님(CERN 연구 프로젝트)",
+    "user_edit": [
+     "title"
+    ],
+    "photo_frame": {
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 825.5,
+     "cl": 0,
+     "ct": 0,
+     "cr": 0,
+     "cb": 0.4592
+    }
    },
    {
     "index": "04 · 창업",
@@ -85,7 +118,7 @@
     "index": "05 · 첫 성과",
     "when": "1991 · 36세",
     "photo": null,
-    "title": "모든 컴퓨터에서 돌아가는 브라우저",
+    "title": "모든 컴퓨터에서\n돌아가는 첫 브라우저",
     "body": [
      "첫 브라우저는 NeXT에서만 돌았기 때문에, CERN 실습생 니콜라 펠로가 어떤 컴퓨터에서도 돌아가는 글자 전용 브라우저를 만들었다.",
      "1991년 8월 버너스리는 인터넷 게시판 alt.hypertext에 웹을 소개하고 함께 만들 사람을 찾았다.",
@@ -94,10 +127,23 @@
     ],
     "photo_hint": "1) Berners-Lee's August 1991 alt.hypertext post / 2) SLAC first US web server 1991 / 3) Line Mode Browser screen",
     "photo_note": "1991년 8월 6일 버너스리가 alt.hypertext 게시판에 웹을 소개한 글을 옮겨 그린 그림(Popular Science)",
-    "value": "웹은 회사가 아님(CERN 연구 프로젝트)"
+    "value": "웹은 회사가 아님(CERN 연구 프로젝트)",
+    "user_edit": [
+     "title"
+    ],
+    "photo_frame": {
+     "x": 0,
+     "y": 66.7,
+     "w": 1080,
+     "h": 607.5,
+     "cl": 0,
+     "ct": 0,
+     "cr": 0,
+     "cb": 0
+    }
    },
    {
-    "index": "06 · 방향 전환",
+    "index": "06 · 결정",
     "when": "1992 · 37세",
     "photo": null,
     "title": "유료화 앞의 갈림길",
@@ -108,7 +154,10 @@
     ],
     "photo_hint": "1) Tim Berners-Lee and Robert Cailliau at CERN early 1990s / 2) CERN 1992 / 3) Robert Cailliau",
     "photo_note": "1990년대 초 CERN 사무실의 버너스리와 로베르 카이유(웹 공동 제안자, CERN 엔지니어), 니콜라 펠로(CERN 실습생, 글자 브라우저 개발자)(Brussels Times)",
-    "value": "웹은 회사가 아님(CERN 연구 프로젝트)"
+    "value": "웹은 회사가 아님(CERN 연구 프로젝트)",
+    "user_edit": [
+     "index"
+    ]
    },
    {
     "index": "07 · 경쟁",
@@ -125,10 +174,10 @@
     "value": "웹은 회사가 아님(CERN 연구 프로젝트)"
    },
    {
-    "index": "08 · 혁신",
+    "index": "08 · 결정",
     "when": "1993 · 38세",
     "photo": null,
-    "title": "서버와 브라우저에 대한\n모든 지적재산권을 포기하다",
+    "title": "모든 지적재산권을 포기하다",
     "body": [
      "1993년 4월 30일 CERN의 연구 담당 이사와 행정 담당 이사가 한 장짜리 문서에 서명했다.",
      "'CERN은 이 코드에 대한 모든 지적재산권을 포기하며, 누구나 쓰고 복제하고 고치고 다시 배포할 수 있다.'",
@@ -137,13 +186,27 @@
     ],
     "photo_hint": "1) CERN 30 April 1993 public domain statement / 2) Tim Berners-Lee at CERN 1993 / 3) CERN logo",
     "photo_note": "1993년 4월 30일 CERN이 웹 소프트웨어를 누구나 쓰도록 공개한다고 밝힌 문서",
-    "value": "웹은 회사가 아님(CERN 연구 프로젝트)"
+    "value": "웹은 회사가 아님(CERN 연구 프로젝트)",
+    "user_edit": [
+     "index",
+     "title"
+    ],
+    "photo_frame": {
+     "x": -18.6,
+     "y": 0,
+     "w": 1117.2,
+     "h": 830.7,
+     "cl": 0,
+     "ct": 0,
+     "cr": 0,
+     "cb": 0.3847
+    }
    },
    {
     "index": "09 · 성장",
     "when": "1994 · 39세",
     "photo": null,
-    "title": "130개에서 1만 개로,\n1년 반 만에 77배",
+    "title": "1년 만에\n130개에서 1만 개로\n늘어난 웹사이트",
     "body": [
      "같은 해 미국 일리노이대 연구소 NCSA가 그림과 글을 한 화면에 보여 주는 브라우저 <Mosaic>을 PC와 맥용으로 내놓았다.",
      "MIT 연구자 매슈 그레이의 집계로 웹사이트는 1993년 6월 130개에서 1994년 12월 1만 22개로 77배 늘었다.",
@@ -152,28 +215,45 @@
     ],
     "photo_hint": "1) NCSA Mosaic 1993 screen / 2) First WWW conference CERN May 1994 / 3) Web growth chart 1993-1994",
     "photo_note": "1993년 처음 나온 NCSA Mosaic 브라우저의 뒤 버전 화면",
-    "value": "웹은 회사가 아님(CERN 연구 프로젝트)"
+    "value": "웹은 회사가 아님(CERN 연구 프로젝트)",
+    "user_edit": [
+     "title"
+    ]
    },
    {
     "index": "10 · 확장",
     "when": "1994 · 39세",
     "photo": null,
-    "title": "MIT로 옮겨\n웹 표준 기구를 세우다",
+    "title": "국제기구로 세워\n웹 표준을 만들다",
     "body": [
      "회사마다 웹을 제멋대로 바꾸면 웹이 여러 개로 쪼개질 수 있었다.",
      "CERN은 웹 개발이 입자물리 연구소의 본업 밖이라고 판단했고, 1994년 버너스리는 CERN을 떠나 미국 MIT로 옮겼다.",
      "그는 그곳에서 웹 표준을 정하는 국제기구 <W3C(월드와이드웹 컨소시엄)>를 세웠다.",
-     "W3C는 표준을 특허 사용료가 없는 기술로만 만들기로 했다. 누구나 쉽게 받아들일 수 있게 하려는 것이었다."
+     "W3C는 2004년부터 표준을 특허 사용료가 없는 기술로만 만들기로 정했다.",
+     "누구나 쉽게 받아들일 수 있게 하려는 것이었다."
     ],
     "photo_hint": "1) W3C founding at MIT 1994 / 2) W3C logo / 3) MIT LCS building",
     "photo_note": "1994년 10월 19일 MIT 소식지에 실린 W3C 설립 발표",
-    "value": "W3C는 회사가 아님(비영리 표준 기구)"
+    "value": "W3C는 회사가 아님(비영리 표준 기구)",
+    "user_edit": [
+     "title"
+    ],
+    "photo_frame": {
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 738.1,
+     "cl": 0,
+     "ct": 0,
+     "cr": 0,
+     "cb": 0.4698
+    }
    },
    {
-    "index": "11 · 경쟁",
+    "index": "11 · 위기",
     "when": "1995 · 40세",
     "photo": null,
-    "title": "웹 위에서 생긴\n첫날 29억 달러 회사",
+    "title": "웹 회사들을\nW3C 표준으로 통일하다",
     "body": [
      "웹 위에서 돈을 번 것은 다른 사람들이었다. 1995년 8월 9일 Mosaic을 만든 마크 앤드리슨의 브라우저 회사 <Netscape>는 세운 지 16개월 만에 주당 28달러로 상장했다.",
      "첫날 종가는 58.25달러, 회사 가치는 약 29억 달러였다.",
@@ -182,13 +262,27 @@
     ],
     "photo_hint": "1) Netscape IPO day August 1995 / 2) Netscape Navigator 1995 screen / 3) Marc Andreessen 1995",
     "photo_note": "1995년 Netscape 홈페이지",
-    "value": "W3C는 회사가 아님(비영리 표준 기구)"
+    "value": "W3C는 회사가 아님(비영리 표준 기구)",
+    "user_edit": [
+     "index",
+     "title"
+    ],
+    "photo_frame": {
+     "x": -69.7,
+     "y": 0,
+     "w": 1219.5,
+     "h": 884.3,
+     "cl": 0,
+     "ct": 0,
+     "cr": 0,
+     "cb": 0.345
+    }
    },
    {
-    "index": "12 · 위기",
+    "index": "12 · 그 뒤",
     "when": "2018 · 63세",
     "photo": null,
-    "title": "튜링상을 받고도\n'참담했다'고 말한 이유",
+    "title": "인류를 위한 웹을 생각하다",
     "body": [
      "그는 웹으로 직접 돈을 벌지 않았다. 대신 2004년 영국 기사 작위와 핀란드 밀레니엄 기술상(상금 100만 유로)을, 2017년 컴퓨터 분야 최고상인 튜링상(상금 100만 달러)을 받았다.",
      "그사이 웹은 몇몇 플랫폼에 모였다. 2018년 <Facebook>이 8천만 명 넘는 이용자 정보를 정치 데이터 분석 회사 <Cambridge Analytica>에 넘긴 사실이 드러났다.",
@@ -196,13 +290,17 @@
     ],
     "photo_hint": "1) Vanity Fair 2018 'I was devastated' article / 2) Turing Award 2017 / 3) Cambridge Analytica 2018 headline",
     "photo_note": "2018년 7월 Vanity Fair 기사 \"'참담했다': 월드와이드웹을 만든 팀 버너스리의 후회\" 화면(2018년 8월호)",
-    "value": "W3C는 회사가 아님(비영리 표준 기구)"
+    "value": "W3C는 회사가 아님(비영리 표준 기구)",
+    "user_edit": [
+     "index",
+     "title"
+    ]
    },
    {
     "index": "13 · 그 뒤",
     "when": "2018 · 63세",
     "photo": null,
-    "title": "63세에 다시 세운\n스타트업 인럽트",
+    "title": "63세에 설립한\n스타트업 Inrupt",
     "body": [
      "2018년 9월 63세의 버너스리는 기술 사업가 존 브루스와 스타트업 <Inrupt>를 세웠다.",
      "기반 기술은 그가 MIT에서 만들어 온 <Solid>다. 내 데이터를 회사 서버가 아니라 내가 고른 개인 저장소 'Pod'에 두고, 어떤 앱이 무엇을 볼지 내가 정하는 방식이다.",
@@ -210,13 +308,16 @@
     ],
     "photo_hint": "1) Tim Berners-Lee and John Bruce Inrupt launch 2018 / 2) Inrupt logo / 3) Solid pod diagram",
     "photo_note": "2018년 10월 9일 TechCrunch 기사 '팀 버너스리, 웹을 분산시키는 일에 나서다' 화면",
-    "value": "회사 가치 비공개(Inrupt 설립)"
+    "value": "회사 가치 비공개(Inrupt 설립)",
+    "user_edit": [
+     "title"
+    ]
    },
    {
-    "index": "14 · 자금",
+    "index": "14 · 투자",
     "when": "2021 · 66세",
     "photo": null,
-    "title": "공개 표준 위의 비자처럼,\n3,000만 달러를 받다",
+    "title": "인터넷 비자 Inrupt,\n3,000만 달러를 투자받다",
     "body": [
      "2021년 12월 Inrupt는 투자사 <Forte Ventures>가 이끈 시리즈 A에서 약 3,000만 달러를 받았다(TechCrunch). 기존 투자자 <Akamai>에 보험사 <Allstate> 등이 새로 들어왔다.",
      "Forte는 Inrupt가 신용카드 표준 위의 Visa, 인터넷 주소 표준 위의 Verisign처럼 공개 표준 위에서 돈을 버는 회사가 될 수 있다고 봤다. 고객은 스웨덴·아르헨티나 정부 등이었다.",
@@ -224,14 +325,28 @@
     ],
     "photo_hint": "1) TechCrunch 2021 Inrupt $30M article / 2) Sotheby's 2021 NFT 'This Changed Everything' / 3) Inrupt logo",
     "photo_note": "2021년 12월 9일 TechCrunch 기사 '웹 창시자 팀 버너스리의 스타트업 Inrupt, 3,000만 달러 투자 유치' 화면",
-    "value": "회사 가치 비공개(Inrupt, 시리즈 A 약 3,000만 달러)"
+    "value": "회사 가치 비공개(Inrupt, 시리즈 A 약 3,000만 달러)",
+    "user_edit": [
+     "index",
+     "title"
+    ],
+    "photo_frame": {
+     "x": 1.1,
+     "y": -93.9,
+     "w": 1080,
+     "h": 922.5,
+     "cl": 0,
+     "ct": 0,
+     "cr": 0,
+     "cb": 0.3493
+    }
    },
    {
     "index": "15 · 정점",
     "when": "2026 · 71세",
     "photo": null,
     "type": "stats",
-    "title": "37년 전 제안서 한 장,\n63억 명이 쓰다",
+    "title": "인터넷 세계를 열다",
     "body": [
      "2026년 6월 런던 SXSW에서 그는 AI도 웹의 '원래 가치', 곧 개인이 먼저라는 원칙을 지켜야 한다며, AI에는 W3C 같은 공동 표준 기구가 없다고 지적했다(AFP).",
      "2026년 세계 인구의 76%인 약 63억 명이 인터넷을 쓴다(ITU)."
@@ -249,20 +364,26 @@
       "num": "37",
       "unit": "년"
      }
+    ],
+    "user_edit": [
+     "title"
     ]
    },
    {
     "type": "outro",
     "index": "마무리",
     "photo": null,
-    "title": "통제를 놓아서\n모두의 것이 된 웹",
+    "title": "권리를 놓았기에\n웹은 모두의 것이 되었다",
     "points": [
      "'부자가 되고 싶냐'는 질문 앞에서 1993년 4월 30일 모든 권리를 포기한 결정",
      "사용료를 받은 Gopher가 멈춘 사이, 1년 반 만에 77배 늘어난 웹",
      "W3C로 표준을 한 회사에 묶이지 않게 지킨 원칙"
     ],
     "photo_hint": "Tim Berners-Lee 'This is for everyone' London 2012 Olympics",
-    "photo_note": "2012년 런던 올림픽 개막식"
+    "photo_note": "2012년 런던 올림픽 개막식",
+    "user_edit": [
+     "title"
+    ]
    }
   ]
  },
@@ -354,13 +475,7 @@
   }
  },
  "files": {},
- "titles": [
-  "월드와이드웹을 / 만든 사람",
-  "우리가 매일 여는 웹의 / 아버지",
-  "웹을 만들고 / 권리를 모두 내려놓은 남자",
-  "63억 명이 쓰는 웹, / 사용료는 0원",
-  "부자가 될 수 있었지만 / 웹을 모두에게 준 사람"
- ],
- "caption": "63억 명이 쓰는 발명품, 특허료는 0원.\n웹을 만든 사람은 1993년 모든 권리를 내려놓았습니다.\n\n1980년, CERN 계약직이던 버너스리는 문서끼리 잇는 프로그램을 만들었습니다.\n\n1989년 3월, 웹의 첫 제안서. 상사의 평은 '막연하지만 흥미롭다' 한 줄이었습니다.\n\n1990년 말, 세계 첫 웹사이트. 서버에는 '끄지 마시오' 스티커가 붙었습니다.\n\n1993년, 경쟁자 Gopher는 사용료를 받겠다고 했다가 멈춰 섰습니다.\n같은 해 4월 30일, CERN은 웹의 모든 권리를 포기했습니다.\n\n1993년 6월 130개였던 웹사이트는 1년 반 만에 1만 개를 넘었습니다.\n\n1994년, MIT에서 W3C를 세우고 표준은 사용료 없는 기술로만 만들었습니다.\n\n2018년, 63세에 스타트업 Inrupt를 세웠습니다. 내 데이터는 내 저장소에 두자는 회사입니다.\n\n\"기술이 독점이었다면 아마 퍼지지 못했을 것입니다.\" - 팀 버너스리\n\n여러분이라면 부자가 될 기회를 내려놓을 수 있었을까요?\n댓글로 알려 주세요.\n\n#기업집중탐구 #팀버너스리 #월드와이드웹 #인터넷 #CERN #W3C #창업\n",
+ "titles": [],
+ "caption": "63억 명이 쓰는 발명품, 특허료는 0원.\n웹을 만든 사람은 1993년 모든 권리를 내려놓았습니다.\n\n1980년, CERN 계약직이던 버너스리는 문서끼리 잇는 프로그램을 만들었습니다.\n\n1989년 3월, 웹의 첫 제안서. 상사의 평은 '막연하지만 흥미롭다' 한 줄이었습니다.\n\n1990년 말, 세계 첫 웹사이트. 서버에는 '끄지 마시오' 스티커가 붙었습니다.\n\n1993년, 경쟁자 Gopher는 사용료를 받겠다고 했다가 멈춰 섰습니다.\n같은 해 4월 30일, CERN은 웹의 모든 권리를 포기했습니다.\n\n1993년 6월 130개였던 웹사이트는 1년 반 만에 1만 개를 넘었습니다.\n\n1994년, MIT에서 W3C를 세웠습니다. 2004년부터 표준은 사용료 없는 기술로만 만듭니다.\n\n2018년, 63세에 스타트업 Inrupt를 세웠습니다. 내 데이터는 내 저장소에 두자는 회사입니다.\n\n\"기술이 독점이었다면 아마 퍼지지 못했을 것입니다.\" - 팀 버너스리\n\n여러분이라면 부자가 될 기회를 내려놓을 수 있었을까요?\n댓글로 알려 주세요.\n\n#기업집중탐구 #팀버너스리 #월드와이드웹 #인터넷 #CERN #W3C #창업\n",
  "count": 18
 }

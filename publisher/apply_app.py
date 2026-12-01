@@ -116,6 +116,13 @@ def main():
             print("충돌:", c)
         sys.exit(2 if conflicts else 0)
     if mode == "apply":
+        # 사용자가 앱에서 고친 글 칸 표시 → render --check가 문체·형식 검사를 건너뜀(12/01 사용자, textbook 9장)
+        A, B = e["ep"]["slides"], (e.get("base_ep") or {}).get("slides") or []
+        for i, s in enumerate(ep["slides"]):
+            if i < len(A) and i < len(B):
+                ue = sorted(set(s.get("user_edit") or []) | {k for k in ("title", "index", "body", "points") if norm(A[i].get(k)) != norm(B[i].get(k))})
+                if ue:
+                    s["user_edit"] = ue
         for i, k, label, where, new, old in todo:
             s = ep["slides"][i] if i is not None else None
             if k == "photo_frame":

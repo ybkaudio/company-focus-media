@@ -166,11 +166,12 @@ def _rename(o):
 # 낯선 영어 회사명은 제목에서 빼고, 알려진 회사는 한글(구글·애플·인텔·엔비디아…)로. (11/26 사용자 결정 카드, textbook 6장)
 TITLE_LATIN_OK = {"CEO", "CTO", "COO", "AI", "PC", "CD", "DVD", "GPU", "CPU", "VR", "IPO", "OS", "BASIC", "IBM", "HP",
                   "LG", "SK", "KAIST", "MIT", "CIA", "CES", "TSMC", "HBM", "HBM3E", "D", "A8", "II", "C.C.", "SNS",
-                  "Android", "YouTube", "Blogger", "Sidekick", "Altair", "Micro-Soft", "Falcon", "GTX", "iPhone", "Gopher", "info.cern.ch"}
+                  "W3C", "Android", "YouTube", "Blogger", "Sidekick", "Altair", "Micro-Soft", "Falcon", "GTX", "iPhone", "Gopher", "info.cern.ch"}
 
 
 INDEX_OK = {"배경", "계기", "창업", "자금", "투자", "상장", "첫 성과", "방향 전환", "혁신", "성장", "확장",
-            "경쟁", "갈등", "위기", "실수", "정점", "매각", "떠날 때", "그 뒤", "마무리", "지금"}   # textbook/04-구성.md (11/23)
+            "경쟁", "갈등", "위기", "실수", "정점", "매각", "떠날 때", "그 뒤", "마무리", "지금", "결정"}   # textbook/04-구성.md (11/23, 결정 12/01)
+UE = lambda s, k: k in (s.get("user_edit") or [])   # 사용자가 앱·프리뷰에서 직접 고친 칸: 문체·형식 검사 건너뜀(12/01 사용자, textbook 9장)
 DARK_KEYS = ("filter", "brightness", "blur", "dim", "darken", "opacity")   # textbook/10-렌더.md: 사진 어둡게·흐리게 금지 (11/09)
 
 WIDE = 1.0   # 가로:세로 1:1 이상 = 가로로 긴 사진(11/26 사용자). 이보다 세로로 긴 사진만 꽉 채우기(cover)
@@ -280,7 +281,7 @@ def rule_check(ep, path, legacy=False):
             bad.append(f"{n}: photo_fade는 사용자가 그 장을 지시했을 때만 (photo_fade_by_user에 날짜 적기, 아니면 photo_fade 빼고 사진 크기·위치로)")
         if s.get("type") != "cover" and "index" in s:
             w = s["index"].split("·")[-1].strip()
-            if w not in INDEX_OK:
+            if w not in INDEX_OK and not UE(s, "index"):
                 bad.append(f"{n}: 장 이름 '{w}'은 목록에 없음 (textbook 4장 장 이름)")
         txt = json.dumps({k: s.get(k) for k in ("title", "body", "points", "index", "photo_note", "question", "stats")}, ensure_ascii=False)
         if re.search(r"#\d", txt):   # 11/13 사용자: 편 번호(#NN) 쓰지 않음
@@ -294,13 +295,13 @@ def rule_check(ep, path, legacy=False):
         if re.search(r"#\d", cap):
             bad.append("캡션: 편 번호(#숫자) 있음 → '인물 · 회사 편'으로")
         tt = [re.sub(r"[\s.!?…\"'”’」』)]+$", "", str(s.get("title", ""))) for s in ep["slides"]
-              if s.get("type") not in ("cover", "stats", "promo") and s.get("title")]
+              if s.get("type") not in ("cover", "stats", "promo") and s.get("title") and not UE(s, "title")]
         da = sum(t.endswith("다") for t in tt)
         if tt and da * 2 > len(tt):   # 11/09·11/26 사용자: '-다' 끝 제목은 절반까지
             bad.append(f"제목: '-다'로 끝나는 장 제목 {da}/{len(tt)}개 > 절반 (textbook 6장 어미 섞기)")
         if ep.get("account", "kiupin") != "ai":   # [AI] 계정은 자기 기준
             for s in ep["slides"]:
-                if s.get("type") in ("cover", "stats", "promo"):
+                if s.get("type") in ("cover", "stats", "promo") or UE(s, "title"):
                     continue
                 t = str(s.get("title", "")).replace("Apple II", "II")   # 제품명 Apple II만 허용, 회사 Apple은 '애플'
                 for w in re.findall(r"[A-Za-z][A-Za-z0-9.\-]*", t):
@@ -331,7 +332,7 @@ def ch8_check(ep, cap):
             bad.append(f"{n}: 사진 설명에 연도 없음 → 무엇·누구·연도 (textbook 7장 사진 설명)")
         t = str(s.get("title", ""))
         for u in ("달러", "%", "원"):
-            if t.count(u) >= 2:
+            if t.count(u) >= 2 and not UE(s, "title"):
                 bad.append(f"{n}: 장 제목에 숫자 두 개('{u}' 두 번) → 가장 큰 숫자 하나만 (textbook 6장)")
         w = str(s.get("index", "")).split("·")[-1].strip()
         if w == "떠날 때":
