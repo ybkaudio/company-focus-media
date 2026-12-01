@@ -78,7 +78,13 @@ def field(lines, name):
 
 
 def sentences(t):
-    return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=\S)", t) if s.strip()]
+    # 본문 안 " / " = 줄바꿈(12/01, 맥 앱 엔터) → 문장 목록 사이에 "/" 항목
+    out = []
+    for k, part in enumerate(re.split(r"\s+/\s+", t)):
+        if k:
+            out.append("/")
+        out += [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=\S)", part) if s.strip()]
+    return out
 
 
 def first_sentence(t):

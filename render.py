@@ -65,9 +65,10 @@ def lines(xs):
     # 문장 단위로 적힌 본문(한 항목이 길면)은 이어 붙여 자연스럽게 줄바꿈, 짧은 줄 단위면 줄마다 끊음
     if any(len(x) > 30 for x in xs):
         import re
-        out = " ".join(e(x) for x in xs)
+        # "/" 항목 = 사용자가 넣은 줄바꿈(문서에서는 본문 안 " / ", 12/01)
+        out = " ".join("<br>" if x.strip() == "/" else e(x) for x in xs).replace(" <br> ", "<br>")
         return re.sub(r"&lt;([^&]{1,30})&gt;", r'<span style="white-space:nowrap">&lt;\1&gt;</span>', out)
-    return "<br>".join(e(x) for x in xs)
+    return "<br>".join(e(x) for x in xs if x.strip() != "/")   # 짧은 줄 본문은 항목마다 이미 줄바꿈
 
 def slide_html(ep, s, i, n, base):
     t = s.get("type", "text")

@@ -227,8 +227,8 @@ const tSelText = stem => { const t = work(stem).titles, it = t.items.find(x => x
 const esc = t => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
 function lines(xs) {
   xs = xs || [];
-  if (xs.some(x => x.length > 30)) return xs.map(esc).join(" ").replace(/&lt;([^&]{1,30})&gt;/g, '<span style="white-space:nowrap">&lt;$1&gt;</span>');
-  return xs.map(esc).join("<br>");
+  if (xs.some(x => x.length > 30)) return xs.map(x => x.trim() === "/" ? "<br>" : esc(x)).join(" ").replace(/ <br> /g, "<br>").replace(/&lt;([^&]{1,30})&gt;/g, '<span style="white-space:nowrap">&lt;$1&gt;</span>');
+  return xs.filter(x => x.trim() !== "/").map(esc).join("<br>");
 }
 function photoOf(stem, i) {   // {url, w, h, mine}
   const w = work(stem), nn = pad(i + 1), np = w.newPhotos[nn];
@@ -319,12 +319,13 @@ function mount(box, node) { box.querySelectorAll(":scope > .sl").forEach(x => x.
 
 /* ───────── 글 칸 ↔ 원고 값 ───────── */
 const toLines = t => (t || "").replace(/\s*\/\s*/g, "\n").replace(/\n\s*\n/g, "\n");
-function bodyText(s) { const b = s.body || []; return b.some(x => x.length > 30) ? b.join(" ") : b.join("\n"); }
+function bodyText(s) { const b = s.body || []; return b.some(x => x.length > 30) ? b.join(" ").replace(/ ?(^|\s)\/(\s|$) ?/g, "\n") : b.filter(x => x.trim() !== "/").join("\n"); }
 const sentences = t => t.split(/(?<=[.!?])\s+(?=\S)/).map(x => x.trim()).filter(Boolean);
 function setBody(s, text) {   // render lines()와 같은 기준: 30자 넘는 줄이 있으면 문장으로, 아니면 줄마다
   if (s.type === "stats") { s.body = text.trim() ? [text.replace(/\s*\n\s*/g, " ").trim()] : []; return; }
   const xs = text.split("\n").map(x => x.trim()).filter(Boolean);
-  s.body = xs.some(x => x.length > 30) ? sentences(xs.join(" ")) : xs;
+  // 긴 본문은 문장 목록으로, 엔터 친 곳은 "/" 항목(렌더에서 줄바꿈, 문서에서는 " / ")
+  s.body = xs.some(x => x.length > 30) ? xs.flatMap((x, k) => k ? ["/", ...sentences(x)] : sentences(x)) : xs;
 }
 let saveT = null;
 function touch() {   // 편집했음 → 이 Mac에 바로 저장, 잠시 뒤 GitHub에
