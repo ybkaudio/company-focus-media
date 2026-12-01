@@ -213,7 +213,7 @@ let INDEX = null, BASE = {}, W = {}, cur = { stem: null, i: 0 }, ed = null, edit
 function work(stem) {
   if (!W[stem]) {
     const b = BASE[stem], saved = store.get("work." + stem, null);
-    W[stem] = saved || { base_version: b.version, ep: clone(b.ep), titles: { items: b.titles.map((t, k) => ({ id: "r" + (k + 1), text: t, src: "rec" })), sel: null }, caption: b.caption, newPhotos: {}, dirty: false, at: 0 };
+    W[stem] = saved || { base_version: b.version, base_ep: clone(b.ep), base_caption: b.caption, ep: clone(b.ep), titles: { items: b.titles.map((t, k) => ({ id: "r" + (k + 1), text: t, src: "rec" })), sel: null }, caption: b.caption, newPhotos: {}, dirty: false, at: 0 };
   }
   return W[stem];
 }
@@ -379,6 +379,13 @@ async function openEp(stem) {
 }
 function banner() {
   const w = work(cur.stem), b = BASE[cur.stem], box = $("#banner"); box.textContent = ""; box.hidden = true;
+  if (w.conflicts && w.conflicts.length) {   // Claude 수정과 내 편집이 같은 칸에서 겹침 → 내 것을 두고 고르게 함
+    box.hidden = false; box.append(el("span", null, `Claude가 고친 칸을 나도 고쳤어요: ${w.conflicts.map(c => c.label).join(", ")}. 지금은 내 편집이 보여요.`));
+    const mine = el("button", "btn", "내 편집 유지"), theirs = el("button", "btn", "Claude 수정으로");
+    mine.addEventListener("click", () => { w.conflicts = []; persist(cur.stem); banner(); });
+    theirs.addEventListener("click", () => { for (const c of w.conflicts) { if (c.slide == null) { if (c.key === "caption") w.caption = c.theirs; else setKey(w.ep, c.key, c.theirs); } else setKey(w.ep.slides[c.slide], c.key, c.theirs); } w.conflicts = []; touch(); show(); });
+    box.append(mine, theirs); return;
+  }
   if (w.base_version !== b.version && w.at) {
     box.hidden = false; box.append(el("span", null, "편집하는 사이 구글 문서 원고가 바뀌었어요(Claude가 새로 맞춤)."));
     const keep = el("button", "btn", "내 편집 유지"), fresh = el("button", "btn", "새 원고로 다시 시작");
@@ -681,6 +688,54 @@ function setup() {
 }
 $("#setup").addEventListener("click", setup);
 $("#modal").addEventListener("click", e => { if (e.target === $("#modal")) $("#modal").hidden = true; });
+
+/* Claude가 고친 원고를 열어 둔 채로 받기: 3분마다 + 창으로 돌아올 때 GitHub를 확인.
+   내가 안 건드린 칸은 Claude 수정으로 바꾸고, 내가 고친 칸은 그대로 둠(같은 칸을 둘 다 고쳤으면 배너로 물음). */
+const same = (a, b) => JSON.stringify(a == null ? null : a) === JSON.stringify(b == null ? null : b);
+function setKey(o, k, v) { if (v == null) delete o[k]; else o[k] = clone(v); }
+function merge3(old, theirs, mine, slide, out) {   // 칸 단위 3방향 합치기, 겹침은 out에
+  for (const k of new Set([...Object.keys(old), ...Object.keys(theirs), ...Object.keys(mine)])) {
+    if (k === "slides") continue;
+    if (same(old[k], theirs[k]) || same(mine[k], theirs[k])) continue;   // Claude가 안 바꿈 / 이미 같음
+    if (same(mine[k], old[k])) setKey(mine, k, theirs[k]);               // 나는 안 바꿈 → Claude 것
+    else out.push({ slide, key: k, theirs: clone(theirs[k] == null ? null : theirs[k]), label: slide == null ? (k === "caption" ? "설명란" : k) : `${slide === 0 ? "표지" : pad(slide + 1) + "장"} ${{ title: "제목", body: "본문", photo_note: "사진 설명", when: "연도", value: "회사 가치", index: "장 이름", photo: "사진" }[k] || k}` });
+  }
+}
+function rebase(stem, nb) {   // 새 원고(nb)를 받았을 때 이 Mac 편집본에 반영. 반영했으면 true
+  const ob = BASE[stem]; BASE[stem] = nb;
+  const w = W[stem] || store.get("work." + stem, null);
+  if (!w || (!w.at && !w.dirty)) { delete W[stem]; store.set("work." + stem, null); return true; }   // 편집 안 한 편 = 새 원고 그대로
+  const old = w.base_ep || (ob && w.base_version === ob.version ? ob.ep : null);
+  if (!old || old.slides.length !== nb.ep.slides.length || w.ep.slides.length !== nb.ep.slides.length) return false;   // 장 수가 바뀜 → 예전 배너로
+  W[stem] = w; const out = (w.conflicts || []).filter(c => false);
+  merge3(old, nb.ep, w.ep, null, out);
+  nb.ep.slides.forEach((t, i) => merge3(old.slides[i], t, w.ep.slides[i], i, out));
+  const oc = w.base_caption != null ? w.base_caption : ob && ob.caption;
+  if (oc != null && !same(oc, nb.caption) && !same(w.caption, nb.caption)) { if (same(w.caption, oc)) w.caption = nb.caption; else out.push({ slide: null, key: "caption", theirs: nb.caption, label: "설명란" }); }
+  w.base_version = nb.version; w.base_ep = clone(nb.ep); w.base_caption = nb.caption; w.conflicts = out; w.dirty = true;
+  persist(stem); push(stem); return true;
+}
+let checking = false;
+async function checkRemote() {
+  if (LOCAL || checking || document.hidden || ed || editingTitle) return; checking = true;
+  try {
+    const before = gh.head, sha = await ghHead(); if (sha === before) return;
+    const idx = await getData("index.json"); let got = [];
+    for (const stem in BASE) {
+      const e = idx.episodes.find(x => x.stem === stem); if (!e || e.version === BASE[stem].version) continue;
+      if (W[stem] && W[stem].dirty && stem === cur.stem && document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) continue;   // 글 쓰는 중이면 다음에
+      if (rebase(stem, await getData(stem + ".json"))) got.push(e.name);
+    }
+    INDEX = idx; $("#synced").textContent = `원고 맞춘 때 ${INDEX.synced}`;
+    // Claude가 app/edits/<편>.json을 직접 고친 경우(내가 안 건드리고 있을 때만)
+    if (cur.stem && token) { const w = work(cur.stem); if (!w.dirty) { const r = await ghGet(`app/edits/${cur.stem}.json`); if (r && r.ep && Date.parse(r.at) > (w.at || 0) + 1000) { w.ep = r.ep; w.titles = r.titles || w.titles; w.caption = r.caption != null ? r.caption : w.caption; w.at = Date.parse(r.at); persist(cur.stem); got.push(BASE[cur.stem].name); } const u = await ghGet(`app/edits/${cur.stem}.upload.json`); if (u) { w.upload = u; persist(cur.stem); } } }
+    renderList();
+    if (got.length && cur.stem) { const keep = cur.i; show(); cur.i = keep; setGh(`Claude가 고친 원고 받음: ${[...new Set(got)].join(", ")}`, "ok"); }
+  } catch (e) {} finally { checking = false; }
+}
+setInterval(checkRemote, 180000);
+window.addEventListener("focus", () => checkRemote());
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkRemote(); });
 
 async function boot() {
   $("#fields").textContent = ""; $("#stage").textContent = "";
