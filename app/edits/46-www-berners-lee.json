@@ -1,7 +1,7 @@
 {
  "stem": "46-www-berners-lee",
  "base_version": "ac68b4d9bc3a",
- "at": "2026-12-01T01:14:40.025Z",
+ "at": "2026-12-01T01:14:59.292Z",
  "ep": {
   "company": "World Wide Web",
   "company_ko": "월드와이드웹",
@@ -167,7 +167,17 @@
     ],
     "photo_hint": "1) CERN 30 April 1993 public domain statement / 2) Tim Berners-Lee at CERN 1993 / 3) CERN logo",
     "photo_note": "1993년 4월 30일 CERN이 웹 소프트웨어를 누구나 쓰도록 공개한다고 밝힌 문서",
-    "value": "웹은 회사가 아님(CERN 연구 프로젝트)"
+    "value": "웹은 회사가 아님(CERN 연구 프로젝트)",
+    "photo_frame": {
+     "x": -18.6,
+     "y": 0,
+     "w": 1117.2,
+     "h": 830.7,
+     "cl": 0,
+     "ct": 0,
+     "cr": 0,
+     "cb": 0.3847
+    }
    },
    {
     "index": "09 · 성장",
