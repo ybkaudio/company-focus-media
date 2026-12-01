@@ -1,0 +1,37 @@
+{
+ "stem": "47-whatsapp-acton",
+ "title": "브라이언 액턴 · WhatsApp",
+ "account": "kiupin",
+ "step": 8,
+ "history": [
+  {
+   "step": 2,
+   "done_at": "2026-12-02 00:09"
+  },
+  {
+   "step": 3,
+   "done_at": "2026-12-02 00:16",
+   "checked": 3
+  },
+  {
+   "step": 4,
+   "done_at": "2026-12-02 00:31",
+   "checked": 4
+  },
+  {
+   "step": 5,
+   "done_at": "2026-12-02 00:31",
+   "checked": 5
+  },
+  {
+   "step": 6,
+   "done_at": "2026-12-02 00:31",
+   "checked": 5
+  },
+  {
+   "step": 7,
+   "done_at": "2026-12-02 00:31",
+   "checked": 6
+  }
+ ]
+}
