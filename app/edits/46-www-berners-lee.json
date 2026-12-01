@@ -1,7 +1,7 @@
 {
  "stem": "46-www-berners-lee",
  "base_version": "ac68b4d9bc3a",
- "at": "2026-12-01T01:07:43.612Z",
+ "at": "2026-12-01T01:11:37.945Z",
  "ep": {
   "company": "World Wide Web",
   "company_ko": "월드와이드웹",
@@ -73,9 +73,12 @@
     "photo": null,
     "title": "세계 첫 웹사이트\ninfo.cern.ch의 시작",
     "body": [
-     "그는 웹의 세 가지를 직접 설계했다. 문서마다 붙는 주소 URL, 문서를 쓰는 언어 HTML, 문서를 주고받는 규칙 HTTP다.",
+     "그는 웹의 세 가지를 직접 설계했다.",
+     "문서마다 붙는 주소 URL, 문서를 쓰는 언어 HTML, 문서를 주고받는 규칙 HTTP다.",
      "1990년 11월 CERN 동료 로베르 카이유와 정식 프로젝트 제안서를 냈고, 그해 말 NeXT 한 대로 첫 웹서버와 첫 브라우저를 돌렸다.",
-     "세계 첫 웹사이트 주소는 info.cern.ch였다. 실수로 꺼지지 않도록 컴퓨터에는 빨간 글씨로 '이 기계는 서버다. 끄지 마시오!!'라고 붙어 있었다."
+     "세계 첫 웹사이트 주소는 info.cern.ch였다.",
+     "실수로 꺼지지 않도록 컴퓨터에는 빨간 글씨로 '이 기계는 서버다.",
+     "끄지 마시오!!'라고 붙어 있었다."
     ],
     "photo_hint": "1) The NeXT computer used as the first web server with 'do not power down' label / 2) WorldWideWeb browser screen 1990 / 3) info.cern.ch first page",
     "photo_note": "1990년 버너스리가 첫 웹서버로 쓴 NeXT 컴퓨터",
