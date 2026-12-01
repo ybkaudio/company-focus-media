@@ -1,7 +1,7 @@
 {
  "stem": "46-www-berners-lee",
  "base_version": "ac68b4d9bc3a",
- "at": "2026-12-01T01:31:58.710Z",
+ "at": "2026-12-01T01:32:55.677Z",
  "ep": {
   "company": "World Wide Web",
   "company_ko": "월드와이드웹",
@@ -155,7 +155,7 @@
     "value": "웹은 회사가 아님(CERN 연구 프로젝트)"
    },
    {
-    "index": "08 · 혁신",
+    "index": "08 · 결정",
     "when": "1993 · 38세",
     "photo": null,
     "title": "모든 지적재산권을 포기하다",
