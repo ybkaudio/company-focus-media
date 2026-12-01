@@ -1,0 +1,117 @@
+{
+ "synced": "12/01 09:21",
+ "episodes": [
+  {
+   "stem": "35-nexon",
+   "name": "김정주",
+   "company": "넥슨",
+   "version": "4ad37b61b15e"
+  },
+  {
+   "stem": "36-twitter-williams",
+   "name": "에번 윌리엄스",
+   "company": "Twitter",
+   "version": "c750df99fc6b"
+  },
+  {
+   "stem": "37-twitter-dorsey",
+   "name": "잭 도시",
+   "company": "Twitter",
+   "version": "928e2d10664a"
+  },
+  {
+   "stem": "38-mcdonalds-kroc",
+   "name": "레이 크록",
+   "company": "McDonald's",
+   "version": "07d59611d686"
+  },
+  {
+   "stem": "39-starbucks-schultz",
+   "name": "하워드 슐츠",
+   "company": "스타벅스",
+   "version": "520af7267bd1"
+  },
+  {
+   "stem": "40-netflix-hastings",
+   "name": "리드 헤이스팅스",
+   "company": "Netflix",
+   "version": "d9a1becc9eb1"
+  },
+  {
+   "stem": "41-microsoft-allen",
+   "name": "폴 앨런",
+   "company": "Microsoft",
+   "version": "a66f0f3803d2"
+  },
+  {
+   "stem": "42-apple-wozniak",
+   "name": "스티브 워즈니악",
+   "company": "Apple",
+   "version": "0b656d49ec74"
+  },
+  {
+   "stem": "44-tsmc",
+   "name": "모리스 창",
+   "company": "TSMC",
+   "version": "5b3a8c28883d"
+  },
+  {
+   "stem": "45-skhynix",
+   "name": "최태원",
+   "company": "SK하이닉스",
+   "version": "1c1d0ee38741"
+  },
+  {
+   "stem": "46-www-berners-lee",
+   "name": "팀 버너스리",
+   "company": "월드와이드웹",
+   "version": "ac68b4d9bc3a"
+  }
+ ],
+ "promo": {
+  "title": "아이디어 하나가\n대기업이 되기까지",
+  "body": [
+   "성공한 기업들이 겪어온 과정을",
+   "매일 조사해 요약합니다."
+  ],
+  "button": "팔로우하고 업데이트 받기",
+  "photos": [
+   {
+    "file": "01.jpg",
+    "name": "일론 머스크",
+    "pos": "center 20%",
+    "f": "promo/01.jpg"
+   },
+   {
+    "file": "02.jpg",
+    "name": "스티브 잡스",
+    "pos": "center 30%",
+    "f": "promo/02.jpg"
+   },
+   {
+    "file": "03.jpg",
+    "name": "빌 게이츠",
+    "pos": "center 20%",
+    "f": "promo/03.jpg"
+   },
+   {
+    "file": "04.jpg",
+    "name": "마크 저커버그",
+    "pos": "center 20%",
+    "f": "promo/04.jpg"
+   },
+   {
+    "file": "05.jpg",
+    "name": "제프 베이조스",
+    "pos": "center 20%",
+    "f": "promo/05.jpg"
+   },
+   {
+    "file": "06.jpg",
+    "name": "젠슨 황",
+    "pos": "center 25%",
+    "f": "promo/06.jpg"
+   }
+  ]
+ }
+}

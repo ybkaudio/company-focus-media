@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기업집중탐구 편집기</title>
+<style>
+/* 렌더와 같은 글꼴 파일(Noto Sans CJK KR Regular·Bold, 한글 전체) */
+@font-face{font-family:"CF Render";src:url("fonts/cf-Regular.woff2") format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"CF Render";src:url("fonts/cf-Bold.woff2") format("woff2");font-weight:700;font-display:block}
+:root{
+  --bg:#0f0e0d; --side:#151311; --panel:#1b1916; --fg:#f2efe9; --mute:#a59d93; --faint:#6f6860;
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.2); --glass:rgba(255,255,255,.04);
+  --star:#ffb347; --ok:#9fe0b4; --no:#ff9b85; --warm1:rgba(217,118,30,.6); --warm2:rgba(122,42,12,.6);
+  --ui:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--ui);font-size:14px;line-height:1.5;overflow:hidden;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr) 380px;height:100vh}
+/* 왼쪽: 편 목록 */
+.side{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.brand{padding:18px 18px 10px;font-size:13px;color:var(--mute);letter-spacing:.02em}
+.brand b{display:block;color:var(--fg);font-size:16px;font-weight:600;letter-spacing:-.01em}
+.eplist{flex:1;overflow:auto;padding:4px 10px 10px;display:flex;flex-direction:column;gap:2px}
+.epi{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;padding:8px 10px;border-radius:9px;border:0;background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.epi:hover{background:rgba(255,255,255,.05)}
+.epi.on{background:rgba(255,179,71,.13)}
+.epi .n{font-size:14px;font-weight:500}
+.epi .c{font-size:11.5px;color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.chip{font-size:10.5px;border-radius:999px;padding:0 7px;border:1px solid var(--line2);color:var(--mute)}
+.chip.ed{border-color:rgba(255,179,71,.5);color:var(--star)}
+.chip.up{border-color:rgba(159,224,180,.5);color:var(--ok)}
+.sfoot{border-top:1px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mute)}
+.sfoot .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+/* 가운데: 장 */
+.main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.top{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);min-height:56px}
+.top h1{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .pos{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.top .sp{flex:1}
+.stagewrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px;position:relative}
+.stage{position:relative;height:100%;max-width:100%;aspect-ratio:4/5;background:#000;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.stage.editing{overflow:visible}
+.stage.drop{outline:2px dashed var(--star);outline-offset:4px}
+.tools{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:0 18px 10px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:10px 18px 14px;border-top:1px solid var(--line);flex-shrink:0}
+.th{flex:0 0 auto;width:74px;display:flex;flex-direction:column;gap:4px;align-items:center;background:none;border:0;padding:0;color:var(--mute);font:inherit;font-size:10.5px;cursor:pointer}
+.th .box{width:74px;height:92.5px;border-radius:4px;overflow:hidden;border:2px solid transparent;position:relative;background:#000}
+.th.on .box{border-color:var(--star)}
+.th.on{color:var(--fg)}
+.th .dotm{position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--star)}
+.th.txtpage .box{display:grid;place-items:center;background:var(--panel);color:var(--fg);font-size:11px;text-align:center;padding:4px}
+/* 오른쪽: 칸 */
+.right{background:var(--side);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.fields{flex:1;overflow:auto;padding:16px 18px 24px;display:flex;flex-direction:column;gap:8px}
+.ftitle{font-size:12px;letter-spacing:.04em;color:var(--mute);margin:0 0 2px}
+.fl{font-size:11.5px;color:var(--mute);margin-top:8px;display:flex;justify-content:space-between;gap:8px}
+.fl .chg{color:var(--star)}
+input[type=text],textarea{font:inherit;font-size:14px;padding:8px 11px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--fg);width:100%}
+textarea{resize:vertical;min-height:64px;line-height:1.55}
+textarea.body{min-height:170px}
+input:focus,textarea:focus{outline:none;border-color:var(--line2)}
+.statrow{display:grid;grid-template-columns:1fr 92px 70px;gap:6px}
+.btn{font:inherit;font-size:12.5px;font-weight:500;border-radius:8px;padding:7px 13px;cursor:pointer;color:var(--fg);background:rgba(255,255,255,.07);border:1px solid var(--line);white-space:nowrap}
+.btn:hover{border-color:var(--line2)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.warm{background:linear-gradient(180deg,var(--warm1),var(--warm2));border-color:rgba(255,179,71,.35)}
+.btn.nav{font-size:16px;padding:4px 11px}
+.btn[aria-pressed=true]{border-color:var(--star);color:var(--star)}
+.mini{font:inherit;font-size:11px;color:var(--mute);background:none;border:1px solid transparent;border-radius:999px;padding:2px 8px;cursor:pointer}
+.mini:hover{color:var(--fg);border-color:var(--line)}
+.tlist{display:flex;flex-direction:column;gap:2px}
+.trow{display:flex;align-items:center;gap:6px;border-radius:8px;padding:2px 4px}
+.trow.sel{background:rgba(255,179,71,.1)}
+.pick{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 2px;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.pick .dot{flex-shrink:0;width:13px;height:13px;border-radius:50%;border:1px solid var(--line2)}
+.trow.sel .dot{border-color:var(--star);background:radial-gradient(circle,var(--star) 0 3px,transparent 4px)}
+.pick .t{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}
+.pick .tag{font-size:10px;color:var(--star);border:1px solid rgba(255,179,71,.4);border-radius:999px;padding:0 6px}
+.own{display:flex;gap:6px;margin-top:6px}
+.note{font-size:12px;color:var(--mute)}
+.warn{border:1px solid rgba(255,155,133,.45);background:rgba(255,155,133,.1);border-radius:9px;padding:8px 11px;font-size:12.5px;color:var(--no)}
+.okbox{border:1px solid rgba(159,224,180,.4);background:rgba(159,224,180,.08);border-radius:9px;padding:8px 11px;font-size:12.5px;color:var(--ok)}
+.banner{margin:10px 18px 0;border:1px solid rgba(255,179,71,.45);background:rgba(255,179,71,.08);border-radius:10px;padding:9px 12px;font-size:12.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.state{font-size:11.5px;color:var(--mute)}
+.state.ok{color:var(--ok)} .state.no{color:var(--no)}
+.capta{min-height:340px}
+.empty{display:grid;place-items:center;height:100%;color:var(--mute);text-align:center;padding:40px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:50}
+.modal .in{width:min(520px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal h2{margin:0;font-size:16px}
+.modal a{color:var(--star)}
+/* 장 그림(렌더와 같은 1080×1350을 줄여서) */
+.live{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.stage.editing .live{overflow:visible}
+.sl{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:hidden;background:#0b0b0d;transform-origin:0 0;color:#fff;
+  font-family:"CF Render","Noto Sans KR",sans-serif;font-weight:400;line-height:normal;word-break:keep-all;text-align:left;pointer-events:none}
+.stage.editing .sl{overflow:visible}
+.sl .clip{position:absolute;inset:0;overflow:hidden}
+.sl .pbox{position:absolute;overflow:hidden}
+.sl .pbox img{position:absolute;max-width:none;display:block;user-select:none;-webkit-user-drag:none}
+.sl .ghost{opacity:.32}
+.stage.editing .clip{outline:calc(1.5px / var(--k,1)) dashed rgba(255,255,255,.55)}
+.sl .edf{position:absolute;pointer-events:auto;cursor:move;outline:calc(2px / var(--k,1)) solid var(--star);z-index:20}
+.sl .hd{position:absolute;width:calc(16px / var(--k,1));height:calc(16px / var(--k,1));margin:calc(-8px / var(--k,1)) 0 0 calc(-8px / var(--k,1));
+  background:#fff;border:calc(1.5px / var(--k,1)) solid var(--star);border-radius:50%;pointer-events:auto}
+.sl .hd[data-h="n"],.sl .hd[data-h="s"]{width:calc(34px / var(--k,1));height:calc(9px / var(--k,1));margin:calc(-4.5px / var(--k,1)) 0 0 calc(-17px / var(--k,1));background:#111;border-color:#fff;border-radius:calc(3px / var(--k,1))}
+.sl .hd[data-h="e"],.sl .hd[data-h="w"]{width:calc(9px / var(--k,1));height:calc(34px / var(--k,1));margin:calc(-17px / var(--k,1)) 0 0 calc(-4.5px / var(--k,1));background:#111;border-color:#fff;border-radius:calc(3px / var(--k,1))}
+.sl .promo-grid{position:absolute;left:0;right:0;top:0;height:900px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:4px;background:#0b0b0d}
+.sl .promo-grid div{background-size:cover;background-repeat:no-repeat}
+</style>
+<style id="rendercss"></style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><b>기업집중탐구 편집기</b><span id="synced"></span></div>
+    <nav class="eplist" id="eplist" aria-label="편 목록"></nav>
+    <div class="sfoot">
+      <div class="row"><span id="gh"></span></div>
+      <div class="row"><button class="btn" id="reload" type="button">원고 새로 받기</button><button class="btn" id="setup" type="button">GitHub 연결</button></div>
+    </div>
+  </aside>
+  <section class="main">
+    <header class="top">
+      <button class="btn nav" id="prev" type="button" aria-label="이전 장">‹</button>
+      <button class="btn nav" id="next" type="button" aria-label="다음 장">›</button>
+      <h1 id="title"></h1><span class="pos" id="pos"></span>
+      <span class="sp"></span>
+      <button class="btn" id="e-on" type="button">배경 사진 선택</button>
+      <button class="btn" id="p-on" type="button">사진 바꾸기</button>
+      <button class="btn" id="p-back" type="button" hidden>원래 사진</button>
+      <input type="file" id="p-file" accept="image/jpeg,image/png,image/webp,image/heic" hidden>
+    </header>
+    <div class="banner" id="banner" hidden></div>
+    <div class="stagewrap" id="stagewrap"><div class="stage" id="stage"></div></div>
+    <div class="tools" id="e-bar" hidden>
+      <button class="btn" id="e-undo" type="button">↶ 되돌리기</button>
+      <button class="btn" id="e-redo" type="button">↷ 다시 하기</button>
+      <button class="btn" id="e-out" type="button" aria-label="축소">−</button>
+      <button class="btn" id="e-in" type="button" aria-label="확대">+</button>
+      <button class="btn warm" id="e-save" type="button">이대로</button>
+      <button class="btn" id="e-cancel" type="button">취소</button>
+      <span class="note">꼭짓점 = 크기, 변 가운데 = 자르기, 안쪽 끌기 = 이동, Option 끌기 = 틀은 두고 사진만 이동</span>
+    </div>
+    <div class="strip" id="strip" aria-label="장 목록"></div>
+  </section>
+  <aside class="right"><div class="fields" id="fields"></div></aside>
+</div>
+<div class="modal" id="modal" hidden><div class="in" id="modal-in"></div></div>
+
+<script>
+"use strict";
+/* ───────── 설정·저장소 ─────────
+   원고 데이터 = GitHub ybkaudio/company-focus-media 의 app/data/ (Claude가 구글 문서에서 맞춰 올림)
+   편집 = 이 Mac에 바로 저장(앱을 꺼도 남음) + GitHub app/edits/<편>.json 으로 올림(Claude가 받아 원고·렌더·게시)
+   올리기 요청 = app/edits/<편>.upload.json */
+const REPO = "ybkaudio/company-focus-media", BRANCH = "main";
+const qs = new URLSearchParams(location.search), LOCAL = qs.get("local");   // 시험용: ?local=<data 폴더 주소>
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const pad = n => String(n).padStart(2, "0");
+const clone = o => JSON.parse(JSON.stringify(o));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("cf." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("cf." + k, JSON.stringify(v)); } catch (e) { setGh("이 Mac에 저장하지 못했어요(공간 부족)", "no"); } },
+};
+let token = store.get("token", "");
+/* 사진(바꾼 것)은 IndexedDB에 */
+const idb = new Promise(res => { const r = indexedDB.open("cf", 1); r.onupgradeneeded = () => r.result.createObjectStore("photos"); r.onsuccess = () => res(r.result); r.onerror = () => res(null); });
+async function idbPut(k, v) { const d = await idb; if (!d) return; return new Promise(r => { const t = d.transaction("photos", "readwrite"); t.objectStore("photos").put(v, k); t.oncomplete = r; t.onerror = r; }); }
+async function idbGet(k) { const d = await idb; if (!d) return null; return new Promise(r => { const q = d.transaction("photos").objectStore("photos").get(k); q.onsuccess = () => r(q.result || null); q.onerror = () => r(null); }); }
+
+/* GitHub */
+const gh = { head: null, shas: {} };
+function ghHeaders(json) { const h = { Accept: json ? "application/vnd.github+json" : "application/vnd.github.raw+json" }; if (token) h.Authorization = "Bearer " + token; return h; }
+async function ghHead() {
+  const r = await fetch(`https://api.github.com/repos/${REPO}/commits/${BRANCH}`, { headers: ghHeaders(true), cache: "no-store" });
+  if (!r.ok) throw new Error("head " + r.status); const j = await r.json(); gh.head = j.sha; return j.sha;
+}
+const dataUrl = p => LOCAL ? `${LOCAL.replace(/\/$/, "")}/${p}` : `https://raw.githubusercontent.com/${REPO}/${gh.head || BRANCH}/app/data/${p}`;
+async function getData(p) { const r = await fetch(dataUrl(p), { cache: "no-store" }); if (!r.ok) throw new Error(p + " " + r.status); return p.endsWith(".css") ? r.text() : r.json(); }
+async function ghGet(path) {   // app/edits 읽기(없으면 null)
+  if (LOCAL) return null;
+  const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}?ref=${BRANCH}`, { headers: ghHeaders(true), cache: "no-store" });
+  if (r.status === 404) return null; if (!r.ok) throw new Error(path + " " + r.status);
+  const j = await r.json(); gh.shas[path] = j.sha;
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, "")), c => c.charCodeAt(0))));
+}
+const b64utf8 = s => { const b = new TextEncoder().encode(s); let x = ""; for (let i = 0; i < b.length; i += 0x8000) x += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(x); };
+async function ghPut(path, b64, msg) {
+  if (LOCAL || !token) throw new Error("no-token");
+  for (let k = 0; k < 2; k++) {
+    if (!gh.shas[path]) { const r0 = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}?ref=${BRANCH}`, { headers: ghHeaders(true), cache: "no-store" }); if (r0.ok) gh.shas[path] = (await r0.json()).sha; }
+    const body = { message: msg, content: b64, branch: BRANCH }; if (gh.shas[path]) body.sha = gh.shas[path];
+    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { method: "PUT", headers: { ...ghHeaders(true), "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (r.ok) { gh.shas[path] = (await r.json()).content.sha; return true; }
+    if (r.status === 401 || r.status === 403) throw new Error("auth");
+    delete gh.shas[path];   // 409·422 = 그 사이 바뀜 → sha 다시 받아 한 번 더
+  }
+  throw new Error("put");
+}
+function setGh(t, cls) { const g = $("#gh"); g.textContent = t; g.className = "state " + (cls || ""); }
+
+/* ───────── 데이터 ───────── */
+let INDEX = null, BASE = {}, W = {}, cur = { stem: null, i: 0 }, ed = null, editingTitle = null, armed = null;
+/* W[stem] = 이 Mac의 편집본 {base_version, ep(편집한 원고), titles:{items,sel}, caption, newPhotos:{NN:{w,h,pushed}}, dirty, at, upload} */
+function work(stem) {
+  if (!W[stem]) {
+    const b = BASE[stem], saved = store.get("work." + stem, null);
+    W[stem] = saved || { base_version: b.version, ep: clone(b.ep), titles: { items: b.titles.map((t, k) => ({ id: "r" + (k + 1), text: t, src: "rec" })), sel: null }, caption: b.caption, newPhotos: {}, dirty: false, at: 0 };
+  }
+  return W[stem];
+}
+const curEp = () => cur.stem && work(cur.stem).ep;
+const slides = () => curEp().slides;
+const pages = () => { const n = slides().length; return [...slides().map((s, k) => ({ kind: "slide", i: k })), ...(curEp().no_promo ? [] : [{ kind: "promo" }]), { kind: "caption" }]; };
+const pageAt = () => pages()[cur.i];
+const tSelText = stem => { const t = work(stem).titles, it = t.items.find(x => x.id === t.sel); return it ? it.text : ""; };
+
+/* ───────── 장 그림: render.py slide_html()을 그대로 옮김 ───────── */
+const esc = t => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
+function lines(xs) {
+  xs = xs || [];
+  if (xs.some(x => x.length > 30)) return xs.map(esc).join(" ").replace(/&lt;([^&]{1,30})&gt;/g, '<span style="white-space:nowrap">&lt;$1&gt;</span>');
+  return xs.map(esc).join("<br>");
+}
+function photoOf(stem, i) {   // {url, w, h, mine}
+  const w = work(stem), nn = pad(i + 1), np = w.newPhotos[nn];
+  if (np && np.url) return { url: np.url, w: np.w, h: np.h, mine: true };
+  const p = BASE[stem].photos[nn]; return p ? { url: dataUrl(p.f), w: p.w, h: p.h } : null;
+}
+const fileUrl = (stem, src) => { const f = BASE[stem].files[src]; return f ? dataUrl(f) : ""; };
+function defaultFrame(w, h) {   // render.py가 photo_frame 없이 놓는 자리(가로 사진 = 폭 맞춰 위, 아니면 꽉 채우고 가운데 위)
+  if (w / h >= 1) return { x: 0, y: 0, w: 1080, h: Math.round(1080 * h / w * 10) / 10, cl: 0, ct: 0, cr: 0, cb: 0 };
+  const k = Math.max(1080 / w, 1350 / h); return { x: Math.round((1080 - w * k) / 2 * 10) / 10, y: 0, w: w * k, h: h * k, cl: 0, ct: 0, cr: 0, cb: 0 };
+}
+const legacyBg = s => !s.photo_frame && (s.bgsize || s.bgpos || s.photo_fade);
+const frameOf = (stem, i) => { const s = work(stem).ep.slides[i], p = photoOf(stem, i); if (!p) return null; return s.photo_frame ? { ...s.photo_frame } : defaultFrame(p.w, p.h); };
+const full = f => { const FW = f.w / Math.max(1e-6, 1 - f.cl - f.cr), FH = f.h / Math.max(1e-6, 1 - f.ct - f.cb); return { x: f.x - f.cl * FW, y: f.y - f.ct * FH, w: FW, h: FH }; };
+const fromFull = (F, x, y, w, h) => ({ x, y, w, h, cl: (x - F.x) / F.w, ct: (y - F.y) / F.h, cr: 1 - (x + w - F.x) / F.w, cb: 1 - (y + h - F.y) / F.h });
+function place(e, r) { e.style.left = r.x + "px"; e.style.top = r.y + "px"; e.style.width = r.w + "px"; e.style.height = r.h + "px"; }
+function photoBox(src, r, F, cls) {
+  const b = el("div", cls), im = el("img"); im.src = src; im.alt = ""; im.draggable = false; b.append(im);
+  b._set = (r, F) => { place(b, r); place(im, { x: F.x - r.x, y: F.y - r.y, w: F.w, h: F.h }); };
+  b._set(r, F); return b;
+}
+function fade(b, f) { const m = f.y + f.h < 1349 ? `linear-gradient(180deg,#000 ${Math.max(f.h - 220, f.h * .7)}px,transparent ${f.h}px)` : "none"; b.style.webkitMaskImage = b.style.maskImage = m; }
+
+function slideNode(stem, i, opt) {   // opt: {editing:frame}
+  const ep = work(stem).ep, s = ep.slides[i], n = ep.slides.length + (ep.no_promo ? 0 : 1), t = s.type || "text", P = photoOf(stem, i);
+  const root = el("div", "sl" + (t === "cover" ? " cover" : "")); root.style.setProperty("--a", ep.accent || "#1f6fb2");
+  let html = "";
+  if (P && legacyBg(s) && !(opt && opt.editing)) {
+    let extra = (s.bgsize ? `;background-size:${s.bgsize}` : "") + (s.bgpos ? `;background-position:${s.bgpos}` : "");
+    if (s.photo_fade) { const [a, b] = s.photo_fade.split("-"); extra += `;-webkit-mask-image:linear-gradient(180deg,#000 ${a}%,transparent ${b}%);mask-image:linear-gradient(180deg,#000 ${a}%,transparent ${b}%)`; }
+    html += `<div class="bg" style="background-image:url('${P.url}')${extra}"></div>`;
+  } else if (!P) html += '<div class="ph"><span>사진 자리</span></div>';
+  const shade = "shade" + (P ? " on" : "") + (t === "stats" || t === "outro" ? " tall" : "") + (s.shade === "strong" ? " strong" : "");
+  html += `<div class="${shade}"></div>`;
+  if (s.sticker && s.sticker.src) { const k = s.sticker; html += `<img class="stk" src="${fileUrl(stem, k.src)}" style="width:${k.size || 260}px;right:${k.right == null ? 80 : k.right}px;top:${k.top == null ? 120 : k.top}px">`; }
+  if (t !== "cover") html += `<div class="idx">${esc(s.index)}</div>`;
+  if (s.when) html += `<div class="when">${esc(s.when)}</div>`;
+  const sl = ep.slides, st = sl.findIndex(x => x.type === "stats"), stn = st < 0 ? n + 1 : st + 1;
+  if ((s.value || "").startsWith("회사 가치") && t !== "stats" && i + 1 < stn) html += `<div class="val">${esc(s.value)}</div>`;
+  if (s.photo_note) html += `<div class="pn">${esc(s.photo_note)}</div>`;
+  const hs = s.title_size ? ` style="font-size:${s.title_size}px"` : "";
+  let body;
+  if (t === "cover") {
+    let h1 = esc(toLines(tSelText(stem)));
+    if (s.title_logo && s.title_logo.src) { const tl = s.title_logo; h1 = h1.replace("{logo}", `<img src="${fileUrl(stem, tl.src)}" style="height:${tl.height || 96}px;vertical-align:${tl.valign || "-8px"};${tl.css || ""}">`); }
+    const chs = s.title_size ? ` style="font-size:${s.title_size}px"` : "";
+    body = `<div class="handle">${esc(ep.handle).toUpperCase()}</div><h1${chs}>${h1}</h1><div class="dv"></div><div class="who">${esc(ep.person)} · ${esc(ep.company_ko || ep.company)}</div><p>${lines(s.body)}</p>`;
+  } else if (t === "stats") {
+    const sts = (s.stats || []).map(x => `<div class="st"><div class="c">${esc(x.cap)}</div><div class="n">${esc(x.num)}<span class="u">${esc(x.unit)}</span></div></div>`).join("");
+    body = `<h1${hs}>${esc(s.title)}</h1><div class="dv"></div><div class="stats">${sts}</div><p>${lines(s.body)}</p>`;
+  } else if (t === "outro") {
+    const pts = (s.points || []).map(x => `<div class="pt">${esc(x)}</div>`).join("");
+    const q = s.question ? `<div class="q">${esc(s.question)}</div><div class="qa">${esc(s.ask || "")}</div>` : "";
+    body = `<h1>${esc(s.title)}</h1><div class="dv"></div>${pts}${q}` + (ep.no_promo ? `<div class="ft">${esc(ep.handle).toUpperCase()}</div><div class="btn">${esc(s.button)}</div>` : "");
+  } else body = `<h1${hs}>${esc(s.title)}</h1><div class="dv"></div><p>${lines(s.body)}</p>`;
+  html += `<div class="txt">${body}</div>`;
+  root.innerHTML = html;
+  // 사진(틀): render.py frame_html()과 같은 계산
+  const f = opt && opt.editing ? opt.editing : (P && !legacyBg(s) ? frameOf(stem, i) : null);
+  let pb = null, ghost = null, frame = null;
+  if (P && f) {
+    const F = full(f);
+    if (opt && opt.editing) { ghost = photoBox(P.url, F, F, "pbox ghost"); root.prepend(ghost); }
+    const clip = el("div", "clip"); pb = photoBox(P.url, f, F, "pbox"); fade(pb, f); clip.append(pb);
+    root.insertBefore(clip, root.querySelector(".shade"));
+    if (ghost) root.insertBefore(ghost, clip);
+  }
+  if (opt && opt.editing) {
+    frame = el("div", "edf"); frame.dataset.h = "move";
+    for (const h of ["nw", "n", "ne", "e", "se", "s", "sw", "w"]) { const d = el("span", "hd"); d.dataset.h = h; frame.append(d); }
+    root.append(frame);
+  }
+  root._update = f => {
+    if (!pb) return; const F = full(f); pb._set(f, F); fade(pb, f); if (ghost) ghost._set(F, F);
+    if (frame) { place(frame, f); frame.querySelectorAll(".hd").forEach(d => { const h = d.dataset.h; d.style.left = h.includes("w") ? "0" : h.includes("e") ? "100%" : "50%"; d.style.top = h.includes("n") ? "0" : h.includes("s") ? "100%" : "50%"; d.style.cursor = h + "-resize"; }); }
+  };
+  if (f) root._update(f);
+  return root;
+}
+function promoNode(stem) {
+  const ep = work(stem).ep, cfg = INDEX.promo, root = el("div", "sl"); root.style.setProperty("--a", ep.accent || "#1f6fb2");
+  const cells = cfg.photos.map(c => `<div style="background-image:url('${dataUrl(c.f)}');background-position:${c.pos || "center 20%"}"></div>`).join("");
+  root.innerHTML = `<div class="promo-grid">${cells}</div><div class="shade on tall"></div><div class="txt"><div class="handle">${esc(ep.handle).toUpperCase()}</div><h1>${esc(cfg.title)}</h1><div class="dv"></div><p>${cfg.body.map(esc).join("<br>")}</p><div class="btn">${esc(cfg.button)}</div></div>`;
+  return root;
+}
+const ro = new ResizeObserver(es => { for (const e of es) { const sl = e.target.querySelector(":scope > .sl"); if (sl) { const k = e.target.clientWidth / 1080; sl.style.transform = `scale(${k})`; sl.style.setProperty("--k", k); } } });
+function mount(box, node) { box.querySelectorAll(":scope > .sl").forEach(x => x.remove()); box.append(node); ro.observe(box); const k = box.clientWidth / 1080; if (k) { node.style.transform = `scale(${k})`; node.style.setProperty("--k", k); } }
+
+/* ───────── 글 칸 ↔ 원고 값 ───────── */
+const toLines = t => (t || "").replace(/\s*\/\s*/g, "\n").replace(/\n\s*\n/g, "\n");
+function bodyText(s) { const b = s.body || []; return b.some(x => x.length > 30) ? b.join(" ") : b.join("\n"); }
+const sentences = t => t.split(/(?<=[.!?])\s+(?=\S)/).map(x => x.trim()).filter(Boolean);
+function setBody(s, text) {   // render lines()와 같은 기준: 30자 넘는 줄이 있으면 문장으로, 아니면 줄마다
+  if (s.type === "stats") { s.body = text.trim() ? [text.replace(/\s*\n\s*/g, " ").trim()] : []; return; }
+  const xs = text.split("\n").map(x => x.trim()).filter(Boolean);
+  s.body = xs.some(x => x.length > 30) ? sentences(xs.join(" ")) : xs;
+}
+let saveT = null;
+function touch() {   // 편집했음 → 이 Mac에 바로 저장, 잠시 뒤 GitHub에
+  const w = work(cur.stem); w.dirty = true; w.at = Date.now();
+  persist(cur.stem); clearTimeout(saveT); saveT = setTimeout(() => push(cur.stem), 2500);
+  setGh(token ? "저장 중…" : "이 Mac에만 저장됨(GitHub 연결 전)", token ? "" : "no");
+}
+function persist(stem) { const w = W[stem]; const c = clone(w); for (const k in c.newPhotos) delete c.newPhotos[k].url; store.set("work." + stem, c); }
+async function push(stem) {
+  const w = W[stem]; if (!w || !w.dirty) return;
+  if (LOCAL || !token) { setGh(LOCAL ? "시험 모드: 이 Mac에만 저장" : "이 Mac에만 저장됨 · GitHub 연결하면 Claude에게 전해져요", "no"); return; }
+  try {
+    for (const nn in w.newPhotos) {
+      const np = w.newPhotos[nn]; if (np.pushed) continue;
+      const blob = await idbGet(`${stem}/${nn}`); if (!blob) continue;
+      const b64 = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(",")[1]); fr.readAsDataURL(blob); });
+      await ghPut(`app/edits/${stem}/${nn}.jpg`, b64, `앱: ${stem} ${nn}장 사진 바꿈`); np.pushed = `app/edits/${stem}/${nn}.jpg`;
+    }
+    const out = editPayload(stem);
+    await ghPut(`app/edits/${stem}.json`, b64utf8(JSON.stringify(out, null, 1)), `앱 편집: ${stem}`);
+    w.dirty = false; persist(stem); setGh(`GitHub에 저장됨 ${new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })}`, "ok"); renderList();
+  } catch (e) { setGh(String(e.message) === "auth" ? "GitHub 토큰이 맞지 않아요. GitHub 연결을 다시 해 주세요" : "GitHub에 못 올렸어요. 이 Mac엔 저장돼 있고 잠시 뒤 다시 해요", "no"); clearTimeout(saveT); saveT = setTimeout(() => push(stem), 30000); }
+}
+function editPayload(stem) {
+  const w = W[stem], ep = clone(w.ep);
+  ep.slides[0].title = toLines(tSelText(stem));
+  const np = {}; for (const nn in w.newPhotos) np[nn] = { path: w.newPhotos[nn].pushed || null, w: w.newPhotos[nn].w, h: w.newPhotos[nn].h, name: w.newPhotos[nn].name || "" };
+  return { stem, base_version: w.base_version, at: new Date().toISOString(), ep, base_ep: BASE[stem].version === w.base_version ? BASE[stem].ep : null, base_caption: BASE[stem].caption, titles: w.titles, caption: w.caption, new_photos: np };
+}
+
+/* ───────── 화면 ───────── */
+function renderList() {
+  const box = $("#eplist"); box.textContent = "";
+  for (const e of INDEX.episodes) {
+    const b = el("button", "epi" + (e.stem === cur.stem ? " on" : "")); b.type = "button";
+    b.append(el("span", "n", e.name));
+    const c = el("span", "c"); c.append(el("span", null, e.company));
+    const w = W[e.stem] || store.get("work." + e.stem, null);
+    if (w && w.upload) c.append(el("span", "chip up", w.upload.done ? "올라감" : "올리기 요청"));
+    else if (w && (w.dirty || w.at)) c.append(el("span", "chip ed", w.dirty ? "편집 중" : "편집함"));
+    b.append(c); b.addEventListener("click", () => openEp(e.stem)); box.append(b);
+  }
+}
+async function openEp(stem) {
+  stopEdit(true);
+  if (!BASE[stem]) { try { BASE[stem] = await getData(stem + ".json"); } catch (e) { $("#stage").textContent = ""; $("#fields").textContent = ""; $("#fields").append(el("div", "warn", "이 편을 받지 못했어요. 인터넷 연결을 확인하고 '원고 새로 받기'를 눌러 주세요.")); return; } }
+  cur = { stem, i: 0 }; const w = work(stem);
+  for (const nn in w.newPhotos) { const b = await idbGet(`${stem}/${nn}`); if (b) w.newPhotos[nn].url = URL.createObjectURL(b); }
+  // GitHub에 다른 Mac에서 저장한 편집이 더 새로우면 가져옴
+  if (token && !LOCAL && !w.dirty) { try { const r = await ghGet(`app/edits/${stem}.json`); if (r && Date.parse(r.at) > (w.at || 0) + 1000 && r.ep) { w.ep = r.ep; w.titles = r.titles || w.titles; w.caption = r.caption != null ? r.caption : w.caption; w.base_version = r.base_version; w.at = Date.parse(r.at); persist(stem); } const u = await ghGet(`app/edits/${stem}.upload.json`); if (u) { w.upload = u; persist(stem); } } catch (e) {} }
+  store.set("last", stem); renderList(); show();
+}
+function banner() {
+  const w = work(cur.stem), b = BASE[cur.stem], box = $("#banner"); box.textContent = ""; box.hidden = true;
+  if (w.base_version !== b.version && w.at) {
+    box.hidden = false; box.append(el("span", null, "편집하는 사이 구글 문서 원고가 바뀌었어요(Claude가 새로 맞춤)."));
+    const keep = el("button", "btn", "내 편집 유지"), fresh = el("button", "btn", "새 원고로 다시 시작");
+    keep.addEventListener("click", () => { w.base_version = b.version; touch(); banner(); });
+    fresh.addEventListener("click", () => { if (!fresh.dataset.armed) { fresh.dataset.armed = 1; fresh.textContent = "한 번 더 누르면 내 편집을 버려요"; return; } delete W[cur.stem]; store.set("work." + cur.stem, null); W[cur.stem] = null; delete W[cur.stem]; work(cur.stem); show(); });
+    box.append(keep, fresh);
+  }
+}
+function show() {
+  if (!cur.stem) return;
+  const P = pages(); cur.i = Math.max(0, Math.min(cur.i, P.length - 1)); const pg = P[cur.i], ep = curEp();
+  $("#title").textContent = `${BASE[cur.stem].name} · ${pg.kind === "slide" ? (pg.i === 0 ? "표지" : ep.slides[pg.i].index) : pg.kind === "promo" ? "홍보 장(고정)" : "설명란·올리기"}`;
+  $("#pos").textContent = `${cur.i + 1} / ${P.length}`;
+  $("#prev").disabled = cur.i <= 0; $("#next").disabled = cur.i >= P.length - 1;
+  banner(); drawStage(); drawStrip(); drawFields();
+}
+function drawStage() {
+  const st = $("#stage"), pg = pageAt(); st.textContent = ""; st.classList.toggle("editing", !!ed);
+  $("#stagewrap").hidden = pg.kind === "caption";
+  const live = el("div", "live"); st.append(live);
+  if (pg.kind === "slide") mount(live, slideNode(cur.stem, pg.i, ed ? { editing: ed.f } : null));
+  else if (pg.kind === "promo") mount(live, promoNode(cur.stem));
+  const isSlide = pg.kind === "slide", P = isSlide && photoOf(cur.stem, pg.i), w = work(cur.stem);
+  $("#e-on").hidden = !P; $("#e-on").setAttribute("aria-pressed", ed ? "true" : "false");
+  $("#p-on").hidden = !isSlide; $("#p-back").hidden = !(isSlide && w.newPhotos[pad(pg.i + 1)]) || !!ed;
+  $("#e-bar").hidden = !ed;
+  if (ed) ed.node = live.querySelector(".sl");
+  document.fonts.ready.then(() => requestAnimationFrame(checkFit));
+}
+function drawStrip() {
+  const box = $("#strip"); box.textContent = ""; const w = work(cur.stem), b = BASE[cur.stem];
+  pages().forEach((pg, k) => {
+    const t = el("button", "th" + (k === cur.i ? " on" : "") + (pg.kind === "caption" ? " txtpage" : "")); t.type = "button";
+    const bx = el("div", "box");
+    if (pg.kind === "caption") bx.textContent = "설명란 올리기";
+    else { const live = el("div", "live"); bx.append(live); requestAnimationFrame(() => mount(live, pg.kind === "promo" ? promoNode(cur.stem) : slideNode(cur.stem, pg.i))); }
+    if (pg.kind === "slide" && changedSlide(pg.i)) bx.append(el("span", "dotm"));
+    t.append(bx, el("span", null, pg.kind === "slide" ? (pg.i === 0 ? "표지" : pad(pg.i + 1)) : pg.kind === "promo" ? "홍보" : "설명란"));
+    t.addEventListener("click", () => { stopEdit(true); cur.i = k; show(); });
+    box.append(t);
+  });
+  const on = box.querySelector(".th.on"); if (on) on.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+const changedSlide = i => { const w = work(cur.stem), a = w.ep.slides[i], o = BASE[cur.stem].ep.slides[i]; return JSON.stringify(a) !== JSON.stringify(o) || !!w.newPhotos[pad(i + 1)] || (i === 0 && !!w.titles.sel); };
+
+/* 오른쪽 칸 */
+function field(label, value, orig, onInput, opt = {}) {
+  const box = $("#fields"), id = "f" + Math.random().toString(36).slice(2, 8);
+  const lab = el("label", "fl"); lab.htmlFor = id; lab.append(el("span", null, label));
+  if (orig != null && value !== orig) lab.append(el("span", "chg", "고침"));
+  const inp = opt.area ? el("textarea", opt.cls || null) : el("input"); if (!opt.area) inp.type = "text";
+  inp.id = id; inp.value = value || ""; if (opt.rows) inp.rows = opt.rows; inp.spellcheck = false;
+  inp.addEventListener("input", () => { onInput(inp.value); redrawLive(); touch(); lab.querySelector(".chg") || (orig != null && lab.append(el("span", "chg", "고침"))); });
+  box.append(lab, inp); return inp;
+}
+function redrawLive() { const pg = pageAt(); if (pg.kind !== "slide") return; const live = $("#stage .live"); if (live) mount(live, slideNode(cur.stem, pg.i, ed ? { editing: ed.f } : null)); if (ed) ed.node = live.querySelector(".sl"); requestAnimationFrame(checkFit); const th = $("#strip .th.on .live"); if (th) mount(th, slideNode(cur.stem, pg.i)); }
+function drawFields() {
+  const box = $("#fields"); box.textContent = ""; const pg = pageAt(), w = work(cur.stem), b = BASE[cur.stem];
+  box.append(el("div", "warn")); box.lastChild.id = "fit"; box.lastChild.hidden = true;
+  if (pg.kind === "promo") { box.append(el("div", "note", "모든 편 맨 끝에 붙는 고정 홍보 장이에요. 고칠 칸이 없어요.")); return; }
+  if (pg.kind === "caption") return drawCaption();
+  const s = w.ep.slides[pg.i], o = b.ep.slides[pg.i], t = s.type || "text";
+  if (t === "cover") {
+    box.append(el("div", "ftitle", "표지 제목"));
+    const list = el("div", "tlist"), T = w.titles;
+    T.items.forEach(it => {
+      const row = el("div", "trow" + (it.id === T.sel ? " sel" : ""));
+      if (editingTitle === it.id) {
+        const inp = el("input"); inp.type = "text"; inp.value = it.text; const ok = el("button", "mini", "저장"), no = el("button", "mini", "취소");
+        const done = () => { const v = inp.value.trim(); editingTitle = null; if (v) it.text = v; touch(); redrawLive(); drawFields(); };
+        ok.addEventListener("click", done); no.addEventListener("click", () => { editingTitle = null; drawFields(); });
+        inp.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) done(); if (e.key === "Escape") { editingTitle = null; drawFields(); } });
+        row.append(inp, ok, no); setTimeout(() => inp.focus(), 0);
+      } else {
+        const pk = el("button", "pick"); pk.type = "button"; pk.append(el("span", "dot"), el("span", "t", it.text)); if (it.src === "own") pk.append(el("span", "tag", "직접"));
+        pk.addEventListener("click", () => { T.sel = T.sel === it.id ? null : it.id; touch(); redrawLive(); drawFields(); drawStrip(); });
+        const e1 = el("button", "mini", "수정"), d1 = el("button", "mini", "삭제");
+        e1.addEventListener("click", () => { editingTitle = it.id; drawFields(); });
+        d1.addEventListener("click", () => { T.items = T.items.filter(x => x !== it); if (T.sel === it.id) T.sel = null; touch(); redrawLive(); drawFields(); });
+        row.append(pk, e1, d1);
+      }
+      list.append(row);
+    });
+    box.append(list);
+    const own = el("div", "own"), oi = el("input"); oi.type = "text"; oi.setAttribute("aria-label", "표지 제목 직접 쓰기"); const ob = el("button", "btn warm", "직접 쓰기");
+    const add = () => { const v = oi.value.trim(); if (!v) return; const id = "o" + Date.now(); T.items.push({ id, text: v, src: "own" }); T.sel = id; touch(); redrawLive(); drawFields(); };
+    ob.addEventListener("click", add); oi.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) add(); });
+    own.append(oi, ob); box.append(own);
+    box.append(el("div", "note", "줄을 나누려면 ' / '를 넣어요. 고른 제목이 렌더에 들어가요."));
+    field("표지 아래 글", bodyText(s), bodyText(o), v => setBody(s, v), { area: true, rows: 3 });
+  } else {
+    if (t !== "outro") {
+      field("장 이름", s.index, o.index, v => { s.index = v; });
+      field("연도 · 나이", s.when, o.when, v => { s.when = v; });
+      if (s.value != null) field("회사 가치 줄", s.value, o.value, v => { s.value = v; });
+    }
+    field("장 제목 (두 줄은 줄바꿈)", s.title, o.title, v => { s.title = v; }, { area: true, rows: 2 });
+    if (t === "stats") {
+      (s.stats || []).forEach((x, k) => {
+        box.append(el("div", "fl", `숫자 ${k + 1} (설명 · 숫자 · 단위)`)); const row = el("div", "statrow");
+        for (const key of ["cap", "num", "unit"]) { const inp = el("input"); inp.type = "text"; inp.value = x[key] || ""; inp.addEventListener("input", () => { x[key] = inp.value; redrawLive(); touch(); }); row.append(inp); }
+        box.append(row);
+      });
+      field("본문", bodyText(s), bodyText(o), v => setBody(s, v), { area: true, cls: "body" });
+    } else if (t === "outro") {
+      field("항목 (줄마다 하나)", (s.points || []).join("\n"), (o.points || []).join("\n"), v => { s.points = v.split("\n").map(x => x.trim()).filter(Boolean); }, { area: true, cls: "body" });
+    } else field("본문", bodyText(s), bodyText(o), v => setBody(s, v), { area: true, cls: "body" });
+  }
+  if (photoOf(cur.stem, pg.i)) {
+    const np = w.newPhotos[pad(pg.i + 1)];
+    field(np ? "사진 설명 (사진을 바꿨으니 새로: 무엇·누구·연도)" : "사진 설명", s.photo_note, o.photo_note, v => { s.photo_note = v; });
+  }
+  const row = el("div", "own"), rs = el("button", "btn", "이 장 원고대로");
+  rs.addEventListener("click", () => { if (!rs.dataset.armed) { rs.dataset.armed = 1; rs.textContent = "한 번 더 누르면 이 장 편집을 버려요"; return; } w.ep.slides[pg.i] = clone(o); touch(); show(); });
+  row.append(rs); box.append(row);
+}
+function blanks(stem) {
+  const w = work(stem), out = []; if (!tSelText(stem).trim()) out.push("표지 제목");
+  if (!w.caption.trim()) out.push("설명란"); else if (w.caption.length > 2200) out.push("설명란 2,200자 넘음");
+  w.ep.slides.forEach((s, i) => { if (i === 0) return; const L = s.index || pad(i + 1);
+    if (!(s.title || "").trim()) out.push(`${L} 장 제목`);
+    if (s.type === "outro" ? !(s.points || []).length : !(s.body || []).length) out.push(`${L} 본문`);
+    if (photoOf(stem, i) && !(s.photo_note || "").trim()) out.push(`${L} 사진 설명`);
+    const np = w.newPhotos[pad(i + 1)]; if (np && (s.photo_note || "") === (BASE[stem].ep.slides[i].photo_note || "")) out.push(`${L} 사진 설명(사진을 바꿨으니 새로)`); });
+  return out;
+}
+function drawCaption() {
+  const box = $("#fields"), w = work(cur.stem), b = BASE[cur.stem];
+  box.append(el("div", "ftitle", "설명란 (게시되는 글 그대로)"));
+  const ta = el("textarea", "capta"); ta.value = w.caption; ta.spellcheck = false; const cnt = el("div", "note");
+  const c = () => { cnt.textContent = `${ta.value.length.toLocaleString()} / 2,200자`; cnt.style.color = ta.value.length > 2200 ? "var(--no)" : ""; };
+  ta.addEventListener("input", () => { w.caption = ta.value; c(); touch(); }); c(); box.append(ta, cnt);
+  // 올리기
+  const count = w.ep.slides.length + (w.ep.no_promo ? 0 : 1), method = count <= 10 ? "metricool" : "aside", empty = blanks(cur.stem);
+  box.append(el("div", "ftitle", "올리기")); box.lastChild.style.marginTop = "16px";
+  if (w.upload && w.upload.done) { box.append(el("div", "okbox", "올라갔어요.")); return; }
+  if (w.upload) { box.append(el("div", "okbox", method === "metricool" ? "요청됨. Claude가 최종 점검 뒤 이 앱에서 편집한 그대로 렌더해 Metricool로 올려요." : "요청됨. Claude가 최종 점검 뒤 이 앱에서 편집한 그대로 렌더해 대기열 맨 앞에 넣어요. 그다음 맥북 Aside에 게시 프롬프트를 넣으면 올라가요.")); return; }
+  if (empty.length) { box.append(el("div", "warn", "빈칸: " + empty.join(", "))); return; }
+  if (!token && !LOCAL) { box.append(el("div", "warn", "올리려면 먼저 왼쪽 아래 'GitHub 연결'을 해 주세요.")); return; }
+  const ub = el("button", "btn warm", method === "metricool" ? "최종 점검 후 Metricool로 올리기" : "최종 점검 후 Aside로 올리기"), us = el("div", "note", `${count}장 (홍보 장 포함)`);
+  ub.addEventListener("click", async () => {
+    if (armed !== cur.stem) { armed = cur.stem; ub.textContent = "한 번 더 누르면 올려요"; setTimeout(() => { if (armed === cur.stem) { armed = null; drawFields(); } }, 6000); return; }
+    armed = null; ub.disabled = true; us.textContent = "보내는 중…";
+    try { w.dirty = true; await push(cur.stem); if (w.dirty) throw new Error("push");
+      const req = { stem: cur.stem, method, count, at: new Date().toISOString(), done: false };
+      if (!LOCAL) await ghPut(`app/edits/${cur.stem}.upload.json`, b64utf8(JSON.stringify(req, null, 1)), `앱: ${cur.stem} 올리기 요청`);
+      w.upload = req; persist(cur.stem); renderList(); drawFields();
+    } catch (e) { ub.disabled = false; us.textContent = "보내지 못했어요. 인터넷·GitHub 연결을 확인하고 다시 눌러 주세요."; us.style.color = "var(--no)"; }
+  });
+  box.append(ub, us);
+  box.append(el("div", "note", "Claude는 2시간마다(09~23시 홀수 시 17분) 요청을 확인해요. 급하면 프로젝트에 '올려'라고 남겨 주세요."));
+}
+/* 렌더 검사와 같은 레이아웃 경고 */
+function checkFit() {
+  const wv = $("#fit"); if (!wv) return; wv.hidden = true;
+  const sl = $("#stage .live > .sl"); if (!sl || pageAt().kind !== "slide") return;
+  const off = e => { let v = 0; while (e && e !== sl) { v += e.offsetTop; e = e.offsetParent; } return v; };
+  const t = sl.querySelector(".txt"); if (!t) return; let lim = 0;
+  for (const q of [".idx", ".when", ".val", ".pg"]) { const e = sl.querySelector(q); if (e) lim = Math.max(lim, off(e) + e.offsetHeight); }
+  if (off(t) < lim + 40) { wv.textContent = "글이 위쪽 글자와 겹쳐요. 제목이나 본문을 줄여 주세요(이대로면 렌더 검사에 걸려요)."; wv.hidden = false; }
+  else if (off(t) + t.offsetHeight > 1350) { wv.textContent = "글이 장 아래로 넘쳐요. 본문을 줄여 주세요."; wv.hidden = false; }
+}
+
+/* ───────── 사진 편집(파워포인트처럼) ───────── */
+function startEdit() { if (ed) return stopEdit(); const pg = pageAt(); if (pg.kind !== "slide" || !photoOf(cur.stem, pg.i)) return; const f = frameOf(cur.stem, pg.i); ed = { f, hist: [{ ...f }], hi: 0 }; drawStage(); undoState(); }
+function stopEdit(silent) { if (!ed) return; ed = null; if (!silent) drawStage(); }
+function commit() { if (!ed) return; if (JSON.stringify(ed.hist[ed.hi]) === JSON.stringify(ed.f)) return; ed.hist = ed.hist.slice(0, ed.hi + 1); ed.hist.push({ ...ed.f }); ed.hi++; undoState(); }
+function undoState() { $("#e-undo").disabled = !ed || ed.hi <= 0; $("#e-redo").disabled = !ed || ed.hi >= ed.hist.length - 1; }
+function stepHist(d) { if (!ed) return; const k = ed.hi + d; if (k < 0 || k >= ed.hist.length) return; ed.hi = k; ed.f = { ...ed.hist[k] }; ed.node._update(ed.f); undoState(); }
+function zoom(r) { if (!ed) return; const f = ed.f, cx = f.x + f.w / 2, cy = f.y + f.h / 2; ed.f = { ...f, w: f.w * r, h: f.h * r, x: cx - f.w * r / 2, y: cy - f.h * r / 2 }; ed.node._update(ed.f); commit(); }
+let drag = null;
+$("#stage").addEventListener("pointerdown", e => {
+  if (!ed || e.button !== 0) return; const h = e.target.dataset && e.target.dataset.h; if (!h) return;
+  e.preventDefault(); e.target.setPointerCapture(e.pointerId);
+  drag = { h, alt: e.altKey, x: e.clientX, y: e.clientY, f0: { ...ed.f }, k: $("#stage .live").clientWidth / 1080 };
+});
+$("#stage").addEventListener("pointermove", e => {
+  if (!drag || !ed) return;
+  const dx = (e.clientX - drag.x) / drag.k, dy = (e.clientY - drag.y) / drag.k, f0 = drag.f0, h = drag.h, MIN = 40;
+  const sx = h.includes("e") ? 1 : h.includes("w") ? -1 : 0, sy = h.includes("s") ? 1 : h.includes("n") ? -1 : 0;
+  if (h === "move") {
+    if (drag.alt) { const F = full(f0), nF = { ...F, x: Math.min(f0.x, Math.max(f0.x + f0.w - F.w, F.x + dx)), y: Math.min(f0.y, Math.max(f0.y + f0.h - F.h, F.y + dy)) }; ed.f = fromFull(nF, f0.x, f0.y, f0.w, f0.h); }
+    else ed.f = { ...f0, x: f0.x + dx, y: f0.y + dy };
+  } else if (h.length === 1) {
+    const F = full(f0); let x = f0.x, y = f0.y, r = f0.x + f0.w, b = f0.y + f0.h;
+    if (sx < 0) x = Math.min(r - MIN, Math.max(F.x, f0.x + dx)); if (sx > 0) r = Math.max(x + MIN, Math.min(F.x + F.w, r + dx));
+    if (sy < 0) y = Math.min(b - MIN, Math.max(F.y, f0.y + dy)); if (sy > 0) b = Math.max(y + MIN, Math.min(F.y + F.h, b + dy));
+    ed.f = fromFull(F, x, y, r - x, b - y);
+  } else {
+    const rw = (f0.w + sx * dx) / f0.w, rh = (f0.h + sy * dy) / f0.h;
+    const r = Math.max(MIN / Math.min(f0.w, f0.h), (rw + rh) / 2), w = f0.w * r, hh = f0.h * r;
+    ed.f = { ...f0, w, h: hh, x: sx > 0 ? f0.x : f0.x + f0.w - w, y: sy > 0 ? f0.y : f0.y + f0.h - hh };
+  }
+  ed.node._update(ed.f);
+});
+const endDrag = () => { if (drag) { drag = null; commit(); } };
+$("#stage").addEventListener("pointerup", endDrag); $("#stage").addEventListener("pointercancel", endDrag);
+$("#e-on").addEventListener("click", startEdit);
+$("#e-cancel").addEventListener("click", () => stopEdit());
+$("#e-undo").addEventListener("click", () => stepHist(-1)); $("#e-redo").addEventListener("click", () => stepHist(1));
+$("#e-in").addEventListener("click", () => zoom(1.1)); $("#e-out").addEventListener("click", () => zoom(1 / 1.1));
+$("#e-save").addEventListener("click", () => {
+  if (!ed) return; const pg = pageAt(), s = slides()[pg.i], r1 = v => Math.round(v * 10) / 10, r4 = v => Math.round(Math.max(0, v) * 10000) / 10000, f = ed.f;
+  s.photo_frame = { x: r1(f.x), y: r1(f.y), w: r1(f.w), h: r1(f.h), cl: r4(f.cl), ct: r4(f.ct), cr: r4(f.cr), cb: r4(f.cb) };
+  delete s.bgsize; delete s.bgpos; delete s.photo_fade;
+  ed = null; touch(); drawStage(); drawStrip();
+});
+/* 사진 바꾸기: 고르거나 장 위에 끌어다 놓기 */
+$("#p-on").addEventListener("click", () => $("#p-file").click());
+$("#p-file").addEventListener("change", e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) replacePhoto(f); });
+$("#stage").addEventListener("dragover", e => { if (pageAt() && pageAt().kind === "slide" && !ed) { e.preventDefault(); $("#stage").classList.add("drop"); } });
+$("#stage").addEventListener("dragleave", () => $("#stage").classList.remove("drop"));
+$("#stage").addEventListener("drop", e => { $("#stage").classList.remove("drop"); if (ed || pageAt().kind !== "slide") return; e.preventDefault(); const f = [...(e.dataTransfer.files || [])].find(x => /^image\//.test(x.type)); if (f) replacePhoto(f); });
+async function replacePhoto(file) {
+  const pg = pageAt(), nn = pad(pg.i + 1), w = work(cur.stem), s = w.ep.slides[pg.i];
+  try {
+    const bmp = await createImageBitmap(file); let { width: iw, height: ih } = bmp; const k = Math.min(1, 3000 / Math.max(iw, ih));
+    const cv = document.createElement("canvas"); cv.width = Math.round(iw * k); cv.height = Math.round(ih * k); cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height); bmp.close && bmp.close();
+    const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", .92));
+    await idbPut(`${cur.stem}/${nn}`, blob);
+    const old = w.newPhotos[nn]; if (old && old.url) URL.revokeObjectURL(old.url);
+    w.newPhotos[nn] = { w: cv.width, h: cv.height, name: file.name.slice(0, 120), url: URL.createObjectURL(blob), pushed: null };
+    delete s.photo_frame; delete s.bgsize; delete s.bgpos; delete s.photo_fade;
+    touch(); drawStage(); drawStrip(); drawFields();
+  } catch (e) { setGh("이 사진은 열 수 없어요(JPG·PNG로 다시 골라 주세요)", "no"); }
+}
+$("#p-back").addEventListener("click", () => { const pg = pageAt(), nn = pad(pg.i + 1), w = work(cur.stem); const o = w.newPhotos[nn]; if (o && o.url) URL.revokeObjectURL(o.url); delete w.newPhotos[nn]; const s = w.ep.slides[pg.i], so = BASE[cur.stem].ep.slides[pg.i]; ["photo_frame", "bgsize", "bgpos", "photo_fade", "photo_note"].forEach(k => { if (so[k] != null) s[k] = clone(so[k]); else delete s[k]; }); touch(); show(); });
+
+/* 넘기기 */
+function go(d) { stopEdit(true); const P = pages(), k = cur.i + d; if (k >= 0 && k < P.length) { cur.i = k; show(); } }
+$("#prev").addEventListener("click", () => go(-1)); $("#next").addEventListener("click", () => go(1));
+document.addEventListener("keydown", e => {
+  if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1);
+  if (e.key === "Escape" && ed) stopEdit();
+  if (ed && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") { e.preventDefault(); stepHist(e.shiftKey ? 1 : -1); }
+});
+
+/* GitHub 연결(처음 한 번): 이 저장소만 읽고 쓰는 토큰 */
+function setup() {
+  const m = $("#modal"), box = $("#modal-in"); box.textContent = ""; m.hidden = false;
+  box.append(el("h2", null, "GitHub 연결"));
+  box.append(el("div", "note", "편집한 것과 올리기 요청을 Claude에게 보내는 통로예요. ybkaudio/company-focus-media 저장소 하나만 읽고 쓰는 토큰(Fine-grained, Contents: Read and write)을 붙여 넣어 주세요. 토큰은 이 Mac 안에만 저장돼요."));
+  const a = el("a", null, "토큰 만드는 화면 열기"); a.href = "https://github.com/settings/personal-access-tokens/new"; a.target = "_blank"; box.append(a);
+  const inp = el("input"); inp.type = "text"; inp.value = token ? "••••••••" + token.slice(-4) : ""; inp.setAttribute("aria-label", "GitHub 토큰"); box.append(inp);
+  const st = el("div", "state"), row = el("div", "own"), ok = el("button", "btn warm", "연결"), no = el("button", "btn", "닫기"), rm = el("button", "btn", "연결 끊기");
+  ok.addEventListener("click", async () => {
+    const v = inp.value.trim(); if (!v || v.startsWith("••")) { m.hidden = true; return; }
+    st.textContent = "확인 중…"; st.className = "state";
+    try { const r = await fetch(`https://api.github.com/repos/${REPO}`, { headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + v } }); const j = await r.json();
+      if (!r.ok || !(j.permissions && j.permissions.push)) throw new Error(); token = v; store.set("token", v); m.hidden = true; setGh("GitHub 연결됨", "ok"); if (cur.stem) { const w = work(cur.stem); if (w.dirty) push(cur.stem); drawFields(); } }
+    catch (e) { st.textContent = "이 토큰으로는 저장소에 쓸 수 없어요. 권한(Contents: Read and write, 저장소 company-focus-media)을 확인해 주세요."; st.className = "state no"; }
+  });
+  no.addEventListener("click", () => { m.hidden = true; });
+  rm.addEventListener("click", () => { token = ""; store.set("token", ""); m.hidden = true; setGh("GitHub 연결 안 됨 · 편집은 이 Mac에만", "no"); });
+  row.append(ok, no); if (token) row.append(rm); box.append(row, st);
+}
+$("#setup").addEventListener("click", setup);
+$("#modal").addEventListener("click", e => { if (e.target === $("#modal")) $("#modal").hidden = true; });
+
+async function boot() {
+  $("#fields").textContent = ""; $("#stage").textContent = "";
+  try {
+    if (!LOCAL) await ghHead();
+    INDEX = await getData("index.json"); $("#rendercss").textContent = await getData("render.css");
+  } catch (e) {
+    $("#eplist").textContent = ""; $("#eplist").append(el("div", "warn", "원고를 받지 못했어요. 인터넷 연결을 확인하고 '원고 새로 받기'를 눌러 주세요.")); return;
+  }
+  BASE = {}; for (const k in W) if (W[k] && W[k].newPhotos) for (const nn in W[k].newPhotos) { const u = W[k].newPhotos[nn].url; if (u) URL.revokeObjectURL(u); }
+  W = {};
+  $("#synced").textContent = `원고 맞춘 때 ${INDEX.synced}`;
+  setGh(token ? "GitHub 연결됨" : (LOCAL ? "시험 모드" : "GitHub 연결 안 됨 · 편집은 이 Mac에만"), token ? "ok" : "no");
+  renderList();
+  const last = store.get("last", null), first = INDEX.episodes.find(e => e.stem === last) || INDEX.episodes[0];
+  if (first) await openEp(first.stem); else $("#stage").append(el("div", "empty", "편집할 편이 없어요."));
+}
+$("#reload").addEventListener("click", async () => { for (const k in W) if (W[k] && W[k].dirty) await push(k); boot(); });
+window.addEventListener("beforeunload", () => { for (const k in W) if (W[k]) persist(k); });
+boot();
+</script>
+</body>
+</html>
