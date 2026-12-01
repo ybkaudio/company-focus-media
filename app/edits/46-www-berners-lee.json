@@ -1,7 +1,7 @@
 {
  "stem": "46-www-berners-lee",
  "base_version": "ac68b4d9bc3a",
- "at": "2026-12-01T01:15:52.287Z",
+ "at": "2026-12-01T01:16:13.041Z",
  "ep": {
   "company": "World Wide Web",
   "company_ko": "월드와이드웹",
@@ -207,7 +207,17 @@
     ],
     "photo_hint": "1) W3C founding at MIT 1994 / 2) W3C logo / 3) MIT LCS building",
     "photo_note": "1994년 10월 19일 MIT 소식지에 실린 W3C 설립 발표",
-    "value": "W3C는 회사가 아님(비영리 표준 기구)"
+    "value": "W3C는 회사가 아님(비영리 표준 기구)",
+    "photo_frame": {
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 548.6,
+     "cl": 0,
+     "ct": 0,
+     "cr": 0,
+     "cb": 0.6059
+    }
    },
    {
     "index": "11 · 경쟁",
