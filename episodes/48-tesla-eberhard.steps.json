@@ -2,11 +2,36 @@
  "stem": "48-tesla-eberhard",
  "title": "마틴 에버하드 · Tesla",
  "account": "kiupin",
- "step": 3,
+ "step": 8,
  "history": [
   {
    "step": 2,
    "done_at": "2026-12-02 00:09"
+  },
+  {
+   "step": 3,
+   "done_at": "2026-12-02 00:40",
+   "checked": 3
+  },
+  {
+   "step": 4,
+   "done_at": "2026-12-02 00:48",
+   "checked": 4
+  },
+  {
+   "step": 5,
+   "done_at": "2026-12-02 00:48",
+   "checked": 5
+  },
+  {
+   "step": 6,
+   "done_at": "2026-12-02 00:48",
+   "checked": 5
+  },
+  {
+   "step": 7,
+   "done_at": "2026-12-02 00:48",
+   "checked": 6
   }
  ]
 }
