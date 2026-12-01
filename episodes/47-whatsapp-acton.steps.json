@@ -2,7 +2,7 @@
  "stem": "47-whatsapp-acton",
  "title": "브라이언 액턴 · WhatsApp",
  "account": "kiupin",
- "step": 8,
+ "step": 9,
  "history": [
   {
    "step": 2,
@@ -32,6 +32,11 @@
    "step": 7,
    "done_at": "2026-12-02 00:31",
    "checked": 6
+  },
+  {
+   "step": 8,
+   "done_at": "2026-12-02 00:35",
+   "checked": 9
   }
  ]
 }
