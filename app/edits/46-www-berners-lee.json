@@ -1,7 +1,7 @@
 {
  "stem": "46-www-berners-lee",
  "base_version": "ac68b4d9bc3a",
- "at": "2026-12-01T01:24:51.318Z",
+ "at": "2026-12-01T01:25:11.928Z",
  "ep": {
   "company": "World Wide Web",
   "company_ko": "월드와이드웹",
@@ -325,7 +325,7 @@
     "type": "outro",
     "index": "마무리",
     "photo": null,
-    "title": "통제를 놓아서\n모두의 것이 된 웹",
+    "title": "통제를 놓았기에\n모두의 것이 되었다",
     "points": [
      "'부자가 되고 싶냐'는 질문 앞에서 1993년 4월 30일 모든 권리를 포기한 결정",
      "사용료를 받은 Gopher가 멈춘 사이, 1년 반 만에 77배 늘어난 웹",
