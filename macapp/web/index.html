@@ -133,6 +133,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--line2)}
       <span class="sp"></span>
       <button class="btn" id="e-on" type="button">배경 사진 선택</button>
       <button class="btn" id="p-on" type="button">사진 바꾸기</button>
+      <button class="btn" id="p-paste" type="button" title="브라우저에서 '이미지 복사'한 사진을 이 장에 넣음(⌘V도 됨)">복사한 사진 넣기</button>
       <button class="btn" id="p-back" type="button" hidden>원래 사진</button>
       <input type="file" id="p-file" accept="image/jpeg,image/png,image/webp,image/heic" hidden>
     </header>
@@ -402,7 +403,7 @@ function drawStage() {
   else if (pg.kind === "promo") mount(live, promoNode(cur.stem));
   const isSlide = pg.kind === "slide", P = isSlide && photoOf(cur.stem, pg.i), w = work(cur.stem);
   $("#e-on").hidden = !P; $("#e-on").setAttribute("aria-pressed", ed ? "true" : "false");
-  $("#p-on").hidden = !isSlide; $("#p-back").hidden = !(isSlide && w.newPhotos[pad(pg.i + 1)]) || !!ed;
+  $("#p-on").hidden = !isSlide; $("#p-paste").hidden = !isSlide || !!ed; $("#p-back").hidden = !(isSlide && w.newPhotos[pad(pg.i + 1)]) || !!ed;
   $("#e-bar").hidden = !ed;
   if (ed) ed.node = live.querySelector(".sl");
   document.fonts.ready.then(() => requestAnimationFrame(checkFit));
@@ -590,7 +591,50 @@ $("#p-on").addEventListener("click", () => $("#p-file").click());
 $("#p-file").addEventListener("change", e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) replacePhoto(f); });
 $("#stage").addEventListener("dragover", e => { if (pageAt() && pageAt().kind === "slide" && !ed) { e.preventDefault(); $("#stage").classList.add("drop"); } });
 $("#stage").addEventListener("dragleave", () => $("#stage").classList.remove("drop"));
-$("#stage").addEventListener("drop", e => { $("#stage").classList.remove("drop"); if (ed || pageAt().kind !== "slide") return; e.preventDefault(); const f = [...(e.dataTransfer.files || [])].find(x => /^image\//.test(x.type)); if (f) replacePhoto(f); });
+$("#stage").addEventListener("drop", e => {
+  $("#stage").classList.remove("drop"); if (ed || pageAt().kind !== "slide") return; e.preventDefault();
+  const dt = e.dataTransfer, f = [...(dt.files || [])].find(x => /^image\//.test(x.type));
+  if (f) return replacePhoto(f);
+  // 브라우저에서 사진을 끌어오면 파일 대신 주소만 올 때가 있음 → 앱이 대신 받아 옴
+  let url = (dt.getData("text/uri-list") || "").split(/\r?\n/).find(l => l && !l.startsWith("#")) || "";
+  const html = dt.getData("text/html"); const m = html && html.match(/<img[^>]+src=["']([^"']+)["']/i); if (m) url = m[1].replace(/&amp;/g, "&");
+  if (!url) url = (dt.getData("text/plain") || "").trim();
+  if (/^(https?|data):/i.test(url)) photoFromUrl(url); else setGh("끌어온 것에서 사진을 찾지 못했어요", "no");
+});
+/* 복사한 사진 붙여넣기: ⌘V(앱이 클립보드 사진을 넘겨줌) 또는 '복사한 사진 넣기' 버튼 */
+const NATIVE = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.native;
+const canTakePhoto = () => { const pg = pageAt(); return pg && pg.kind === "slide" && !ed; };
+const typing = () => { const a = document.activeElement; return a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); };
+function b64File(b64, mime, name) { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new File([u], name, { type: mime || "image/png" }); }
+window.cfPasteImage = (b64, mime) => { if (!canTakePhoto() || typing()) return false; replacePhoto(b64File(b64, mime, "붙여넣은 사진")); return true; };
+async function photoFromUrl(url) {
+  if (!canTakePhoto()) return;
+  setGh("사진 받아 오는 중…");
+  try {
+    if (/^data:/i.test(url)) { const b = await (await fetch(url)).blob(); return replacePhoto(new File([b], "끌어온 사진", { type: b.type })); }
+    if (!NATIVE) throw new Error("no native");
+    const r = await NATIVE.postMessage({ op: "fetch", url });
+    if (!r || !r.b64) throw new Error((r && r.error) || "fail");
+    await replacePhoto(b64File(r.b64, r.mime, url.split(/[?#]/)[0].split("/").pop() || "끌어온 사진")); setGh("사진 바꿈", "ok");
+  } catch (err) { setGh("이 사진은 받아 오지 못했어요(이미지 복사 후 ⌘V로 넣어 보세요)", "no"); }
+}
+async function pasteFromButton() {
+  if (!canTakePhoto()) return;
+  try {
+    if (NATIVE) { const r = await NATIVE.postMessage({ op: "clip" }); if (r && r.b64) return replacePhoto(b64File(r.b64, r.mime, "붙여넣은 사진")); }
+    else if (navigator.clipboard && navigator.clipboard.read) {
+      for (const it of await navigator.clipboard.read()) { const t = it.types.find(x => /^image\//.test(x)); if (t) { const b = await it.getType(t); return replacePhoto(new File([b], "붙여넣은 사진", { type: t })); } }
+    }
+    setGh("클립보드에 사진이 없어요(사진에서 오른쪽 클릭 → 이미지 복사)", "no");
+  } catch (err) { setGh("클립보드를 읽지 못했어요", "no"); }
+}
+$("#p-paste").addEventListener("click", pasteFromButton);
+// 앱 밖(일반 브라우저로 시험할 때)에서도 ⌘V 되게
+document.addEventListener("paste", e => {
+  if (!canTakePhoto() || typing()) return;
+  const f = [...((e.clipboardData && e.clipboardData.files) || [])].find(x => /^image\//.test(x.type));
+  if (f) { e.preventDefault(); replacePhoto(f); }
+});
 async function replacePhoto(file) {
   const pg = pageAt(), nn = pad(pg.i + 1), w = work(cur.stem), s = w.ep.slides[pg.i];
   try {

@@ -32,6 +32,65 @@ final class AppFiles: NSObject, WKURLSchemeHandler {
     func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
 }
 
+// 클립보드·인터넷 사진을 편집 화면에 넘겨줌 (편집 화면은 cfapp:// 이라 다른 사이트 사진을 직접 못 받음)
+enum Photos {
+    static func mime(_ ext: String) -> String {
+        switch ext.lowercased() { case "png": return "image/png"; case "jpg", "jpeg": return "image/jpeg"; default: return "" }
+    }
+    // PNG·JPEG는 그대로, 나머지(HEIC·TIFF·WebP 등)는 JPEG로 바꿈
+    static func pack(_ data: Data, mime m: String) -> [String: Any]? {
+        if m == "image/png" || m == "image/jpeg" { return ["b64": data.base64EncodedString(), "mime": m] }
+        guard let img = NSImage(data: data), let tiff = img.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff),
+              let jpg = rep.representation(using: .jpeg, properties: [.compressionFactor: 0.92]) else { return nil }
+        return ["b64": jpg.base64EncodedString(), "mime": "image/jpeg"]
+    }
+    static func fromClipboard() -> [String: Any]? {
+        let pb = NSPasteboard.general
+        // Finder에서 복사한 사진 파일
+        if let urls = pb.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true,
+                .urlReadingContentsConformToTypes: [UTType.image.identifier]]) as? [URL],
+           let u = urls.first, let d = try? Data(contentsOf: u) {
+            return pack(d, mime: mime(u.pathExtension))
+        }
+        // 브라우저 '이미지 복사'
+        if let d = pb.data(forType: .png) { return pack(d, mime: "image/png") }
+        if let d = pb.data(forType: NSPasteboard.PasteboardType("public.jpeg")) { return pack(d, mime: "image/jpeg") }
+        if let d = pb.data(forType: .tiff) { return pack(d, mime: "image/tiff") }
+        return nil
+    }
+    static func fetch(_ url: URL, done: @escaping ([String: Any]) -> Void) {
+        var req = URLRequest(url: url, timeoutInterval: 30)
+        req.setValue("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15", forHTTPHeaderField: "User-Agent")
+        req.setValue("image/avif,image/webp,image/png,image/jpeg,image/*;q=0.8", forHTTPHeaderField: "Accept")
+        URLSession.shared.dataTask(with: req) { data, resp, err in
+            var out: [String: Any] = ["error": err?.localizedDescription ?? "받지 못함"]
+            if let data = data, let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode),
+               let packed = pack(data, mime: (http.mimeType ?? "").lowercased() == "image/jpg" ? "image/jpeg" : (http.mimeType ?? "").lowercased()) {
+                out = packed
+            }
+            DispatchQueue.main.async { done(out) }
+        }.resume()
+    }
+}
+
+final class Native: NSObject, WKScriptMessageHandlerWithReply {
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage,
+                               replyHandler: @escaping (Any?, String?) -> Void) {
+        let body = message.body as? [String: Any] ?? [:]
+        switch body["op"] as? String {
+        case "clip":
+            replyHandler(Photos.fromClipboard() ?? [:], nil)
+        case "fetch":
+            guard let s = body["url"] as? String, let u = URL(string: s), u.scheme == "https" || u.scheme == "http" else {
+                replyHandler(["error": "주소가 이상함"], nil); return
+            }
+            Photos.fetch(u) { replyHandler($0, nil) }
+        default:
+            replyHandler(nil, "모르는 요청")
+        }
+    }
+}
+
 final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDelegate {
     var window: NSWindow!
     var web: WKWebView!
@@ -42,6 +101,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         let cfg = WKWebViewConfiguration()
         cfg.websiteDataStore = .default()   // 편집 중인 글·GitHub 연결은 앱을 껐다 켜도 남음
         cfg.setURLSchemeHandler(AppFiles(root: root), forURLScheme: "cfapp")
+        cfg.userContentController.addScriptMessageHandler(Native(), contentWorld: .page, name: "native")
         cfg.preferences.setValue(true, forKey: "developerExtrasEnabled")   // 오른쪽 클릭 → 요소 검사(문제 찾을 때)
         web = WKWebView(frame: .zero, configuration: cfg)
         web.uiDelegate = self
@@ -104,7 +164,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         edit.addItem(NSMenuItem.separator())
         edit.addItem(withTitle: "오려두기", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
         edit.addItem(withTitle: "복사하기", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
-        edit.addItem(withTitle: "붙여넣기", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        let pasteItem = edit.addItem(withTitle: "붙여넣기", action: #selector(smartPaste(_:)), keyEquivalent: "v")
+        pasteItem.target = self
         edit.addItem(withTitle: "모두 선택", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
         editItem.submenu = edit
         let winItem = NSMenuItem(); main.addItem(winItem)
@@ -116,6 +177,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
     }
 
     @objc func reload() { web.reload() }
+
+    // ⌘V: 클립보드에 사진이 있고 글 칸이 아니면 지금 장의 사진으로, 아니면 보통 붙여넣기
+    @objc func smartPaste(_ sender: Any?) {
+        let plain = { _ = NSApp.sendAction(#selector(NSText.paste(_:)), to: nil, from: sender) }
+        guard let img = Photos.fromClipboard(), let b64 = img["b64"] as? String, let mime = img["mime"] as? String else { return plain() }
+        web.callAsyncJavaScript("return window.cfPasteImage ? window.cfPasteImage(b64, mime) : false",
+                                arguments: ["b64": b64, "mime": mime], in: nil, in: .page) { result in
+            if case .success(let v) = result, (v as? Bool) == true { return }
+            plain()
+        }
+    }
 }
 
 let app = NSApplication.shared
