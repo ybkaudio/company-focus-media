@@ -1,7 +1,7 @@
 {
  "stem": "46-www-berners-lee",
  "base_version": "ac68b4d9bc3a",
- "at": "2026-12-01T01:14:15.226Z",
+ "at": "2026-12-01T01:14:29.607Z",
  "ep": {
   "company": "World Wide Web",
   "company_ko": "월드와이드웹",
@@ -72,7 +72,17 @@
     ],
     "photo_hint": "1) Original 1989 proposal with Mike Sendall's note 'Vague but exciting' / 2) Tim Berners-Lee at CERN 1989 / 3) CERN 1989",
     "photo_note": "1989년 3월 버너스리가 낸 제안서 'Information Management: A Proposal' 원본",
-    "value": "웹은 회사가 아님(CERN 연구 프로젝트)"
+    "value": "웹은 회사가 아님(CERN 연구 프로젝트)",
+    "photo_frame": {
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 940,
+     "cl": 0,
+     "ct": 0,
+     "cr": 0,
+     "cb": 0.3842
+    }
    },
    {
     "index": "04 · 창업",
