@@ -1,7 +1,7 @@
 {
  "stem": "46-www-berners-lee",
  "base_version": "ac68b4d9bc3a",
- "at": "2026-12-01T01:30:57.401Z",
+ "at": "2026-12-01T01:31:33.349Z",
  "ep": {
   "company": "World Wide Web",
   "company_ko": "월드와이드웹",
@@ -14,7 +14,7 @@
    {
     "type": "cover",
     "photo": null,
-    "title": "한 푼도 벌지 못한\n웹을 만든 사람",
+    "title": "웹을 만들었지만\n한 푼도 벌지 못했다",
     "body": [
      "기업집중탐구"
     ],
@@ -604,7 +604,7 @@
   "items": [
    {
     "id": "r1",
-    "text": "한 푼도 벌지 못한 / 웹을 만든 사람",
+    "text": "웹을 만들었지만 / 한 푼도 벌지 못했다",
     "src": "rec"
    },
    {
