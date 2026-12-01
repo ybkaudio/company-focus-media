@@ -1,7 +1,7 @@
 {
  "stem": "46-www-berners-lee",
  "base_version": "ac68b4d9bc3a",
- "at": "2026-12-01T01:17:33.440Z",
+ "at": "2026-12-01T01:17:46.208Z",
  "ep": {
   "company": "World Wide Web",
   "company_ko": "월드와이드웹",
@@ -232,7 +232,17 @@
     ],
     "photo_hint": "1) Netscape IPO day August 1995 / 2) Netscape Navigator 1995 screen / 3) Marc Andreessen 1995",
     "photo_note": "1995년 Netscape 홈페이지",
-    "value": "W3C는 회사가 아님(비영리 표준 기구)"
+    "value": "W3C는 회사가 아님(비영리 표준 기구)",
+    "photo_frame": {
+     "x": -69.7,
+     "y": 0,
+     "w": 1219.5,
+     "h": 884.3,
+     "cl": 0,
+     "ct": 0,
+     "cr": 0,
+     "cb": 0.345
+    }
    },
    {
     "index": "12 · 위기",
