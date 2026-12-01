@@ -130,7 +130,7 @@ def build(stems):
             "promo": promo,
             "accent": lay["accent"],
             "caption": final_caption(ep),   # 게시되는 설명란 그대로(출처 뺌·질문 넣음, render.final_caption)
-            "count": len(ep["slides"]) + (0 if ep.get("no_promo") else 1),   # 게시 장 수(홍보 장 포함): 10장 이하 = Metricool, 넘으면 Aside
+            "count": len(ep["slides"]) + (0 if ep.get("no_promo") else 1),   # 게시 장 수(홍보 장 포함). 게시는 장 수와 상관없이 Aside 자동 루틴(12/01)
         })
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
     data = {"date": now.strftime("%m/%d"), "updated": now.strftime("%m/%d %H:%M"), "episodes": eps}

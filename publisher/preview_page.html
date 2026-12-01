@@ -394,11 +394,11 @@ function renderEps() {
     cnt(); const crow = el("div", "row"); crow.style.cssText = "display:flex;gap:10px;align-items:center;margin-top:6px"; crow.append(cc, cst);
     cp.append(cl, ct, crow); sec.append(cp);
     const empty = blanks(ep);
-    const up = el("div", "uprow"), method = ep.count <= 10 ? "metricool" : "aside", u = uploads[ep.stem];
-    const ub = el("button", "pill warm", method === "metricool" ? "최종 점검 후 Metricool로 올리기" : "최종 점검 후 Aside로 올리기"); ub.type = "button";
+    const up = el("div", "uprow"), method = "aside", u = uploads[ep.stem];   // 12/01 사용자: 게시는 전부 Aside 자동 루틴
+    const ub = el("button", "pill warm", "최종 점검 후 올리기"); ub.type = "button";
     const us = el("span", "state"); us.setAttribute("role", "status");
     if (u && u.done) { ub.disabled = true; us.textContent = "올라갔어요"; us.className = "state ok"; }
-    else if (u) { ub.disabled = true; us.textContent = method === "metricool" ? "요청됨. 최종 점검 뒤 지금 편집한 그대로 렌더해서 Metricool로 올려요" : "요청됨. 최종 점검 뒤 지금 편집한 그대로 렌더해 대기열 맨 앞에 넣어요. 그다음 맥북 Aside에 게시 프롬프트를 넣으면 올라가요"; us.className = "state ok"; }
+    else if (u) { ub.disabled = true; us.textContent = "요청됨. 최종 점검 뒤 지금 편집한 그대로 렌더해 대기열에 넣어요. 홈스테이션 Aside가 2시간마다(짝수 시 정각) 맨 앞 한 편을 올려요"; us.className = "state ok"; }
     else if (armed === ep.stem) { ub.textContent = "한 번 더 누르면 올려요"; ub.addEventListener("click", () => requestUpload(ep, method)); us.textContent = `${ep.count}장 (홍보 장 포함)`; }
     else { ub.addEventListener("click", () => { armed = ep.stem; renderEps(); setTimeout(() => { if (armed === ep.stem) { armed = null; renderEps(); } }, 6000); }); us.textContent = `${ep.count}장 (홍보 장 포함)`; }
     if (empty.length && !u) { up.append(el("span", "note", "빈칸: " + empty.join(", "))); } else up.append(ub, us);

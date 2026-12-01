@@ -366,7 +366,8 @@ function renderList() {
     b.append(el("span", "n", e.name));
     const c = el("span", "c"); c.append(el("span", null, e.company));
     const w = W[e.stem] || store.get("work." + e.stem, null);
-    if (w && w.upload) c.append(el("span", "chip up", w.upload.done ? "올라감" : "올리기 요청"));
+    const us = w && w.upload ? upState(e.stem, w) : null;
+    if (us) c.append(el("span", "chip up", us.chip));
     else if (w && (w.dirty || w.at)) c.append(el("span", "chip ed", w.dirty ? "편집 중" : "편집함"));
     b.append(c); b.addEventListener("click", () => openEp(e.stem)); box.append(b);
   }
@@ -522,13 +523,13 @@ function drawCaption() {
   const c = () => { cnt.textContent = `${ta.value.length.toLocaleString()} / 2,200자`; cnt.style.color = ta.value.length > 2200 ? "var(--no)" : ""; };
   ta.addEventListener("input", () => { w.caption = ta.value; c(); touch(); }); c(); box.append(ta, cnt);
   // 올리기
-  const count = w.ep.slides.length + (w.ep.no_promo ? 0 : 1), method = count <= 10 ? "metricool" : "aside", empty = blanks(cur.stem);
+  const count = w.ep.slides.length + (w.ep.no_promo ? 0 : 1), method = "aside", empty = blanks(cur.stem);   // 12/01 사용자: 게시는 전부 Aside 자동 루틴
   box.append(el("div", "ftitle", "올리기")); box.lastChild.style.marginTop = "16px";
-  if (w.upload && w.upload.done) { box.append(el("div", "okbox", "올라갔어요.")); return; }
-  if (w.upload) { box.append(el("div", "okbox", method === "metricool" ? "요청됨. Claude가 최종 점검 뒤 이 앱에서 편집한 그대로 렌더해 Metricool로 올려요." : "요청됨. Claude가 최종 점검 뒤 이 앱에서 편집한 그대로 렌더해 대기열 맨 앞에 넣어요. 그다음 맥북 Aside에 게시 프롬프트를 넣으면 올라가요.")); return; }
+  const st = upState(cur.stem);
+  if (st) { box.append(el("div", st.kind === "warn" ? "warn" : "okbox", st.text)); return; }
   if (empty.length) { box.append(el("div", "warn", "빈칸: " + empty.join(", "))); return; }
   if (!token && !LOCAL) { box.append(el("div", "warn", "올리려면 먼저 왼쪽 아래 'GitHub 연결'을 해 주세요.")); return; }
-  const ub = el("button", "btn warm", method === "metricool" ? "최종 점검 후 Metricool로 올리기" : "최종 점검 후 Aside로 올리기"), us = el("div", "note", `${count}장 (홍보 장 포함)`);
+  const ub = el("button", "btn warm", method === "metricool" ? "최종 점검 후 올리기" : "최종 점검 후 올리기"), us = el("div", "note", `${count}장 (홍보 장 포함)`);
   ub.addEventListener("click", async () => {
     if (armed !== cur.stem) { armed = cur.stem; ub.textContent = "한 번 더 누르면 올려요"; setTimeout(() => { if (armed === cur.stem) { armed = null; drawFields(); } }, 6000); return; }
     armed = null; ub.disabled = true; us.textContent = "보내는 중…";
@@ -539,7 +540,7 @@ function drawCaption() {
     } catch (e) { ub.disabled = false; us.textContent = "보내지 못했어요. 인터넷·GitHub 연결을 확인하고 다시 눌러 주세요."; us.style.color = "var(--no)"; }
   });
   box.append(ub, us);
-  box.append(el("div", "note", "Claude는 2시간마다(09~23시 홀수 시 17분) 요청을 확인해요. 급하면 프로젝트에 '올려'라고 남겨 주세요."));
+  box.append(el("div", "note", "누르면 Claude가 점검·렌더해 대기열에 넣고(09~23시 홀수 시 17분마다 확인), 홈스테이션 Aside가 2시간마다(짝수 시 정각) 대기열 맨 앞 한 편을 올려요."));
 }
 /* 렌더 검사와 같은 레이아웃 경고 */
 function checkFit() {
@@ -692,6 +693,30 @@ function setup() {
 $("#setup").addEventListener("click", setup);
 $("#modal").addEventListener("click", e => { if (e.target === $("#modal")) $("#modal").hidden = true; });
 
+/* 올리기 상태: 요청됨(Claude 점검·렌더 중) → 대기열 N번째(Aside가 짝수 시 정각에 맨 앞 1편) → 올라감. 기준 = publisher/schedule.json */
+let SCHED = null;
+async function loadSched() {
+  if (LOCAL) return;
+  try { const r = await fetch(`https://raw.githubusercontent.com/${REPO}/${gh.head || BRANCH}/publisher/schedule.json`, { cache: "no-store" }); if (r.ok) SCHED = await r.json(); } catch (e) {}
+}
+function nextEvenHourKST(k) {   // k번째(1부터) 다음 짝수 시 정각, "HH:00"
+  const now = new Date(), h = (now.getUTCHours() + 9) % 24; let n = h % 2 ? h + 1 : h + 2; n += 2 * (k - 1);
+  return `${n >= 24 ? "내일 " : ""}${pad(n % 24)}:00`;
+}
+function upState(stem, w0) {
+  const w = w0 || work(stem), u = w.upload; if (!u) return null;
+  const folder = `posts/${stem}-final`, list = Array.isArray(SCHED) ? SCHED : [];
+  const me = list.find(x => x.folder === folder);
+  if (u.done || (me && me.posted)) return { text: "올라갔어요.", chip: "올라감" };
+  if (me) {
+    const q = list.filter(x => !x.posted && x.count).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+    const k = q.findIndex(x => x.folder === folder) + 1;
+    if (k > 0) return { text: `대기열 ${k}번째예요. 홈스테이션 Aside가 ${nextEvenHourKST(k)}쯤 올려요(2시간마다 한 편).`, chip: `대기열 ${k}` };
+  }
+  if (u.note) return { text: u.note, chip: "확인 필요", kind: "warn" };
+  return { text: "요청됨. Claude가 이 앱에서 편집한 그대로 최종 점검·렌더해 대기열에 넣어요(09~23시 홀수 시 17분마다 확인).", chip: "점검 중" };
+}
+
 /* Claude가 고친 원고를 열어 둔 채로 받기: 3분마다 + 창으로 돌아올 때 GitHub를 확인.
    내가 안 건드린 칸은 Claude 수정으로 바꾸고, 내가 고친 칸은 그대로 둠(같은 칸을 둘 다 고쳤으면 배너로 물음). */
 const same = (a, b) => JSON.stringify(a == null ? null : a) === JSON.stringify(b == null ? null : b);
@@ -729,10 +754,10 @@ async function checkRemote() {
       if (W[stem] && W[stem].dirty && stem === cur.stem && document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) continue;   // 글 쓰는 중이면 다음에
       if (rebase(stem, await getData(stem + ".json"))) got.push(e.name);
     }
-    INDEX = idx; $("#synced").textContent = `원고 맞춘 때 ${INDEX.synced}`;
+    INDEX = idx; $("#synced").textContent = `원고 맞춘 때 ${INDEX.synced}`; await loadSched();
     // Claude가 app/edits/<편>.json을 직접 고친 경우(내가 안 건드리고 있을 때만)
     if (cur.stem && token) { const w = work(cur.stem); if (!w.dirty) { const r = await ghGet(`app/edits/${cur.stem}.json`); if (r && r.ep && Date.parse(r.at) > (w.at || 0) + 1000) { w.ep = r.ep; w.titles = r.titles || w.titles; w.caption = r.caption != null ? r.caption : w.caption; w.at = Date.parse(r.at); persist(cur.stem); got.push(BASE[cur.stem].name); } const u = await ghGet(`app/edits/${cur.stem}.upload.json`); if (u) { w.upload = u; persist(cur.stem); } } }
-    renderList();
+    renderList(); if (cur.stem && pageAt() && pageAt().kind === "caption") drawFields();
     if (got.length && cur.stem) { const keep = cur.i; show(); cur.i = keep; setGh(`Claude가 고친 원고 받음: ${[...new Set(got)].join(", ")}`, "ok"); }
   } catch (e) {} finally { checking = false; }
 }
@@ -744,7 +769,7 @@ async function boot() {
   $("#fields").textContent = ""; $("#stage").textContent = "";
   try {
     if (!LOCAL) await ghHead();
-    INDEX = await getData("index.json"); $("#rendercss").textContent = await getData("render.css");
+    INDEX = await getData("index.json"); $("#rendercss").textContent = await getData("render.css"); await loadSched();
   } catch (e) {
     $("#eplist").textContent = ""; $("#eplist").append(el("div", "warn", "원고를 받지 못했어요. 인터넷 연결을 확인하고 '원고 새로 받기'를 눌러 주세요.")); return;
   }
