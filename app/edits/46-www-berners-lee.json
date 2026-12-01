@@ -1,7 +1,7 @@
 {
  "stem": "46-www-berners-lee",
  "base_version": "ac68b4d9bc3a",
- "at": "2026-12-01T01:20:22.904Z",
+ "at": "2026-12-01T01:20:54.090Z",
  "ep": {
   "company": "World Wide Web",
   "company_ko": "월드와이드웹",
@@ -284,7 +284,17 @@
     ],
     "photo_hint": "1) TechCrunch 2021 Inrupt $30M article / 2) Sotheby's 2021 NFT 'This Changed Everything' / 3) Inrupt logo",
     "photo_note": "2021년 12월 9일 TechCrunch 기사 '웹 창시자 팀 버너스리의 스타트업 Inrupt, 3,000만 달러 투자 유치' 화면",
-    "value": "회사 가치 비공개(Inrupt, 시리즈 A 약 3,000만 달러)"
+    "value": "회사 가치 비공개(Inrupt, 시리즈 A 약 3,000만 달러)",
+    "photo_frame": {
+     "x": 1.1,
+     "y": -93.9,
+     "w": 1080,
+     "h": 830.7,
+     "cl": 0,
+     "ct": 0,
+     "cr": 0,
+     "cb": 0.414
+    }
    },
    {
     "index": "15 · 정점",
