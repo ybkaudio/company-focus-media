@@ -86,6 +86,32 @@ def final_caption(ep):
         return ep.get("caption") or ""
 
 
+CHUNK = 6   # 12/02: 게시 파일 수 한도(한 판 511개) → 장 그림·글자 층을 6장씩 세로로 이어 붙인 묶음 그림으로(편마다 장 수 + 몇 개)
+
+
+def sprites(stem, slides):
+    """img/<stem>/NN.jpg·fg/NN.png를 묶음 그림 s<k>.jpg·f<k>.png로 합치고 낱장 파일은 지움. 장 데이터에 위치(sp/spk/spn, fs/fsk/fsn)를 적음."""
+    d = SITE / "img" / stem
+    for kind, ext, key in (("", "jpg", "sp"), ("fg/", "png", "fs")):
+        items = [(s, d / f"{kind}{s['n']:02d}.{ext}") for s in slides if (d / f"{kind}{s['n']:02d}.{ext}").exists()]
+        for c in range(0, len(items), CHUNK):
+            part = items[c:c + CHUNK]
+            ims = [Image.open(f) for _, f in part]
+            w, h = ims[0].size
+            sheet = Image.new("RGB" if ext == "jpg" else "RGBA", (w, h * len(ims)))
+            for k, im in enumerate(ims):
+                sheet.paste(im.resize((w, h)), (0, k * h))
+            name = f"{'s' if ext == 'jpg' else 'f'}{c // CHUNK + 1}.{ext}"
+            if ext == "jpg":
+                sheet.save(d / name, quality=82, optimize=True)
+            else:
+                sheet.save(d / name, optimize=True)
+            for k, (s, f) in enumerate(part):
+                s[key], s[key + "k"], s[key + "n"] = f"img/{stem}/{name}", k, len(part)
+                s.pop("src" if ext == "jpg" else "fg", None)
+                f.unlink()
+
+
 def build(stems):
     eps = []
     for stem in stems:
@@ -120,6 +146,7 @@ def build(stems):
             import io, base64
             buf = io.BytesIO(); im.save(buf, "JPEG", quality=78, optimize=True)
             promo = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+        sprites(stem, slides)
         tf, wf = src / "titles.json", src / "warnings.txt"
         eps.append({
             "stem": stem,
