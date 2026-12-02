@@ -69,3 +69,11 @@
 - https://www.businessinsider.in/before-linkedin-reid-hoffman-founded-an-overeager-dating-site/articleshow/21122791.cms
 - https://techcrunch.com/2011/05/19/linkedin-closes-at-94-per-share-with-8-9-billion-market-cap
 - https://news.microsoft.com/2016/06/13/microsoft-to-acquire-linkedin/
+
+## 추가 확인 (12/03)
+- PayPal 상장 신고서(2002.02 S-1/A): 1998.12~2000.01 Confinity 이사, 2000.01 PayPal 합류, 2000.05부터 사업개발 수석부사장(EVP), SocialNet 1997.08 공동 창업, Fujitsu 1996.02~1997.07, Apple 인터페이스 디자인 → 'COO' 표기 대신 이것을 씀.
+- LinkedIn 보도자료 2007.02.05: 댄 나이(Advent Software EVP) CEO, 호프먼 의장 겸 제품 사장. 이유: "Dan will build an organization that will keep up with our accelerating business."
+- LinkedIn 보도자료 2008.12.17: 나이 사임, 호프먼 CEO 복귀, 제프 와이너 임시 사장. 나이 재임 중 회원 800만→3,300만, 2007·2008년 흑자.
+- 2010년 매출 2억 4,310만 달러, 순이익 1,540만 달러(TechCrunch 2011.03.11, S-1).
+- 상장 공모 784만 주 × 45달러 ≈ 3억 5,300만 달러.
+- 위키피디아: 옥스퍼드 울프슨 칼리지 MSt(1993), Microsoft 이사 2017.03.14, Inflection 2024.03 약 6억 5,000만 달러.

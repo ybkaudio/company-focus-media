@@ -2,7 +2,7 @@
  "stem": "50-linkedin-hoffman",
  "title": "리드 호프먼 · LinkedIn",
  "account": "kiupin",
- "step": 4,
+ "step": 7,
  "history": [
   {
    "step": 2,
@@ -12,6 +12,21 @@
    "step": 3,
    "done_at": "2026-12-03 00:15",
    "checked": 3
+  },
+  {
+   "step": 4,
+   "done_at": "2026-12-03 00:45",
+   "checked": 4
+  },
+  {
+   "step": 5,
+   "done_at": "2026-12-03 00:45",
+   "checked": 5
+  },
+  {
+   "step": 6,
+   "done_at": "2026-12-03 00:45",
+   "checked": 5
   }
  ]
 }
