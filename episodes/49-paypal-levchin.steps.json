@@ -1,0 +1,37 @@
+{
+ "stem": "49-paypal-levchin",
+ "title": "맥스 레브친 · PayPal",
+ "account": "kiupin",
+ "step": 8,
+ "history": [
+  {
+   "step": 2,
+   "done_at": "2026-12-03 00:09"
+  },
+  {
+   "step": 3,
+   "done_at": "2026-12-03 00:13",
+   "checked": 3
+  },
+  {
+   "step": 4,
+   "done_at": "2026-12-03 00:24",
+   "checked": 4
+  },
+  {
+   "step": 5,
+   "done_at": "2026-12-03 00:24",
+   "checked": 5
+  },
+  {
+   "step": 6,
+   "done_at": "2026-12-03 00:24",
+   "checked": 5
+  },
+  {
+   "step": 7,
+   "done_at": "2026-12-03 00:24",
+   "checked": 6
+  }
+ ]
+}
