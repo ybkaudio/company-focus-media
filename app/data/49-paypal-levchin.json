@@ -1,0 +1,294 @@
+{
+ "stem": "49-paypal-levchin",
+ "name": "맥스 레브친",
+ "company": "페이팔",
+ "version": "60a5ea553bf5",
+ "ep": {
+  "company": "PayPal",
+  "company_ko": "페이팔",
+  "person": "맥스 레브친",
+  "accent": "#003087",
+  "handle": "@company.focus",
+  "music": "Back in the U.S.S.R. – The Beatles (1968년 곡, 소련을 노래한 곡이 1991년 소련에서 망명한 02장과 이어짐) / 없으면 검색어 'beatles back in the ussr' / 대안: Smooth Criminal – Michael Jackson (1988년 곡, 몰래 숨어든 범인 이야기가 사기범과 싸운 06·07장과 이어짐)",
+  "caption": "PayPal이 사기로 한 달에 1,200만 달러를 잃던 때가 있었습니다.\n그 구멍을 막은 사람은 25살 CTO였습니다.\n\n1991년, 맥스 레브친은 가족과 함께 소련을 떠나 미국으로 망명했습니다.\n\n1998년, 피터 틸의 강의를 들은 다음 날 아침 첫 투자를 약속받았습니다.\n\n2000년, 일론 머스크와 Windows냐 Unix냐를 두고 맞섰고 팔씨름에서 졌습니다.\n\n2001년, 일그러진 글자 입력과 감시 프로그램 Igor로 사기 비율을 업계 평균의 절반 아래로 낮췄습니다.\n\n2002년, PayPal은 상장한 그해 eBay에 15억 달러에 팔렸습니다.\n\n2021년, 그가 세운 할부 결제 회사 Affirm이 나스닥에 상장했습니다.\n\n\"신용카드 산업은 연체료에 기대 있습니다.\" - 맥스 레브친\n\n여러분은 할부 결제와 신용카드 중 무엇을 더 쓰시나요?\n댓글로 알려 주세요.\n\n🔗 PayPal 마피아 시리즈. 함께 회사를 세운 이야기는 피터 틸 · PayPal·Palantir 편, 합병 상대 이야기는 일론 머스크 · PayPal 편, 다음은 리드 호프먼 · LinkedIn 편에서 이어집니다.\n\n#기업집중탐구 #PayPal마피아시리즈 #페이팔마피아 #맥스레브친 #페이팔 #PayPal #어펌 #핀테크",
+  "slides": [
+   {
+    "type": "cover",
+    "photo": null,
+    "title": "",
+    "body": [
+     "기업집중탐구"
+    ],
+    "photo_note": "1999~2002년 PayPal 시절 파티에서 왕관을 쓴 피터 틸(PayPal 공동 창업자, 왼쪽)과 PayPal 로고 티셔츠를 입은 맥스 레브친(정확한 날짜는 공개되지 않음, 일리노이대 공대)",
+    "photo_hint": "Max Levchin with PayPal logo / 원본 640px, 더 큰 원본을 못 찾음"
+   },
+   {
+    "index": "01 · 배경",
+    "when": "1995 · 20세",
+    "photo": null,
+    "title": "소련에서 온 망명 소년,\n대학에서 회사를 세우다",
+    "body": [
+     "맥스 레브친은 1975년 소련 키이우의 유대인 집안에서 태어나, 1991년 16살 때 가족과 함께 종교 박해를 피해 미국으로 망명했다.",
+     "소련 체제에서 자라며 당국이 엿볼 수 없는 통신에 끌렸고, 시카고에 자리 잡은 뒤 암호학에 빠졌다(MIT Technology Review).",
+     "일리노이대에서 컴퓨터공학을 공부하며 스타트업 4곳을 세웠고, 1995년 같은 학교 친구 루크 노섹(뒤의 PayPal 공동 창업자) 등과 세운 인터넷 광고 회사 <SponsorNet New Media>는 실패했다.",
+     "1997년 졸업한 뒤 그는 실리콘밸리로 옮겼다."
+    ],
+    "photo_hint": "1) Max Levchin teenage refugee 1991 / 2) Kyiv 1991 / 3) University of Illinois 1997",
+    "photo_note": "1991년 미국으로 망명할 무렵 10대의 맥스 레브친과 소련 여권(일리노이대 공대 'The Making of Max Levchin')",
+    "value": "회사 설립 전"
+   },
+   {
+    "index": "02 · 계기",
+    "when": "1998 · 23세",
+    "photo": null,
+    "title": "청강하러 간 강의에서\n첫 투자자를 만나다",
+    "body": [
+     "1998년 레브친은 피터 틸(당시 헤지펀드 운영, 피터 틸 · PayPal·Palantir 편)이 스탠퍼드에서 연 강의를 들으러 갔다.",
+     "강의 뒤 이야기를 나눈 두 사람은 다음 날 아침을 함께 먹었고, 휴대기기 사이 거래를 암호화하는 레브친의 구상을 들은 틸은 돈을 대기로 했다(MIT Technology Review).",
+     "1998년 12월 두 사람은 <Fieldlink>(뒤에 Confinity)를 세웠고, 틸이 첫 10만 달러를 넣었다.",
+     "레브친이 기술을 맡았고, 투자자로만 남으려던 틸은 레브친의 설득으로 CEO를 맡았다."
+    ],
+    "photo_hint": "1) Fieldlink team January 1999 / 2) Levchin and Thiel 1998 / 3) Stanford 1998",
+    "photo_note": "1999년 1월 Fieldlink의 첫 회사 사진",
+    "value": "회사 가치 비공개(첫 투자 10만 달러)"
+   },
+   {
+    "index": "03 · 방향 전환",
+    "when": "1999 · 24세",
+    "photo": null,
+    "title": "팜파일럿 송금을 버리고\n이메일 송금으로",
+    "body": [
+     "처음 만든 건 팜파일럿(1990년대 말 인기를 끈 손바닥만 한 개인용 컴퓨터) 사이 거래를 암호화하는 소프트웨어였다.",
+     "1999년 두 기기를 마주 대면 적외선으로 송금 정보가 넘어가게 했고, 7월 출시 행사에서 투자사 Nokia Ventures가 이 방식으로 투자금 300만 달러를 보내는 시연까지 했다.",
+     "그러나 팜파일럿을 가진 사람끼리 마주 앉아야만 쓸 수 있어 사용자는 약 1만 3천 명에 머물렀다.",
+     "덤으로 붙인 이메일 송금은 주소만 알면 누구에게나 보낼 수 있었고, 받으려면 가입해야 해 송금 한 번이 새 가입자를 데려왔다."
+    ],
+    "photo_hint": "1) PayPal Palm Pilot beam money 1999 / 2) PayPal email payment screen 1999 / 3) Nokia Ventures demo Buck's 1999",
+    "photo_note": "1999~2000년 PayPal 웹사이트의 'Beam Money' 화면",
+    "value": "회사 가치 비공개(1999년 Nokia Ventures 등 투자)"
+   },
+   {
+    "index": "04 · 갈등",
+    "when": "2000 · 25세",
+    "photo": null,
+    "title": "윈도냐 유닉스냐,\n팔씨름까지 간 싸움",
+    "body": [
+     "2000년 3월 Confinity는 일론 머스크(일론 머스크 · PayPal 편)의 온라인 금융 회사 <X.com>과 합병했다.",
+     "CEO 머스크는 시스템을 Microsoft의 Windows로 옮기려 했고, CTO 레브친은 Microsoft를 '불안정하고 버그 많고 멋없다'며 기존 Unix를 지키려 했다.",
+     "머스크는 팔씨름으로 정하자고 했고 레브친이 졌다(아이작슨의 머스크 전기).",
+     "9월 머스크가 해외 출장을 간 사이 이사회는 그를 내리고 틸을 CEO로 앉혔고, Fortune은 이 싸움의 한쪽에 'Unix 열성파 레브친과 그의 팀'이 있었다고 썼다."
+    ],
+    "photo_hint": "1) Levchin and Musk 2000 / 2) Musk and Thiel PayPal office 2000 / 3) X.com PayPal merger 2000",
+    "photo_note": "2000년 무렵 PayPal 사무실의 피터 틸(PayPal 공동 창업자, 왼쪽)과 일론 머스크(X.com 창업자)",
+    "value": "회사 가치 비공개(2000년 4월 1억 달러 투자)"
+   },
+   {
+    "index": "05 · 위기",
+    "when": "2000 · 25세",
+    "photo": null,
+    "title": "한 달 1,200만 달러,\n사기로 새는 돈",
+    "body": [
+     "가입자가 늘자 사기범들은 훔친 카드 번호로 계정을 대량으로 만들어 돈을 빼 갔다.",
+     "2000년 6월 PayPal은 사기로 한 달 약 1,200만 달러를 잃었다(레브친 스탠퍼드 강연).",
+     "레브친은 '우리가 사기를 이기지 못하면 사기가 우리를 이길 것'이라고 봤다(Newsweek).",
+     "급한 대로 한 번에 보낼 수 있는 돈을 500달러에서 250달러로 줄였다.",
+     "검찰 기소에 따르면 러시아 해커 두 명은 훔친 카드로 PayPal에서만 약 10만 달러를 빼냈다."
+    ],
+    "photo_hint": "1) PayPal fraud 2000 / 2) Newsweek 2001 Busting the Web Bandits / 3) Levchin fraud team 2001",
+    "photo_note": "2001년 7월 16일 Newsweek 기사 'Busting the Web Bandits(웹 도적 잡기)' 화면",
+    "value": "회사 가치 비공개(2000년 4월 1억 달러 투자)"
+   },
+   {
+    "index": "06 · 혁신",
+    "when": "2001 · 26세",
+    "photo": null,
+    "title": "러시아 사기범 이름을 딴\n감시 프로그램 이고르",
+    "body": [
+     "레브친 팀은 가입할 때 일그러진 글자를 읽어 입력하게 해, 프로그램이 계정을 대량으로 만들지 못하게 했다. 지금 흔히 보는 CAPTCHA의 초기 형태다.",
+     "감시 프로그램 'Igor'는 송금 한도에 딱 맞춘 결제, 우편번호와 전화 지역번호가 다른 계정 같은 패턴을 잡아 직원에게 넘겼고, 신경망으로 새 수법도 배웠다.",
+     "이름은 회사를 괴롭히던 러시아 사기범에게서 따왔다(Newsweek).",
+     "2001년 말 그의 사기 대응 팀은 약 100명, 직원의 6분의 1이었고, 사기 비율은 업계 평균 약 1%의 절반 아래였다(MIT Technology Review)."
+    ],
+    "photo_hint": "1) PayPal Igor fraud system 2001 / 2) MIT Technology Review 2001 Levchin / 3) Gausebeck-Levchin CAPTCHA",
+    "photo_note": "2001년 12월 MIT Technology Review 기사 'Digital cash payoff' 화면",
+    "value": "회사 가치 비공개(2001년 매출 약 1억 달러)"
+   },
+   {
+    "index": "07 · 상장",
+    "when": "2002 · 26세",
+    "photo": null,
+    "title": "신고서를 11번 고친 끝에\n나스닥에 오르다",
+    "body": [
+     "eBay가 은행 Wells Fargo와 만든 결제 서비스 Billpoint가 있었지만, eBay 판매자들은 이미 쓰던 PayPal을 계속 받았다.",
+     "2001년 매출은 약 1억 400만 달러, 순손실은 약 1억 800만 달러로 아직 적자였다(PayPal 2001년 연차보고서).",
+     "2002년 2월 15일 PayPal은 상장 신고서를 11번 고친 끝에 나스닥에 주당 13달러로 상장해 약 7천만 달러를 모았고, 첫날 20달러로 마감했다(Fortune).",
+     "이때 26살 CTO였던 레브친은 그해 MIT Technology Review의 '35세 이하 혁신가 100명'에 뽑혔다."
+    ],
+    "photo_hint": "1) PayPal IPO Nasdaq February 2002 / 2) Nasdaq welcomes PayPal cake / 3) PayPal team IPO party 2002",
+    "photo_note": "2002년 2월 15일 PayPal 상장 날 나스닥이 기념으로 보낸 케이크",
+    "value": "회사 가치 약 12억 달러(상장 첫날 종가 기준)"
+   },
+   {
+    "index": "08 · 떠날 때",
+    "when": "2002 · 27세",
+    "photo": null,
+    "type": "stats",
+    "title": "이베이에 15억 달러로\n팔린 회사를 떠나다",
+    "body": [
+     "2002년 10월 eBay가 PayPal을 인수했을 때 레브친의 지분 2.3%는 약 3,400만 달러였고, 그해 12월 그도 회사를 나왔다(Fortune).",
+     "떠난 뒤 그는 리뷰 사이트 Yelp에 첫 투자금 100만 달러를 넣고 이사회 의장을 맡았다."
+    ],
+    "photo_hint": "1) Max Levchin 2002 / 2) eBay acquires PayPal July 2002 / 3) MIT TR100 2002 Levchin",
+    "photo_note": "2002년 MIT Technology Review가 '35세 이하 혁신가'로 뽑은 맥스 레브친 소개 화면",
+    "stats": [
+     {
+      "cap": "떠날 때 회사 가치 (2002년 eBay 인수가)",
+      "num": "15",
+      "unit": "억 달러"
+     },
+     {
+      "cap": "설립(1998년 12월)부터 떠날 때(2002년 12월)까지",
+      "num": "약 4",
+      "unit": "년"
+     }
+    ]
+   },
+   {
+    "index": "09 · 그 뒤",
+    "when": "2010 · 35세",
+    "photo": null,
+    "title": "사진 공유 회사를 세워\n구글에 팔다",
+    "body": [
+     "레브친은 2004년 SNS용 사진·동영상 공유 회사 <Slide>를 세우고 자기 돈 100만 달러를 넣었다(EBSCO는 2005년).",
+     "Slide는 투자 라운드에서 한때 최대 5억 달러 가치로 평가됐다(EBSCO).",
+     "2010년 8월 Google이 1억 8,200만 달러에 Slide를 샀고, 레브친은 Google 엔지니어링 부사장이 됐다.",
+     "1년 뒤인 2011년 8월 Google은 Slide를 닫았고, 그도 Google을 떠났다."
+    ],
+    "photo_hint": "1) Max Levchin Slide 2008 / 2) Slide logo / 3) Google acquires Slide 2010",
+    "photo_note": "2000년대 후반 Slide 로고가 찍힌 티셔츠를 입은 맥스 레브친",
+    "value": "Slide 매각가 1억 8,200만 달러(2010년 Google)"
+   },
+   {
+    "index": "10 · 그 뒤",
+    "when": "2021 · 45세",
+    "photo": null,
+    "title": "연체료 없는 할부 회사,\n상장 첫날 두 배로",
+    "body": [
+     "2012년 그는 자기 연구소 HVF에서 나단 게팅스(Palantir 공동 창업자) 등과 할부 결제 회사 <Affirm>을 따로 세웠다.",
+     "온라인 쇼핑 대금을 몇 달로 나눠 내게 하되 연체료를 받지 않는 방식이었고, 그는 '신용카드 산업은 연체료에 기대 있다'고 말했다(Fortune).",
+     "2021년 1월 13일 Affirm은 나스닥에 주당 49달러로 상장해 약 12억 달러를 모았고, 첫날 주가는 100달러 안팎까지 올랐다.",
+     "최대 주주인 그는 2,750만 주를 가졌다(Fortune)."
+    ],
+    "photo_hint": "1) Affirm IPO Nasdaq January 2021 / 2) Max Levchin Affirm IPO / 3) Affirm logo",
+    "photo_note": "2021년 1월 Affirm 상장 무렵 노트북 화면에 띄운 Affirm 로고(Getty Images, Fortune 2021년 1월 12일 기사 사진)",
+    "value": "Affirm 가치 약 119억 달러(2021년 공모가·기본 주식 기준)"
+   },
+   {
+    "index": "11 · 그 뒤",
+    "when": "2026 · 51세",
+    "photo": null,
+    "title": "한 분기 결제 144억 달러,\n지금도 직접 이끄는 회사",
+    "body": [
+     "레브친은 지금도 Affirm의 CEO다.",
+     "2026년 11월 5일 발표한 7~9월 분기 실적에서 Affirm을 거친 결제액은 144억 달러로 1년 전보다 34% 늘었다.",
+     "같은 분기 매출은 12억 6,200만 달러, 순이익은 1억 6,420만 달러였고, Affirm을 쓰는 소비자는 2,870만 명이다.",
+     "주가는 11월 6일 68달러로 마감했다(TIKR)."
+    ],
+    "photo_hint": "1) Max Levchin 2026 / 2) Affirm earnings November 2026 / 3) Affirm card",
+    "photo_note": "2026년 7월 Semafor 인터뷰 'The CEO Signal'에 실린 Affirm CEO 맥스 레브친(인터뷰 표지 그림에서 인물 부분만 자름, 원본은 made/orig/)",
+    "value": "Affirm 주가 68달러(2026년 11월 6일 종가)"
+   },
+   {
+    "type": "outro",
+    "index": "마무리",
+    "photo": null,
+    "title": "사기를 막는 기술로\n결제를 지킨 사람",
+    "points": [
+     "16살에 망명해 대학 시절 스타트업 4곳을 세우고, 실패한 뒤에도 실리콘밸리로 건너간 끈기",
+     "한 달 1,200만 달러가 새던 사기를 일그러진 글자 입력과 감시 프로그램 Igor로 막아 낸 기술",
+     "PayPal을 떠난 지 10년 만에 Affirm으로 결제 사업에 돌아와 두 번째 상장까지 이끈 실행력"
+    ],
+    "button": "지금 팔로우 →",
+    "photo_hint": "PayPal mafia Fortune 2007 Tosca",
+    "photo_note": "2007년 Fortune이 샌프란시스코 카페 Tosca에서 찍은 'PayPal 마피아' 사진"
+   }
+  ]
+ },
+ "photos": {
+  "01": {
+   "f": "49-paypal-levchin/01.jpg",
+   "w": 640,
+   "h": 480
+  },
+  "02": {
+   "f": "49-paypal-levchin/02.jpg",
+   "w": 502,
+   "h": 446
+  },
+  "03": {
+   "f": "49-paypal-levchin/03.jpg",
+   "w": 1206,
+   "h": 1536
+  },
+  "04": {
+   "f": "49-paypal-levchin/04.jpg",
+   "w": 539,
+   "h": 397
+  },
+  "05": {
+   "f": "49-paypal-levchin/05.jpg",
+   "w": 800,
+   "h": 512
+  },
+  "06": {
+   "f": "49-paypal-levchin/06.jpg",
+   "w": 1240,
+   "h": 1120
+  },
+  "07": {
+   "f": "49-paypal-levchin/07.jpg",
+   "w": 1240,
+   "h": 1120
+  },
+  "08": {
+   "f": "49-paypal-levchin/08.jpg",
+   "w": 1206,
+   "h": 1536
+  },
+  "09": {
+   "f": "49-paypal-levchin/09.jpg",
+   "w": 2000,
+   "h": 1240
+  },
+  "10": {
+   "f": "49-paypal-levchin/10.jpg",
+   "w": 600,
+   "h": 400
+  },
+  "11": {
+   "f": "49-paypal-levchin/11.jpg",
+   "w": 2048,
+   "h": 1365
+  },
+  "12": {
+   "f": "49-paypal-levchin/12.jpg",
+   "w": 1493,
+   "h": 2048
+  },
+  "13": {
+   "f": "49-paypal-levchin/13.jpg",
+   "w": 2000,
+   "h": 1655
+  }
+ },
+ "files": {},
+ "titles": [
+  "소련에서 온 망명 소년, / 페이팔을 만들다",
+  "사기꾼을 잡아 / 페이팔을 살린 남자",
+  "페이팔 마피아의 / 진짜 두뇌",
+  "이베이와 구글에 / 회사를 판 남자",
+  "페이팔을 지킨 / 숨은 천재 개발자"
+ ],
+ "caption": "PayPal이 사기로 한 달에 1,200만 달러를 잃던 때가 있었습니다.\n그 구멍을 막은 사람은 25살 CTO였습니다.\n\n1991년, 맥스 레브친은 가족과 함께 소련을 떠나 미국으로 망명했습니다.\n\n1998년, 피터 틸의 강의를 들은 다음 날 아침 첫 투자를 약속받았습니다.\n\n2000년, 일론 머스크와 Windows냐 Unix냐를 두고 맞섰고 팔씨름에서 졌습니다.\n\n2001년, 일그러진 글자 입력과 감시 프로그램 Igor로 사기 비율을 업계 평균의 절반 아래로 낮췄습니다.\n\n2002년, PayPal은 상장한 그해 eBay에 15억 달러에 팔렸습니다.\n\n2021년, 그가 세운 할부 결제 회사 Affirm이 나스닥에 상장했습니다.\n\n\"신용카드 산업은 연체료에 기대 있습니다.\" - 맥스 레브친\n\n여러분은 할부 결제와 신용카드 중 무엇을 더 쓰시나요?\n댓글로 알려 주세요.\n\n🔗 PayPal 마피아 시리즈. 함께 회사를 세운 이야기는 피터 틸 · PayPal·Palantir 편, 합병 상대 이야기는 일론 머스크 · PayPal 편, 다음은 리드 호프먼 · LinkedIn 편에서 이어집니다.\n\n#기업집중탐구 #PayPal마피아시리즈 #페이팔마피아 #맥스레브친 #페이팔 #PayPal #어펌 #핀테크\n",
+ "count": 14
+}

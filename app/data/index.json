@@ -1,5 +1,5 @@
 {
- "synced": "12/02 06:55",
+ "synced": "12/03 06:52",
  "episodes": [
   {
    "stem": "35-nexon",
@@ -72,6 +72,18 @@
    "name": "마틴 에버하드",
    "company": "테슬라",
    "version": "08be99692834"
+  },
+  {
+   "stem": "49-paypal-levchin",
+   "name": "맥스 레브친",
+   "company": "페이팔",
+   "version": "60a5ea553bf5"
+  },
+  {
+   "stem": "50-linkedin-hoffman",
+   "name": "리드 호프먼",
+   "company": "링크드인",
+   "version": "50b597a6d82e"
   }
  ],
  "promo": {
