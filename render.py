@@ -341,6 +341,9 @@ def ch8_check(ep, cap):
                 bad.append(f"{n}: 떠날 때 바로 앞 장이 '{prev}' → 성공담(정점·상장 등)을 앞에 (textbook 4장 끝 장)")
             body = s.get("body") or []
             last = body[-1] if body else ""
+            bl = len(" ".join(body))
+            if bl > 160 and not UE(s, "body"):   # 12/03 제작·게시: 떠날 때 본문 250자 넘어 4편 연속 렌더 넘침
+                bad.append(f"{n}: 떠날 때 본문 {bl}자 → 약 150자 안쪽, 2~3문장(끝 = 떠난 뒤 행보) (textbook 5장 길이)")
             if not re.search(r"뒤|이후|그 다음|떠난 다음|(19|20)\d\d년", last):
                 bad.append(f"{n}: 떠날 때 본문 끝에 떠난 뒤 행보 한 줄 없음 (textbook 4장 끝 장)")
     if cap:
