@@ -1375,6 +1375,99 @@
    }
   ]
  },
+ "[기업인] 맥스 레브친": {
+  "01": [
+   {
+    "id": "kix.k3i8khthpnib",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/49-paypal-levchin/made/c01-thiel-levchin.jpg",
+    "note": "1999~2002년 PayPal 시절 파티에서 왕관을 쓴 피터 틸(PayPal 공동 창업자, 왼쪽)과 PayPal 로고 티셔츠를 입은 맥스 레브친(정확한 날짜는 공개되지 않음, 일리노이대 공대)."
+   }
+  ],
+  "02": [
+   {
+    "id": "kix.73wopu5jbmwm",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/49-paypal-levchin/made/c02-refugee-1991.jpg",
+    "note": "1991년 미국으로 망명할 무렵 10대의 맥스 레브친과 소련 여권(일리노이대 공대 'The Making of Max Levchin')."
+   }
+  ],
+  "03": [
+   {
+    "id": "kix.wuda88i6geer",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/49-paypal-levchin/made/c03-fieldlink-1999.jpg",
+    "note": "1999년 1월 Fieldlink의 첫 회사 사진. 휴대기기용 보안 소프트웨어를 만들던 때로, 오른쪽 앞 갈색 재킷이 맥스 레브친이다(Sequoia Capital 'Crucible Moments')."
+   }
+  ],
+  "04": [
+   {
+    "id": "kix.j4tnprri8jer",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/49-paypal-levchin/made/c04-beam-money.jpg",
+    "note": "1999~2000년 PayPal 웹사이트의 'Beam Money' 화면. 이메일 주소와 금액만 넣으면 PayPal 회원이 아닌 사람에게도 돈을 보낼 수 있었다(Finovate, PayPal 10주년 글)."
+   }
+  ],
+  "05": [
+   {
+    "id": "kix.bz61bkcew0j",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/49-paypal-levchin/made/c05-thiel-musk.jpg",
+    "note": "2000년 무렵 PayPal 사무실의 피터 틸(PayPal 공동 창업자, 왼쪽)과 일론 머스크(X.com 창업자). 합병 뒤 두 사람 쪽 사람들이 시스템을 두고 맞섰다."
+   }
+  ],
+  "06": [
+   {
+    "id": "kix.k7zfrmopfscg",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/49-paypal-levchin/made/c06-newsweek-2001.png",
+    "note": "2001년 7월 16일 Newsweek 기사 'Busting the Web Bandits(웹 도적 잡기)' 화면. 러시아 해커들의 PayPal 사기와 레브친의 사기 대응 팀을 다뤘다(PayPal 보도 자료실 보관본)."
+   }
+  ],
+  "07": [
+   {
+    "id": "kix.51fntftgzjdr",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/49-paypal-levchin/made/c07-mit-2001.png",
+    "note": "2001년 12월 MIT Technology Review 기사 'Digital cash payoff' 화면. 26살 레브친이 암호학에 빠진 사연과 사기 감시 프로그램 Igor를 소개했다(PayPal 보도 자료실 보관본)."
+   }
+  ],
+  "08": [
+   {
+    "id": "kix.xwgvqqpyrwka",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/49-paypal-levchin/made/c08-nasdaq-cake-2002.jpg",
+    "note": "2002년 2월 15일 PayPal 상장 날 나스닥이 기념으로 보낸 케이크. 'NASDAQ Welcomes PayPal [Nasdaq: PYPL]'이라고 쓰여 있다(Sequoia Capital 'Crucible Moments')."
+   }
+  ],
+  "09": [
+   {
+    "id": "kix.dc3c77t0yrkn",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/49-paypal-levchin/made/c09-tr35-2002.png",
+    "note": "2002년 MIT Technology Review가 '35세 이하 혁신가'로 뽑은 맥스 레브친 소개 화면. 소속은 PayPal, 분야는 컴퓨터·전자 하드웨어로 적혀 있다(Innovators Under 35)."
+   }
+  ],
+  "10": [
+   {
+    "id": "kix.2uxj6dw9irs8",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/49-paypal-levchin/made/c10-slide.jpg",
+    "note": "2000년대 후반 Slide 로고가 찍힌 티셔츠를 입은 맥스 레브친. 그는 이 회사를 2010년 Google에 팔았다(일리노이대 공대 'The Making of Max Levchin')."
+   }
+  ],
+  "11": [
+   {
+    "id": "kix.8mrzuabg960c",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/49-paypal-levchin/made/c11-affirm-2021.jpg",
+    "note": "2021년 1월 Affirm 상장 무렵 노트북 화면에 띄운 Affirm 로고(Getty Images, Fortune 2021년 1월 12일 기사 사진)."
+   }
+  ],
+  "12": [
+   {
+    "id": "kix.fah2g77ufk4a",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/49-paypal-levchin/made/c12-levchin-2026.jpg",
+    "note": "2026년 7월 Semafor 인터뷰 'The CEO Signal'에 실린 Affirm CEO 맥스 레브친(인터뷰 표지 그림에서 인물 부분만 자름, 원본은 made/orig/)."
+   }
+  ],
+  "13": [
+   {
+    "id": "kix.nb5lws2v4h20",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/49-paypal-levchin/made/c13-paypal-mafia-2007.jpg",
+    "note": "2007년 Fortune이 샌프란시스코 카페 Tosca에서 찍은 'PayPal 마피아' 사진. 가운데 앞줄 피터 틸(PayPal 공동 창업자) 오른쪽 뒤가 맥스 레브친이고, 리드 호프먼(LinkedIn 창업자)·채드 헐리(YouTube 공동 창업자) 등이 함께 있다."
+   }
+  ]
+ },
  "[기업인] 앤디 루빈": {
   "01": [
    {
