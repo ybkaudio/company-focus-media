@@ -1,5 +1,5 @@
 {
- "synced": "12/03 06:52",
+ "synced": "12/04 06:47",
  "episodes": [
   {
    "stem": "35-nexon",
@@ -84,6 +84,18 @@
    "name": "리드 호프먼",
    "company": "링크드인",
    "version": "50b597a6d82e"
+  },
+  {
+   "stem": "51-youtube-karim",
+   "name": "자웨드 카림",
+   "company": "유튜브",
+   "version": "a3c992488b25"
+  },
+  {
+   "stem": "52-instagram-krieger",
+   "name": "마이크 크리거",
+   "company": "인스타그램",
+   "version": "f1395c75cb97"
   }
  ],
  "promo": {
