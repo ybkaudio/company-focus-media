@@ -1,0 +1,263 @@
+{
+ "company": "Instagram",
+ "company_ko": "인스타그램",
+ "person": "마이크 크리거",
+ "accent": "#E1306C",
+ "handle": "@company.focus",
+ "music": "Photograph – Weezer (2001년 곡, 사진 한 장을 올리는 앱 Instagram(05·06장)과 이어짐) / 없으면 검색어 'weezer photograph' / 대안: Instant Crush – Daft Punk (2013년 곡, 이름의 'instant(즉석)'와 이어짐)",
+ "caption": "엔지니어 3명이 사용자 1,400만 명을 감당했습니다.\n그중 한 명이 지금 Anthropic에서 Claude를 만듭니다.\n\n2004년, 마이크 크리거는 브라질 상파울루에서 스탠퍼드대로 유학을 왔습니다.\n\n2010년, 혼자 체크인 앱을 만들던 케빈 시스트롬에게 두 번째 사람으로 합류했습니다.\n\n같은 해, 두 사람은 기능을 거의 다 버리고 사진 앱 Instagram을 내놨습니다.\n\n2012년, Facebook이 직원 13명의 Instagram을 10억 달러에 사기로 했습니다.\n\n2024년, 크리거는 Anthropic의 최고제품책임자가 됐습니다.\n\n여러분이 Instagram에 처음 올린 사진은 무엇이었나요?\n댓글로 알려 주세요.\n\n🔗 Facebook 시리즈. 함께 Instagram을 세운 이야기는 케빈 시스트롬 · Instagram 편, Instagram을 사들인 이야기는 마크 저커버그 · Facebook 편에서 이어집니다.\n\n#기업집중탐구 #Facebook시리즈 #마이크크리거 #인스타그램 #Instagram #앤트로픽 #창업",
+ "slides": [
+  {
+   "type": "cover",
+   "photo": null,
+   "title": "",
+   "body": [
+    "기업집중탐구"
+   ],
+   "photo_note": "2012년 5월 뉴욕 웨비 어워드(인터넷 시상식)에 나온 마이크 크리거(왼쪽)와 케빈 시스트롬(Instagram 공동 창업자, 오른쪽)(Reuters 사진, PBS 기사).",
+   "photo_hint": "Mike Krieger in front of Instagram logo / 로고가 없어 아래에 로고 사진"
+  },
+  {
+   "index": "01 · 배경",
+   "when": "2004 · 18세",
+   "photo": null,
+   "title": "상파울루에서 온\n스탠퍼드 유학생",
+   "body": [
+    "마이크 크리거는 1986년 브라질 상파울루에서 태어났다.",
+    "2004년 학생 비자로 미국 스탠퍼드대에 들어와, 컴퓨터과학·심리학·언어학을 함께 배우는 상징체계학을 전공했다(백악관 블로그 2012, 크리거 본인 글).",
+    "그는 실리콘밸리 창업자들의 강연을 듣고 언젠가 회사를 만들고 싶어졌다고 적었다.",
+    "학교의 창업 프로그램 메이필드 펠로에서 케빈 시스트롬(케빈 시스트롬 · Instagram 편)을 알게 됐다(Stanford Daily 2013)."
+   ],
+   "photo_hint": "1) Mike Krieger Stanford 2004 / 2) Stanford Symbolic Systems / 3) Sao Paulo",
+   "photo_note": "2012년 1월 크리거가 백악관 블로그에 쓴 글. '나는 브라질 상파울루에서 태어났고, 2004년 스탠퍼드에 오려고 미국에 왔다'로 시작하는 대목(직접 캡처, 노란 표시는 덧붙임).",
+   "value": "회사 설립 전"
+  },
+  {
+   "index": "02 · 배경",
+   "when": "2008 · 22세",
+   "photo": null,
+   "title": "인스타그램보다\n오래 걸린 비자",
+   "body": [
+    "2008년 졸업한 그는 학생 비자로 1년을 일한 뒤, 채팅 서비스 회사 <Meebo>에서 디자이너 겸 엔지니어로 1년 반을 일했다(TechCrunch 2012).",
+    "외국인이 미국에 남아 일하려면 회사가 전문직 취업 비자(H-1B)를 신청해 줘야 했고, 그 비자도 추첨으로 정해졌다.",
+    "Meebo가 신청한 비자가 추첨에 붙어 그는 미국에 남을 수 있었다.",
+    "그는 뒤에 비자를 받는 데 Instagram을 만드는 것보다 오래 걸렸다고 말했다(Bloomberg 2015)."
+   ],
+   "photo_hint": "1) H-1B visa lottery / 2) Meebo office 2009 / 3) Mike Krieger visa",
+   "photo_note": "2015년 4월 Bloomberg 기사를 옮긴 미국이민위원회 글 '비자 받기가 Instagram 만들기보다 오래 걸렸다'의 화면(직접 캡처).",
+   "value": "회사 설립 전"
+  },
+  {
+   "index": "03 · 계기",
+   "when": "2010 · 24세",
+   "photo": null,
+   "title": "혼자였던 체크인 앱에\n합류한 두 번째 사람",
+   "body": [
+    "2010년 3월 시스트롬은 가는 곳을 친구에게 알리는 위치 체크인 앱 <Burbn>으로 투자사 Baseline Ventures와 Andreessen Horowitz에서 50만 달러를 받았다.",
+    "그때 Burbn은 시스트롬 혼자 만드는 회사였다(TechCrunch 2010).",
+    "2010년 5월 크리거가 Meebo를 나와 두 번째 사람으로 합류했다(백악관 블로그 2012).",
+    "두 사람은 샌프란시스코 부두 38번 창고의 공유 사무실에서 일했다."
+   ],
+   "photo_hint": "1) Burbn 2010 / 2) Pier 38 Dogpatch Labs 2010 / 3) Kevin Systrom Mike Krieger 2010",
+   "photo_note": "2010년 3월 5일 TechCrunch 기사 'Burbn's Funding Goes Down Smooth'의 화면. 'Burbn은 아직 시스트롬 혼자 하는 회사'라는 대목이 있다(직접 캡처).",
+   "value": "Burbn 가치 비공개(2010년 시드 50만 달러)"
+  },
+  {
+   "index": "04 · 방향 전환",
+   "when": "2010 · 24세",
+   "photo": null,
+   "title": "체크인은 버리고\n사진만 남기다",
+   "body": [
+    "Burbn은 기능이 많아 쓰기 어려웠고, 사용자는 체크인보다 사진을 올리는 데 더 많이 썼다(TechCrunch 2012).",
+    "두 사람은 다른 사진 앱을 살폈다.",
+    "필터가 멋진 Hipstamatic은 사진을 나누기 어려웠고, Facebook은 나누기 쉬웠지만 휴대폰 사진이 볼품없었다.",
+    "그래서 Burbn의 기능을 거의 다 버리고, 찍고 필터를 입혀 올리기까지 세 번 누르면 되는 사진 앱만 남겼다."
+   ],
+   "photo_hint": "1) Burbn app screenshot 2010 / 2) Hipstamatic 2010 / 3) Instagram prototype",
+   "photo_note": "2010년 무렵 위치 체크인 앱 Burbn의 화면. 체크인·계획·사진이 한 피드에 섞여 있다(케빈 시스트롬 편 예비 사진).",
+   "value": "회사 가치 비공개"
+  },
+  {
+   "index": "05 · 창업",
+   "when": "2010 · 24세",
+   "photo": null,
+   "title": "첫 인스타그램 사진을\n올린 사람",
+   "body": [
+    "새 앱의 이름은 즉석카메라(instant camera)와 전보(telegram)를 합친 <Instagram>이었다(Wikipedia).",
+    "2010년 7월 16일 크리거는 시험판으로 사무실 앞 사우스비치 항구 사진을 올렸고, 이것이 Instagram에 올라온 첫 사진으로 남았다(Wikipedia).",
+    "사진 속 항구는 두 사람이 일하던 부두 38번 창고 바로 앞이었다."
+   ],
+   "photo_hint": "1) first Instagram photo South Beach Harbor 2010 / 2) Instagram app 2010 / 3) Instagram founders 2010",
+   "photo_note": "2010년 iPhone 4에 띄운 초기 Instagram 앱 화면(케빈 시스트롬 편 예비 사진).",
+   "value": "회사 가치 비공개(외부 투자 전)"
+  },
+  {
+   "index": "06 · 첫 성과",
+   "when": "2010 · 24세",
+   "photo": null,
+   "title": "첫날 2만 5,000명,\n멈춰 선 서버",
+   "body": [
+    "2010년 10월 6일 App Store에 나온 Instagram은 첫날 2만 5,000명이 내려받았다.",
+    "서버가 계속 멈춰 두 사람은 새벽 6시까지 서버를 붙잡았다(TechCrunch 2012).",
+    "크리거는 서버가 언제 넘어질지 몰라 저녁 자리에도 노트북을 들고 다녔다(TechCrunch 2012)."
+   ],
+   "photo_hint": "1) Instagram launch October 2010 / 2) Instagram filters 2010 / 3) App Store 2010 Instagram",
+   "photo_note": "초기 Instagram의 필터 고르기 화면. 아래 줄의 필터(Normal·Amaro·Rise 등)를 눌러 사진 분위기를 바꿨다(2011년 무렵, 케빈 시스트롬 편 예비 사진).",
+   "value": "회사 가치 비공개(외부 투자 전)"
+  },
+  {
+   "index": "07 · 투자",
+   "when": "2011 · 25세",
+   "photo": null,
+   "title": "수익보다 성장 먼저,\n700만 달러의 조건",
+   "body": [
+    "2011년 2월 Instagram은 투자사 Benchmark가 이끈 700만 달러를 받았고, 회사 가치는 약 2,000만 달러였다(Wikipedia).",
+    "Benchmark 파트너 맷 콜러(전 Facebook 임원)는 광고 없이 사용자가 저절로 늘어나는 것을 보고 투자했다(TechCrunch 2012).",
+    "그는 돈 버는 방법보다 사용자를 늘리는 데 먼저 힘쓰라고 조언했다.",
+    "출시 석 달이 안 돼 사용자는 100만 명을 넘었다(TechCrunch 2011)."
+   ],
+   "photo_hint": "1) Instagram Benchmark Series A 2011 / 2) Matt Cohler Instagram / 3) Instagram office 2011",
+   "photo_note": "2011년 2월 2일 TechCrunch 기사 'Instagram이 Benchmark가 이끈 700만 달러 투자를 받다'의 화면(직접 캡처).",
+   "value": "회사 가치 약 2,000만 달러(2011년 2월 투자 기준)"
+  },
+  {
+   "index": "08 · 성장",
+   "when": "2011 · 25세",
+   "photo": null,
+   "title": "엔지니어 3명이\n1,400만 명을 버티다",
+   "body": [
+    "2011년 12월 Instagram 사용자는 1,400만 명이었고, 서버를 맡은 엔지니어는 크리거를 포함해 3명뿐이었다(Instagram 엔지니어링 블로그).",
+    "서버를 직접 사지 않고 Amazon의 클라우드 서버를 빌려 썼다.",
+    "새 기술을 들이기보다 검증된 도구만 골라 단순하게 짜고, 서버 상태를 늘 재서 문제를 먼저 찾았다.",
+    "사람을 늘리지 않고 사용자 증가를 따라간 방법이었다."
+   ],
+   "photo_hint": "1) What Powers Instagram 2011 / 2) Mike Krieger scaling talk / 3) Instagram engineers 2011",
+   "photo_note": "2013년 Facebook 기술 행사 Data@Scale에서 크리거가 '작은 팀으로 빠르게 커지는 회사의 저장 시스템'을 발표하는 장면(YouTube 영상).",
+   "value": "회사 가치 약 2,000만 달러(2011년 2월 투자 기준)"
+  },
+  {
+   "index": "09 · 매각",
+   "when": "2012 · 26세",
+   "photo": null,
+   "title": "투자받은 지 일주일,\n몸값이 두 배가 되다",
+   "body": [
+    "2012년 4월 투자사 Sequoia가 Instagram을 5억 달러로 평가해 5,000만 달러를 넣기로 했다.",
+    "일주일 뒤인 4월 9일 Facebook이 현금과 주식 10억 달러에 Instagram을 사기로 했다.",
+    "이때 직원은 13명, 크리거의 지분은 약 10%로 약 1억 달러어치였다(Wired 보도, TechCentral)."
+   ],
+   "photo_hint": "1) Facebook Instagram acquisition April 2012 / 2) Facebook Instagram logos / 3) Zuckerberg Systrom 2012",
+   "photo_note": "2012년 4월 9일 Facebook의 Instagram 인수 발표 날, 노트북에 띄운 Facebook 안의 Instagram 페이지(NBC News 사진).",
+   "value": "회사 가치 10억 달러(2012년 4월 Facebook 인수 발표)"
+  },
+  {
+   "index": "10 · 위기",
+   "when": "2012 · 26세",
+   "photo": null,
+   "title": "주가가 떨어지자\n줄어든 인수 가격",
+   "body": [
+    "인수 대금의 대부분은 Facebook 주식이었다.",
+    "2012년 5월 상장한 Facebook 주가가 떨어지면서, 8월 인수를 마쳤을 때 값은 줄어 있었다.",
+    "Facebook 공시에 따르면 인수 가격은 현금 3억 달러와 주식을 합친 5억 2,100만 달러였고, 직원 몫으로 3년에 걸쳐 받는 주식 1억 9,400만 달러가 따로 있었다(Facebook 2012년 3분기 보고서).",
+    "둘을 합쳐 약 7억 1,500만 달러였다."
+   ],
+   "photo_hint": "1) Facebook 10-Q Q3 2012 Instagram / 2) Facebook IPO May 2012 / 3) Instagram acquisition closed August 2012",
+   "photo_note": "2012년 3분기 Facebook 분기 보고서(미국 증권거래위원회 제출) 중 'Instagram 인수를 마쳤고 총 인수 가격은 5억 2,100만 달러'라는 대목(직접 캡처, 노란 표시는 덧붙임).",
+   "value": "회사 가치 약 7억 1,500만 달러(2012년 8월 인수 완료 때)"
+  },
+  {
+   "index": "11 · 정점",
+   "when": "2018 · 32세",
+   "photo": null,
+   "title": "월 사용자 10억 명을\n넘긴 인스타그램",
+   "body": [
+    "크리거가 최고기술책임자로 있는 동안 Instagram의 엔지니어는 3명에서 450명 넘게 늘었다(Anthropic 2024).",
+    "2018년 6월 Instagram의 월 사용자는 10억 명을 넘었다(TechCrunch 2018).",
+    "같은 달 Bloomberg Intelligence는 Instagram이 따로 상장했다면 회사 가치가 1,000억 달러를 넘는다고 추정했다.",
+    "Facebook이 낸 인수 가격의 약 100배였다(Fortune 2018)."
+   ],
+   "photo_hint": "1) Instagram 1 billion users June 2018 / 2) IGTV launch 2018 / 3) Mike Krieger 2018",
+   "photo_note": "2018년 6월 20일 Instagram이 월 사용자 10억 명을 밝힌 IGTV 발표 무대의 케빈 시스트롬(Instagram 공동 창업자)(케빈 시스트롬 편 예비 사진).",
+   "value": "회사 가치 약 1,000억 달러(2018년 6월 Bloomberg Intelligence 추정)"
+  },
+  {
+   "index": "12 · 떠날 때",
+   "when": "2018 · 32세",
+   "photo": null,
+   "type": "stats",
+   "title": "독립을 잃어 가던\n회사를 떠나다",
+   "body": [
+    "2018년 9월 크리거와 시스트롬은 함께 회사를 떠났고, 언론은 Facebook이 운영에 간섭을 늘린 것을 이유로 꼽았다(TechCrunch 2018).",
+    "떠난 뒤 2020년 그는 미국 주별 코로나 확산 속도를 보여 주는 사이트 Rt.live를 만들었다."
+   ],
+   "photo_hint": "1) Mike Krieger Kevin Systrom 2018 / 2) Instagram founders resign 2018 / 3) Mike Krieger 2018",
+   "photo_note": "2018년 무렵의 마이크 크리거(왼쪽)와 케빈 시스트롬(Instagram 공동 창업자, 오른쪽). 'We are Founders for Change' 카드를 들고 있다(케빈 시스트롬 편 예비 사진).",
+   "stats": [
+    {
+     "cap": "떠날 때 회사 가치 (2018년 6월 Bloomberg Intelligence 추정)",
+     "num": "1,000",
+     "unit": "억 달러"
+    },
+    {
+     "cap": "합류(2010년 5월)부터 떠날 때(2018년 9월)까지",
+     "num": "8",
+     "unit": "년"
+    }
+   ]
+  },
+  {
+   "index": "13 · 그 뒤",
+   "when": "2023 · 37세",
+   "photo": null,
+   "title": "AI 뉴스 앱,\n1년 만에 접다",
+   "body": [
+    "2023년 1월 31일 두 사람은 AI가 사용자 취향에 맞는 기사를 골라 주는 뉴스 앱 <Artifact>를 내놨다.",
+    "2024년 1월 그들은 시장이 생각보다 작다며 서비스를 접기로 했다(The Verge).",
+    "3월 포털 Yahoo가 Artifact의 기술을 사들여 자기 뉴스 앱에 넣었다(Hustle Fund)."
+   ],
+   "photo_hint": "1) Artifact app 2023 / 2) Mike Krieger Code Conference 2023 / 3) Artifact shutdown 2024",
+   "photo_note": "2023년 9월 Vox Media의 Code Conference 무대에서 말하는 Artifact 공동 창업자 마이크 크리거(TechCrunch 사진).",
+   "value": "Artifact 가치 비공개"
+  },
+  {
+   "index": "14 · 그 뒤",
+   "when": "2024 · 38세",
+   "photo": null,
+   "title": "인스타그램 공동 창업자,\n클로드를 맡다",
+   "body": [
+    "2024년 5월 15일 AI 회사 <Anthropic>은 크리거를 최고제품책임자로 데려왔다.",
+    "Anthropic은 그가 Instagram 엔지니어를 450명 넘게 키우며 10억 명이 쓰는 제품을 만든 경험을 보고 데려왔다고 밝혔다(Anthropic 발표).",
+    "그는 AI 챗봇 <Claude>의 앱과 기업용 제품을 맡았다."
+   ],
+   "photo_hint": "1) Mike Krieger Anthropic 2024 / 2) Code with Claude 2025 keynote / 3) Claude app 2024",
+   "photo_note": "2025년 5월 Anthropic 개발자 행사 Code with Claude 기조연설 무대의 마이크 크리거. 화면에 '최고제품책임자(Chief Product Officer)'가 떠 있다(YouTube 영상).",
+   "value": "Anthropic 가치 비공개"
+  },
+  {
+   "index": "15 · 그 뒤",
+   "when": "2026 · 40세",
+   "photo": null,
+   "title": "다시 작은 팀으로,\n실험 제품을 만들다",
+   "body": [
+    "2026년 1월 Anthropic은 실험 제품을 만드는 조직 <Anthropic Labs>를 만들었고, 크리거는 최고제품책임자 자리를 에이미 보라에게 넘기고 이곳으로 옮겼다.",
+    "Anthropic은 Labs에서 나온 코딩 도구 Claude Code가 연구용 미리보기에서 6개월 만에 10억 달러 규모 제품이 됐다고 밝혔다(Anthropic 발표)."
+   ],
+   "photo_hint": "1) Anthropic Labs 2026 / 2) Mike Krieger AI Engineer 2026 / 3) Claude Code 2026",
+   "photo_note": "2026년 AI Engineer World's Fair에서 'Labs에서 배운 것'을 발표한 마이크 크리거(Anthropic)(YouTube 영상 첫 화면).",
+   "value": "Anthropic 가치 비공개"
+  },
+  {
+   "type": "outro",
+   "index": "마무리",
+   "photo": null,
+   "title": "보이지 않는 곳에서\n10억 명의 앱을 받친 사람",
+   "points": [
+    "출시 첫날 서버가 멈추자 새벽 6시까지 붙잡고, 저녁 자리에도 노트북을 들고 다닌 책임감",
+    "엔지니어 3명으로 사용자 1,400만 명을 감당하게 한 단순한 설계",
+    "체크인 앱 Burbn의 기능을 거의 다 버리고 사용자가 많이 쓰던 사진만 남긴 판단"
+   ],
+   "button": "지금 팔로우 →",
+   "photo_hint": "Instagram founders Stanford 2013",
+   "photo_note": "2013년 11월 두 사람이 처음 만난 스탠퍼드대로 돌아와 Instagram 이야기를 나누는 케빈 시스트롬(가운데)과 마이크 크리거(오른쪽)(Stanford Daily 사진)."
+  }
+ ]
+}
