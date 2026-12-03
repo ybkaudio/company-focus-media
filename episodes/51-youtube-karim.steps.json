@@ -2,7 +2,7 @@
  "stem": "51-youtube-karim",
  "title": "자웨드 카림 · YouTube",
  "account": "kiupin",
- "step": 8,
+ "step": 9,
  "history": [
   {
    "step": 2,
@@ -32,6 +32,11 @@
    "step": 7,
    "done_at": "2026-12-04 00:46",
    "checked": 6
+  },
+  {
+   "step": 8,
+   "done_at": "2026-12-04 00:55",
+   "checked": 9
   }
  ]
 }
