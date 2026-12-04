@@ -1,0 +1,32 @@
+{
+ "stem": "53-atari-bushnell",
+ "title": "놀런 부슈널 · Atari",
+ "account": "kiupin",
+ "step": 7,
+ "history": [
+  {
+   "step": 2,
+   "done_at": "2026-12-05 00:08"
+  },
+  {
+   "step": 3,
+   "done_at": "2026-12-05 00:31",
+   "checked": 3
+  },
+  {
+   "step": 4,
+   "done_at": "2026-12-05 00:31",
+   "checked": 4
+  },
+  {
+   "step": 5,
+   "done_at": "2026-12-05 00:31",
+   "checked": 5
+  },
+  {
+   "step": 6,
+   "done_at": "2026-12-05 00:31",
+   "checked": 5
+  }
+ ]
+}
