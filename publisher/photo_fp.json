@@ -1808,6 +1808,258 @@
    }
   ]
  },
+ "[기업인] 놀런 부슈널": {
+  "01": [
+   {
+    "id": "kix.hp7wu4mo983r",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/53-atari-bushnell/made/c01-cover-aarp-2022.jpg",
+    "note": "2022년 Pong 50주년 무렵 'ATARI' 티셔츠를 입고 첫 Pong 오락기 옆에 선 놀런 부슈널(AARP 기사 사진)."
+   },
+   {
+    "id": "kix.8d6xi012jdov",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Atari_Official_2012_Logo.svg/1280px-Atari_Official_2012_Logo.svg.png",
+    "note": "Atari 로고(2012년부터 쓰는 공식 로고, 1972년 처음 만든 모양과 같음)."
+   }
+  ],
+  "02": [
+   {
+    "id": "kix.be1uhp3gvaxt",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Fresh_water_bathing%2C_Lagoon%2C_fun_spot_of_Utah_%2875925%29.jpg",
+    "note": "1930~1940년대 유타 Lagoon 놀이공원의 물놀이장을 그린 그림엽서. 부슈널이 대학 시절 게임 코너를 맡은 놀이공원이다(위키미디어 공용)."
+   }
+  ],
+  "03": [
+   {
+    "id": "kix.fssndpu69keo",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/53-atari-bushnell/made/c03-spacewar-pdp1.jpg",
+    "note": "1962년 무렵 MIT의 PDP-1 컴퓨터로 Spacewar!를 하는 댄 에드워즈(왼쪽, Spacewar! 공동 개발자)와 피터 샘슨(오른쪽, MIT 학생 프로그래머)(Computer History Museum 소장)."
+   }
+  ],
+  "04": [
+   {
+    "id": "kix.ab4ue13v33j7",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Computer_Space_%281971%29_-_Nov_27%2C_1971_Cash_Box_advert.png",
+    "note": "1971년 11월 27일 오락기 업계지 Cash Box에 실린 Computer Space 광고. 'Nutting Associates가 또 해냈다'는 문구가 있다."
+   }
+  ],
+  "05": [
+   {
+    "id": "kix.y25pm55oh6x4",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/53-atari-bushnell/made/c05-founders-pong-1972.jpg",
+    "note": "1970년대 초 Pong 오락기 옆에 선 Atari 창업 멤버. 왼쪽부터 테드 대브니(Atari 공동 창업자), 놀런 부슈널, 프레드 마린시크(초기 직원), 앨런 알콘(Atari 첫 엔지니어)(Computer History Museum 소장)."
+   }
+  ],
+  "06": [
+   {
+    "id": "kix.ffs6tis39lw7",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/53-atari-bushnell/made/c06-pong-flyer-1972.jpg",
+    "note": "1972년 Atari의 Pong 홍보 전단. 'Atari Corporation, Syzygy 설계'라는 문구와 오락기 사진이 있다(Computer History Museum 소장)."
+   }
+  ],
+  "07": [
+   {
+    "id": "kix.rnfb9pcajjmz",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Pong_prototype.jpg",
+    "note": "1972년 Andy Capp's Tavern에 처음 놓였던 Pong 시제품 기계(Computer History Museum 전시)."
+   }
+  ],
+  "08": [
+   {
+    "id": "kix.qfyspetxar28",
+    "src": "https://upload.wikimedia.org/wikipedia/en/e/ec/Tank_%28arcade_game%29.jpg",
+    "note": "1974년 Kee Games가 내놓은 오락기 Tank의 전단. 왼쪽 위에 'New from Kee Games' 문구가 있다."
+   }
+  ],
+  "09": [
+   {
+    "id": "kix.84ky22he60qz",
+    "src": "https://upload.wikimedia.org/wikipedia/en/6/6c/Gran_Trak_10_photo.jpg",
+    "note": "1974년 Atari가 내놓은 경주 게임 Gran Trak 10 오락기. 운전대와 변속 손잡이가 달려 있다."
+   }
+  ],
+  "10": [
+   {
+    "id": "kix.3d2508kymbyo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/2/26/TeleGames-Atari-Pong.jpg",
+    "note": "1975년 Sears가 Tele-Games 상표로 판 가정용 Pong 기계. 아래에 Atari 로고가 있다."
+   }
+  ],
+  "11": [
+   {
+    "id": "kix.69objfe0y9xj",
+    "src": "https://upload.wikimedia.org/wikipedia/en/7/7a/BreakOut_arcadeflyer.png",
+    "note": "1976년 Atari가 내놓은 오락기 Breakout의 전단."
+   }
+  ],
+  "12": [
+   {
+    "id": "kix.gpd1i9yal83c",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/d/da/Atari_2600_Prototype_at_CHM.jpg",
+    "note": "1976년 무렵 Atari가 만든 가정용 게임기 시제품(개발 이름 Stella)(Computer History Museum 전시). Warner에 회사를 판 돈으로 개발을 마쳤다."
+   }
+  ],
+  "13": [
+   {
+    "id": "kix.58t3988hitwa",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/53-atari-bushnell/made/c13-atari-vcs.jpg",
+    "note": "1977년 나온 Atari VCS(뒤의 Atari 2600). 스위치 6개와 나뭇결 무늬가 있는 첫 모델이다(IEEE Spectrum 사진)."
+   }
+  ],
+  "14": [
+   {
+    "id": "kix.9szbulocy8mj",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/53-atari-bushnell/made/c14-kassar.jpg",
+    "note": "1979~1983년 무렵 Atari 800 컴퓨터 옆의 레이 카사르(뒤의 Atari CEO, 왼쪽)와 다이앤 파인스타인(당시 샌프란시스코 시장)(RePlay Magazine)."
+   }
+  ],
+  "15": [
+   {
+    "id": "kix.7oi2gtab10q3",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/53-atari-bushnell/made/c15-bushnell-pizza-time.jpg",
+    "note": "Pizza Time Theatre 시절(1977~1984년) 매장에서 피자를 든 놀런 부슈널(Vice 기사 사진)."
+   }
+  ],
+  "16": [
+   {
+    "id": "kix.90pgi9edh6at",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/53-atari-bushnell/made/c16-pizza-time-band.jpg",
+    "note": "1977년 문을 연 Pizza Time Theatre(지금의 Chuck E. Cheese) 무대에 섰던 로봇 인형들(IEEE Spectrum 기사 사진)."
+   }
+  ],
+  "17": [
+   {
+    "id": "kix.fcdgao6db7ad",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/53-atari-bushnell/made/c17-bushnell-2013.jpg",
+    "note": "2013년 유타대 동문지 Continuum 기사에 실린 놀런 부슈널."
+   }
+  ]
+ },
+ "[기업인] 구타라기 켄": {
+  "01": [
+   {
+    "id": "kix.ijmtqrhtt92i",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/54-playstation-kutaragi/made/c01-cover-tgs-2024.jpg",
+    "note": "2024년 9월 도쿄게임쇼 행사 무대에서 말하는 구타라기 켄(AFP 사진, Gulf Today 게재)."
+   },
+   {
+    "id": "kix.9rhegf7itn06",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/PlayStation_logo_and_wordmark.svg/1280px-PlayStation_logo_and_wordmark.svg.png",
+    "note": "PlayStation 로고(1994년 첫 PlayStation 때부터 쓴 모양)."
+   }
+  ],
+  "02": [
+   {
+    "id": "kix.swjym6lsd413",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Uec_koudou.jpg",
+    "note": "구타라기가 1970년대에 전자공학을 공부한 도쿄 전기통신대학의 강당(위키미디어 공용, 촬영 연도 미상)."
+   }
+  ],
+  "03": [
+   {
+    "id": "kix.xu8cksmo0332",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Nintendo-Famicom-Console-Set-FL.png",
+    "note": "1983년 일본에서 나온 닌텐도 Famicom(패밀리 컴퓨터) 게임기와 컨트롤러."
+   }
+  ],
+  "04": [
+   {
+    "id": "kix.7jaoj5ia170t",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/7/79/S-SMP_01.jpg",
+    "note": "구타라기가 설계한 Super Famicom의 소리 칩 S-SMP. 'Nintendo'와 'SONY', '©Nintendo '89'가 함께 찍혀 있다."
+   }
+  ],
+  "05": [
+   {
+    "id": "kix.2xrut6ftfsp",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/54-playstation-kutaragi/made/c05-nintendo-playstation-prototype.png",
+    "note": "1991년 무렵 Sony와 닌텐도가 함께 만든 'Play Station' 시제품. 위에 Super Famicom 게임팩 구멍, 앞에 CD 넣는 곳이 있다(Game Informer 사진)."
+   }
+  ],
+  "06": [
+   {
+    "id": "kix.t132szy4o84q",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/6/6b/CD-i-910-Console-Set.jpg",
+    "note": "1991년 Philips가 내놓은 CD 게임·영상 기기 CD-i. 닌텐도는 Sony 대신 이 회사와 손잡았다."
+   }
+  ],
+  "07": [
+   {
+    "id": "kix.et1ithcskuav",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/54-playstation-kutaragi/made/c07-ohga-1990s.jpg",
+    "note": "1990년대 초 Sony의 MD(미니디스크) 플레이어를 든 오가 노리오(당시 Sony 사장)(AP 사진, Honolulu Star-Advertiser 게재)."
+   }
+  ],
+  "08": [
+   {
+    "id": "kix.gaiarrfedtmm",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Sony_Computer_Entertainment_Logo.png",
+    "note": "1993년 세운 Sony Computer Entertainment(SCE)의 로고."
+   }
+  ],
+  "09": [
+   {
+    "id": "kix.ptp1k0y28hw3",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/54-playstation-kutaragi/made/c09-playstation-cd.png",
+    "note": "첫 PlayStation 게임 CD. 읽는 면을 검게 만들어 일반 음악 CD와 구별했다(1994년 무렵, Game Informer 사진)."
+   }
+  ],
+  "10": [
+   {
+    "id": "kix.adk1qcugo9y0",
+    "src": "https://upload.wikimedia.org/wikipedia/en/9/9e/PlayStation-SCPH-1000-with-Controller.png",
+    "note": "1994년 12월 일본에서 처음 나온 PlayStation(모델 SCPH-1000)과 컨트롤러."
+   }
+  ],
+  "11": [
+   {
+    "id": "kix.rv1ovigutoss",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/54-playstation-kutaragi/made/c11-e3-1995-race.png",
+    "note": "1995년 5월 E3에서 PlayStation 미국 값 299달러를 발표하는 스티브 레이스(당시 SCE 미국 법인 대표)(행사 영상 화면, heise 게재)."
+   }
+  ],
+  "12": [
+   {
+    "id": "kix.p636i34370cg",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/54-playstation-kutaragi/made/c12-e3-playstation-booth.jpg",
+    "note": "1990년대 후반 미국 게임 박람회 E3의 PlayStation 전시장. 인기 게임 캐릭터 크래시 밴디쿳·파라파 인형이 서 있다(Push Square 사진)."
+   }
+  ],
+  "13": [
+   {
+    "id": "kix.2fw6g5xiggz2",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/54-playstation-kutaragi/made/c13-ps2.jpg",
+    "note": "2000년 나온 PlayStation 2와 그 게임들(Time Extension 사진)."
+   }
+  ],
+  "14": [
+   {
+    "id": "kix.ju80shgrjtvb",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/c/cb/PS3s_and_controllers_at_E3_2006.jpg",
+    "note": "2006년 5월 E3에 전시된 PlayStation 3와 컨트롤러."
+   }
+  ],
+  "15": [
+   {
+    "id": "kix.ag9dzsru998m",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/1/10/Howard_Stringer.jpg",
+    "note": "2000년대 Sony CEO 시절의 하워드 스트링어(위키미디어 공용)."
+   }
+  ],
+  "16": [
+   {
+    "id": "kix.2soac1s9pqjz",
+    "src": "https://raw.githubusercontent.com/ybkaudio/company-focus-media/main/episodes/54-playstation-kutaragi/made/c16-kutaragi-ps3-launch-2006.jpg",
+    "note": "2006년 11월 11일 도쿄 전자상가 PlayStation 3 출시 행사의 구타라기 켄(AFP 사진, NBC News 게재)."
+   }
+  ],
+  "17": [
+   {
+    "id": "kix.7e1o3nm9wupt",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/3/31/Ken_Kutaragi_-_Game_Developers_Choice_Awards_2014_%28cropped%29.jpg",
+    "note": "2014년 3월 게임개발자회의(GDC) 시상식에서 평생 공로상을 받은 구타라기 켄."
+   }
+  ]
+ },
  "[기업인] 앤디 루빈": {
   "01": [
    {

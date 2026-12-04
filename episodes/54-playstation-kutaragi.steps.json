@@ -2,7 +2,7 @@
  "stem": "54-playstation-kutaragi",
  "title": "구타라기 켄 · PlayStation",
  "account": "kiupin",
- "step": 7,
+ "step": 9,
  "history": [
   {
    "step": 2,
@@ -27,6 +27,16 @@
    "step": 6,
    "done_at": "2026-12-05 00:31",
    "checked": 5
+  },
+  {
+   "step": 7,
+   "done_at": "2026-12-05 00:39",
+   "checked": 6
+  },
+  {
+   "step": 8,
+   "done_at": "2026-12-05 00:39",
+   "checked": 9
   }
  ]
 }
