@@ -1,262 +1,268 @@
 {
- "company": "Atari",
- "company_ko": "아타리",
- "person": "놀런 부슈널",
- "accent": "#E4202E",
- "handle": "@company.focus",
- "music": "Coin-Operated Boy – The Dresden Dolls (2003년 곡, 동전을 넣어야 움직이는 기계를 노래함. 동전이 넘쳐 멈춘 첫 Pong 기계(07장)와 이어짐) / 없으면 검색어 'dresden dolls coin operated boy' / 대안: Pac-Man Fever – Buckner & Garcia (1982년 곡, Atari가 연 오락실 열풍을 노래함)",
- "caption": "동전이 넘쳐서 게임기가 멈췄습니다.\n500달러로 세운 회사는 4년 뒤 2,800만 달러에 팔렸습니다.\n\n1971년, 놀런 부슈널의 첫 동전 게임기 Computer Space는 손님들에게 너무 어려웠습니다.\n\n1972년, 그는 동료와 250달러씩 내 Atari를 세우고 탁구 게임 Pong을 내놨습니다.\n\n1975년, 백화점 Sears가 집에서 하는 Pong 15만 대를 주문했습니다.\n\n1976년, Warner Communications가 Atari를 2,800만 달러에 샀습니다.\n\n1979년, 그는 피자 가게 하나의 권리만 사서 Atari를 떠났습니다. 그 가게가 지금의 Chuck E. Cheese입니다.\n\n여러분이 처음 해 본 비디오게임은 무엇이었나요?\n댓글로 알려 주세요.\n\n🔗 Atari 직원이던 스티브 잡스와 친구 스티브 워즈니악의 이야기는 스티브 워즈니악 · Apple 편에서 볼 수 있습니다.\n\n#기업집중탐구 #놀런부슈널 #아타리 #Atari #퐁 #비디오게임 #창업 #창업스토리",
- "slides": [
-  {
-   "type": "cover",
-   "photo": null,
-   "title": "",
-   "body": [
-    "기업집중탐구"
-   ],
-   "photo_note": "2022년 Pong 50주년 무렵 'ATARI' 티셔츠를 입고 첫 Pong 오락기 옆에 선 놀런 부슈널(AARP 기사 사진).",
-   "photo_hint": "Nolan Bushnell with Atari logo / Pong cabinet (AARP 2022) / COVER LOGO: Atari 로고 따로"
-  },
-  {
-   "index": "01 · 배경",
-   "when": "1962 · 19세",
-   "photo": null,
-   "title": "놀이공원 게임 코너를\n맡은 대학생",
-   "body": [
-    "놀런 부슈널은 1943년 미국 유타주에서 태어났다.",
-    "대학 시절 그는 여름마다 유타의 놀이공원 <Lagoon>에서 일했다(Wikipedia, 유타대 동문지 Continuum 2013).",
-    "일을 시작하고 두 시즌 만에 공 던지기·사격 같은 게임 코너 전체를 맡는 관리자가 됐다(Wikipedia, EBSCO).",
-    "손님이 돈을 내고 게임을 하는 사업을 그는 이곳에서 처음 맡아 운영했다."
-   ],
-   "photo_hint": "1) Nolan Bushnell Lagoon 1960s / 2) Lagoon amusement park midway 1960s / 3) Lagoon postcard",
-   "photo_note": "1930~1940년대 유타 Lagoon 놀이공원의 물놀이장을 그린 그림엽서. 부슈널이 대학 시절 게임 코너를 맡은 놀이공원이다(위키미디어 공용).",
-   "value": "회사 설립 전"
-  },
-  {
-   "index": "02 · 계기",
-   "when": "1965 · 22세",
-   "photo": null,
-   "title": "대학 컴퓨터에서 만난\n우주 전쟁 게임",
-   "body": [
-    "1960년대 중반 유타대 전기공학과 학생이던 그는 학교 대형 컴퓨터로 두 사람이 우주선을 몰아 서로 쏘는 게임 <Spacewar!>를 했다(Continuum 2013, EBSCO).",
-    "졸업 뒤 그는 녹음·영상 장비 회사 <Ampex>에 엔지니어로 들어가 동료 테드 대브니를 만났다(Wikipedia).",
-    "그는 대브니를 스탠퍼드대 인공지능 연구소에 데려가 Spacewar!를 보여 줬고, 두 사람은 이 게임을 본뜬 동전 게임기를 만들기로 했다(Wikipedia)."
-   ],
-   "photo_hint": "1) Spacewar PDP-1 1962 players / 2) University of Utah computer 1960s / 3) Ampex 1968",
-   "photo_note": "1962년 무렵 MIT의 PDP-1 컴퓨터로 Spacewar!를 하는 댄 에드워즈(왼쪽, Spacewar! 공동 개발자)와 피터 샘슨(오른쪽, MIT 학생 프로그래머)(Computer History Museum 소장).",
-   "value": "회사 설립 전"
-  },
-  {
-   "index": "03 · 실수",
-   "when": "1971 · 28세",
-   "photo": null,
-   "title": "게임 하나에\n설명서를 읽어야 했다",
-   "body": [
-    "1971년 두 사람은 Spacewar!를 본뜬 동전 게임기 <Computer Space>를 만들어 오락기 회사 <Nutting Associates>에 넘겼다(Wikipedia, Continuum).",
-    "약 1,500대가 만들어졌지만(Wikipedia), 우주선을 돌리고 밀고 쏘는 버튼이 여럿이라 술집 손님들에게는 너무 어려웠다(Wikipedia).",
-    "부슈널은 게임 하나 하려고 백과사전 같은 설명서를 읽고 싶어 하는 사람은 없었다고 돌아봤다(Game Developer)."
-   ],
-   "photo_hint": "1) Computer Space 1971 cabinet / 2) Computer Space Cash Box ad 1971 / 3) Nutting Associates",
-   "photo_note": "1971년 11월 27일 오락기 업계지 Cash Box에 실린 Computer Space 광고. 'Nutting Associates가 또 해냈다'는 문구가 있다.",
-   "value": "회사 설립 전"
-  },
-  {
-   "index": "04 · 창업",
-   "when": "1972 · 29세",
-   "photo": null,
-   "title": "250달러씩 모아\n세운 아타리",
-   "body": [
-    "1972년 부슈널과 대브니는 250달러씩 내고 회사를 차렸다(Wikipedia, 대브니 Wikipedia).",
-    "처음 정한 이름 Syzygy는 이미 다른 회사가 쓰고 있었다(Wikipedia, Game Developer).",
-    "그래서 두 사람이 즐기던 바둑의 '아타리(단수, 돌이 잡히기 직전인 상태)'에서 이름을 따 1972년 6월 27일 캘리포니아에 <Atari>를 등록했다(Wikipedia, Continuum)."
-   ],
-   "photo_hint": "1) Atari founders Bushnell Dabney 1972 / 2) Atari first office 1972 / 3) Atari logo 1972",
-   "photo_note": "1970년대 초 Pong 오락기 옆에 선 Atari 창업 멤버. 왼쪽부터 테드 대브니(Atari 공동 창업자), 놀런 부슈널, 프레드 마린시크(초기 직원), 앨런 알콘(Atari 첫 엔지니어)(Computer History Museum 소장).",
-   "value": "회사 자본금 500달러(1972년 설립 때)"
-  },
-  {
-   "index": "05 · 혁신",
-   "when": "1972 · 29세",
-   "photo": null,
-   "title": "설명서 없이 하는\n탁구 게임, 퐁",
-   "body": [
-    "부슈널은 Ampex 동료였던 엔지니어 앨런 알콘을 첫 엔지니어로 뽑았다(Wikipedia, Game Developer).",
-    "그는 알콘에게 연습 삼아 화면 속 공을 막대 두 개로 주고받는 간단한 탁구 게임을 만들게 했다(Game Developer).",
-    "손잡이 하나만 돌리면 되는 이 게임이 <Pong>이었다.",
-    "오락기 회사 Bally와 Midway는 두 사람이 있어야 하는 게임이라며 사지 않았고, Atari는 직접 만들어 팔기로 했다(Wikipedia)."
-   ],
-   "photo_hint": "1) Pong flyer 1972 Atari Syzygy / 2) Allan Alcorn 1972 / 3) Pong screen",
-   "photo_note": "1972년 Atari의 Pong 홍보 전단. 'Atari Corporation, Syzygy 설계'라는 문구와 오락기 사진이 있다(Computer History Museum 소장).",
-   "value": "회사 가치 비공개"
-  },
-  {
-   "index": "06 · 첫 성과",
-   "when": "1972 · 29세",
-   "photo": null,
-   "title": "동전이 넘쳐\n멈춘 게임기",
-   "body": [
-    "1972년 여름 Atari는 첫 Pong 기계를 캘리포니아 서니베일의 술집 <Andy Capp's Tavern>에 놓았다(Wikipedia, Computer History Museum).",
-    "2주쯤 뒤 술집에서 기계가 고장 났다는 전화가 왔다(Computer History Museum).",
-    "알콘이 열어 보니 동전 통이 25센트 동전으로 가득 차 넘치면서 기계가 멈춰 있었다(Wikipedia, Game Developer).",
-    "그해 11월 판매를 시작한 Pong은 1974년까지 8,000대 넘게 팔렸다(Wikipedia, Computer History Museum)."
-   ],
-   "photo_hint": "1) Pong prototype Andy Capp's 1972 / 2) Andy Capp's Tavern Sunnyvale / 3) Pong coin box",
-   "photo_note": "1972년 Andy Capp's Tavern에 처음 놓였던 Pong 시제품 기계(Computer History Museum 전시).",
-   "value": "회사 가치 비공개"
-  },
-  {
-   "index": "07 · 확장",
-   "when": "1973 · 30세",
-   "photo": null,
-   "title": "이웃에게 맡긴\n비밀 경쟁 회사",
-   "body": [
-    "당시 오락기 도매상들은 한 지역에서 한 제조사의 기계만 받겠다는 독점 계약을 원했다(Wikipedia).",
-    "1973년 9월 부슈널은 옆집 이웃 조 키넌에게 맡겨, 겉으로는 경쟁사인 <Kee Games>를 몰래 세웠다(Wikipedia, Game Developer).",
-    "지역마다 Atari와 계약하지 않은 두 번째 도매상에게는 Kee Games가 기계를 팔았다(Game Developer)."
-   ],
-   "photo_hint": "1) Kee Games Tank flyer 1974 / 2) Joe Keenan Atari / 3) Kee Games logo",
-   "photo_note": "1974년 Kee Games가 내놓은 오락기 Tank의 전단. 왼쪽 위에 'New from Kee Games' 문구가 있다.",
-   "value": "회사 가치 비공개"
-  },
-  {
-   "index": "08 · 위기",
-   "when": "1974 · 31세",
-   "photo": null,
-   "title": "원가보다 싸게 판\n경주 게임",
-   "body": [
-    "1974년 Atari는 회계 실수로 경주 게임 <Gran Trak 10>을 원가보다 싸게 팔아 손해를 봤다(Wikipedia).",
-    "한 대에 995달러를 받았는데 원가는 1,095달러였다(Game Developer).",
-    "일본에 세운 Atari Japan도 잘 안 돼 게임 회사 Namco에 50만 달러에 넘겼다(Wikipedia, Game Developer).",
-    "부슈널은 직원 절반을 내보내야 했다(Wikipedia)."
-   ],
-   "photo_hint": "1) Gran Trak 10 1974 cabinet / 2) Atari Japan 1974 / 3) Atari layoffs 1974",
-   "photo_note": "1974년 Atari가 내놓은 경주 게임 Gran Trak 10 오락기. 운전대와 변속 손잡이가 달려 있다.",
-   "value": "회사 가치 비공개"
-  },
-  {
-   "index": "09 · 확장",
-   "when": "1975 · 32세",
-   "photo": null,
-   "title": "시어스 주문 15만 대,\n거실로 간 퐁",
-   "body": [
-    "Atari는 Pong을 집 TV에 연결해 하는 가정용 기계로 만들었다(Wikipedia).",
-    "백화점 체인 <Sears>는 1975년 연말까지 15만 대를 만들어 달라고 주문했다(Wikipedia, Game Developer).",
-    "그만큼 만들 돈이 없던 Atari는 1975년 투자자 돈 밸런타인의 도움으로 모두 90만 달러를 더 받아 주문을 맞췄다(Wikipedia, Game Developer).",
-    "Sears는 이 기계를 자기 상표 Tele-Games를 붙여 팔았다(Computer History Museum)."
-   ],
-   "photo_hint": "1) Sears Tele-Games Pong 1975 / 2) Home Pong ad 1975 / 3) Sears catalog Pong",
-   "photo_note": "1975년 Sears가 Tele-Games 상표로 판 가정용 Pong 기계. 아래에 Atari 로고가 있다.",
-   "value": "회사 가치 비공개"
-  },
-  {
-   "index": "10 · 결정",
-   "when": "1975 · 32세",
-   "photo": null,
-   "title": "애플 지분 3분의 1을\n거절한 사장",
-   "body": [
-    "Atari에는 젊은 직원 스티브 잡스(뒤의 Apple 공동 창업자)가 있었고, 그는 친구 스티브 워즈니악과 벽돌깨기 게임 <Breakout>의 설계를 맡았다(Wikipedia, Computer History Museum).",
-    "1975년 잡스는 부슈널에게 5만 달러를 내면 새 회사 Apple의 지분 3분의 1을 주겠다고 했다(Wikipedia, Fortune 2025).",
-    "부슈널은 거절했고, 뒤에 \"내가 너무 똑똑해서 싫다고 했다\"고 농담했다(Wikipedia)."
-   ],
-   "photo_hint": "1) Steve Jobs at Atari 1975 / 2) Breakout arcade 1976 / 3) Apple I 1976",
-   "photo_note": "1976년 Atari가 내놓은 오락기 Breakout의 전단.",
-   "value": "회사 가치 비공개"
-  },
-  {
-   "index": "11 · 매각",
-   "when": "1976 · 33세",
-   "photo": null,
-   "title": "2,800만 달러에\n워너로 간 아타리",
-   "body": [
-    "Atari는 카트리지를 바꿔 끼우는 가정용 게임기를 만들고 있었고, 여기에 큰돈이 필요했다(Wikipedia).",
-    "부슈널은 상장을 고민하고 MCA와 Disney에 회사를 팔려 했지만 둘 다 거절했다(Wikipedia).",
-    "1976년 11월 영화·음반 회사 <Warner Communications>가 Atari를 2,800만 달러에 샀다(Wikipedia, Continuum, Fast Company).",
-    "부슈널은 그중 1,500만 달러를 받았고 회장으로 남아 회사를 이끌었다(Wikipedia)."
-   ],
-   "photo_hint": "1) Warner Communications Atari 1976 / 2) Atari Stella prototype 1976 / 3) Nolan Bushnell 1976",
-   "photo_note": "1976년 무렵 Atari가 만든 가정용 게임기 시제품(개발 이름 Stella)(Computer History Museum 전시). Warner에 회사를 판 돈으로 개발을 마쳤다.",
-   "value": "회사 가치 2,800만 달러(1976년 Warner 인수가)"
-  },
-  {
-   "index": "12 · 정점",
-   "when": "1977 · 34세",
-   "photo": null,
-   "title": "게임팩을 바꿔 끼우는\n아타리 게임기",
-   "body": [
-    "1977년 9월 Atari는 게임이 든 카트리지를 바꿔 끼우면 여러 게임을 할 수 있는 가정용 게임기 <VCS>(뒤의 Atari 2600)를 내놨다(Wikipedia, Computer History Museum).",
-    "그전 가정용 Pong 기계로는 Pong만 할 수 있었다.",
-    "Atari는 1977년 연말 시즌에 맞춰 약 40만 대를 만들었고(Wikipedia), 1978년 Atari 가정용 사업부 매출은 2억 달러였다(Wikipedia)."
-   ],
-   "photo_hint": "1) Atari VCS 1977 launch / 2) Atari 2600 heavy sixer / 3) Atari VCS ad 1977",
-   "photo_note": "1977년 나온 Atari VCS(뒤의 Atari 2600). 스위치 6개와 나뭇결 무늬가 있는 첫 모델이다(IEEE Spectrum 사진).",
-   "value": "회사 가치 약 2,800만 달러(1976년 Warner 인수가 기준)"
-  },
-  {
-   "index": "13 · 갈등",
-   "when": "1978 · 35세",
-   "photo": null,
-   "title": "게임기를 너무 많이\n만든다는 경고",
-   "body": [
-    "Warner는 1978년 2월 마케팅 임원 레이 카사르를 Atari에 보냈다(Wikipedia).",
-    "부슈널은 VCS를 너무 많이 만들었다고 경고했고, 카사르의 마케팅 계획에 반대하며 새 게임기 연구에 돈을 써야 한다고 맞섰다(Wikipedia).",
-    "1978년 말 VCS의 방향을 둘러싼 Warner와의 의견 차이가 터졌다(Fast Company)."
-   ],
-   "photo_hint": "1) Ray Kassar Atari 1978 / 2) Warner Atari 1978 / 3) Nolan Bushnell 1978",
-   "photo_note": "1979~1983년 무렵 Atari 800 컴퓨터 옆의 레이 카사르(뒤의 Atari CEO, 왼쪽)와 다이앤 파인스타인(당시 샌프란시스코 시장)(RePlay Magazine).",
-   "value": "회사 가치 약 2,800만 달러(1976년 Warner 인수가 기준)"
-  },
-  {
-   "index": "14 · 떠날 때",
-   "when": "1979 · 36세",
-   "photo": null,
-   "type": "stats",
-   "title": "피자 가게 하나만 들고\n아타리를 떠나다",
-   "body": [
-    "1979년 초 그는 회장·CEO에서 물러났고, 떠나기 전 Warner에게서 식당 Pizza Time Theatre의 권리를 50만 달러에 샀다(Wikipedia, Fast Company).",
-    "떠난 뒤 그는 이 식당을 키우는 데 매달렸다."
-   ],
-   "photo_hint": "1) Nolan Bushnell Pizza Time Theatre 1979 / 2) Nolan Bushnell 1979 / 3) Atari 1979",
-   "photo_note": "Pizza Time Theatre 시절(1977~1984년) 매장에서 피자를 든 놀런 부슈널(Vice 기사 사진).",
-   "stats": [
+  "company": "Atari",
+  "company_ko": "아타리",
+  "person": "놀런 부슈널",
+  "accent": "#E4202E",
+  "handle": "@company.focus",
+  "music": "Coin-Operated Boy – The Dresden Dolls (2003년 곡, 동전을 넣어야 움직이는 기계를 노래함. 동전이 넘쳐 멈춘 첫 Pong 기계(07장)와 이어짐) / 없으면 검색어 'dresden dolls coin operated boy' / 대안: Pac-Man Fever – Buckner & Garcia (1982년 곡, Atari가 연 오락실 열풍을 노래함)",
+  "caption": "동전이 넘쳐서 게임기가 멈췄습니다.\n500달러로 세운 회사는 4년 뒤 2,800만 달러에 팔렸습니다.\n\n1971년, 놀런 부슈널의 첫 동전 게임기 Computer Space는 손님들에게 너무 어려웠습니다.\n\n1972년, 그는 동료와 250달러씩 내 Atari를 세우고 탁구 게임 Pong을 내놨습니다.\n\n1975년, 백화점 Sears가 집에서 하는 Pong 15만 대를 주문했습니다.\n\n1976년, Warner Communications가 Atari를 2,800만 달러에 샀습니다.\n\n1979년, 그는 피자 가게 하나의 권리만 사서 Atari를 떠났습니다. 그 가게가 지금의 Chuck E. Cheese입니다.\n\n여러분이 처음 해 본 비디오게임은 무엇이었나요?\n댓글로 알려 주세요.\n\n🔗 Atari 직원이던 스티브 잡스와 친구 스티브 워즈니악의 이야기는 스티브 워즈니악 · Apple 편에서 볼 수 있습니다.\n\n#기업집중탐구 #놀런부슈널 #아타리 #Atari #퐁 #비디오게임 #창업 #창업스토리",
+  "slides": [
     {
-     "cap": "떠날 때 회사 가치 (1976년 Warner 인수가)",
-     "num": "2,800",
-     "unit": "만 달러"
+      "type": "cover",
+      "photo": null,
+      "title": "",
+      "body": [
+        "기업집중탐구"
+      ],
+      "photo_note": "2022년 Pong 50주년 무렵 'ATARI' 티셔츠를 입고 첫 Pong 오락기 옆에 선 놀런 부슈널(AARP 기사 사진)",
+      "photo_hint": "Nolan Bushnell with Atari logo / Pong cabinet (AARP 2022) / COVER LOGO: Atari 로고 따로",
+      "sticker": {
+        "src": "53-atari-bushnell/sticker-logo.png",
+        "size": 260,
+        "right": 80,
+        "top": 1100
+      }
     },
     {
-     "cap": "설립(1972년 6월)부터 떠날 때(1979년 초)까지",
-     "num": "약 7",
-     "unit": "년"
+      "index": "01 · 배경",
+      "when": "1962 · 19세",
+      "photo": null,
+      "title": "놀이공원 게임 코너를\n맡은 대학생",
+      "body": [
+        "놀런 부슈널은 1943년 미국 유타주에서 태어났다.",
+        "대학 시절 그는 여름마다 유타의 놀이공원 <Lagoon>에서 일했다(Wikipedia, 유타대 동문지 Continuum 2013).",
+        "일을 시작하고 두 시즌 만에 공 던지기·사격 같은 게임 코너 전체를 맡는 관리자가 됐다(Wikipedia, EBSCO).",
+        "손님이 돈을 내고 게임을 하는 사업을 그는 이곳에서 처음 맡아 운영했다."
+      ],
+      "photo_hint": "1) Nolan Bushnell Lagoon 1960s / 2) Lagoon amusement park midway 1960s / 3) Lagoon postcard",
+      "photo_note": "1930~1940년대 유타 Lagoon 놀이공원의 물놀이장을 그린 그림엽서",
+      "value": "회사 설립 전"
+    },
+    {
+      "index": "02 · 계기",
+      "when": "1965 · 22세",
+      "photo": null,
+      "title": "대학 컴퓨터에서 만난\n우주 전쟁 게임",
+      "body": [
+        "1960년대 중반 유타대 전기공학과 학생이던 그는 학교 대형 컴퓨터로 두 사람이 우주선을 몰아 서로 쏘는 게임 <Spacewar!>를 했다(Continuum 2013, EBSCO).",
+        "졸업 뒤 그는 녹음·영상 장비 회사 <Ampex>에 엔지니어로 들어가 동료 테드 대브니를 만났다(Wikipedia).",
+        "그는 대브니를 스탠퍼드대 인공지능 연구소에 데려가 Spacewar!를 보여 줬고, 두 사람은 이 게임을 본뜬 동전 게임기를 만들기로 했다(Wikipedia)."
+      ],
+      "photo_hint": "1) Spacewar PDP-1 1962 players / 2) University of Utah computer 1960s / 3) Ampex 1968",
+      "photo_note": "1962년 무렵 MIT의 PDP-1 컴퓨터로 Spacewar!를 하는 댄 에드워즈(왼쪽, Spacewar! 공동 개발자)와 피터 샘슨(오른쪽, MIT 학생 프로그래머)(Computer History Museum 소장)",
+      "value": "회사 설립 전"
+    },
+    {
+      "index": "03 · 실수",
+      "when": "1971 · 28세",
+      "photo": null,
+      "title": "게임 하나에\n설명서를 읽어야 했다",
+      "body": [
+        "1971년 두 사람은 Spacewar!를 본뜬 동전 게임기 <Computer Space>를 만들어 오락기 회사 <Nutting Associates>에 넘겼다(Wikipedia, Continuum).",
+        "약 1,500대가 만들어졌지만(Wikipedia), 우주선을 돌리고 밀고 쏘는 버튼이 여럿이라 술집 손님들에게는 너무 어려웠다(Wikipedia).",
+        "부슈널은 게임 하나 하려고 백과사전 같은 설명서를 읽고 싶어 하는 사람은 없었다고 돌아봤다(Game Developer)."
+      ],
+      "photo_hint": "1) Computer Space 1971 cabinet / 2) Computer Space Cash Box ad 1971 / 3) Nutting Associates",
+      "photo_note": "1971년 11월 27일 오락기 업계지 Cash Box에 실린 Computer Space 광고",
+      "value": "회사 설립 전"
+    },
+    {
+      "index": "04 · 창업",
+      "when": "1972 · 29세",
+      "photo": null,
+      "title": "250달러씩 모아\n세운 아타리",
+      "body": [
+        "1972년 부슈널과 대브니는 250달러씩 내고 회사를 차렸다(Wikipedia, 대브니 Wikipedia).",
+        "처음 정한 이름 Syzygy는 이미 다른 회사가 쓰고 있었다(Wikipedia, Game Developer).",
+        "그래서 두 사람이 즐기던 바둑의 '아타리(단수, 돌이 잡히기 직전인 상태)'에서 이름을 따 1972년 6월 27일 캘리포니아에 <Atari>를 등록했다(Wikipedia, Continuum)."
+      ],
+      "photo_hint": "1) Atari founders Bushnell Dabney 1972 / 2) Atari first office 1972 / 3) Atari logo 1972",
+      "photo_note": "1970년대 초 Pong 오락기 옆에 선 Atari 창업 멤버",
+      "value": "회사 자본금 500달러(1972년 설립 때)"
+    },
+    {
+      "index": "05 · 혁신",
+      "when": "1972 · 29세",
+      "photo": null,
+      "title": "설명서 없이 하는\n탁구 게임, 퐁",
+      "body": [
+        "부슈널은 Ampex 동료였던 엔지니어 앨런 알콘을 첫 엔지니어로 뽑았다(Wikipedia, Game Developer).",
+        "그는 알콘에게 연습 삼아 화면 속 공을 막대 두 개로 주고받는 간단한 탁구 게임을 만들게 했다(Game Developer).",
+        "손잡이 하나만 돌리면 되는 이 게임이 <Pong>이었다.",
+        "오락기 회사 Bally와 Midway는 두 사람이 있어야 하는 게임이라며 사지 않았고, Atari는 직접 만들어 팔기로 했다(Wikipedia)."
+      ],
+      "photo_hint": "1) Pong flyer 1972 Atari Syzygy / 2) Allan Alcorn 1972 / 3) Pong screen",
+      "photo_note": "1972년 Atari의 Pong 홍보 전단",
+      "value": "회사 가치 비공개"
+    },
+    {
+      "index": "06 · 첫 성과",
+      "when": "1972 · 29세",
+      "photo": null,
+      "title": "동전이 넘쳐\n멈춘 게임기",
+      "body": [
+        "1972년 여름 Atari는 첫 Pong 기계를 캘리포니아 서니베일의 술집 <Andy Capp's Tavern>에 놓았다(Wikipedia, Computer History Museum).",
+        "2주쯤 뒤 술집에서 기계가 고장 났다는 전화가 왔다(Computer History Museum).",
+        "알콘이 열어 보니 동전 통이 25센트 동전으로 가득 차 넘치면서 기계가 멈춰 있었다(Wikipedia, Game Developer).",
+        "그해 11월 판매를 시작한 Pong은 1974년까지 8,000대 넘게 팔렸다(Wikipedia, Computer History Museum)."
+      ],
+      "photo_hint": "1) Pong prototype Andy Capp's 1972 / 2) Andy Capp's Tavern Sunnyvale / 3) Pong coin box",
+      "photo_note": "1972년 Andy Capp's Tavern에 처음 놓였던 Pong 시제품 기계(Computer History Museum 전시)",
+      "value": "회사 가치 비공개"
+    },
+    {
+      "index": "07 · 확장",
+      "when": "1973 · 30세",
+      "photo": null,
+      "title": "이웃에게 맡긴\n비밀 경쟁 회사",
+      "body": [
+        "당시 오락기 도매상들은 한 지역에서 한 제조사의 기계만 받겠다는 독점 계약을 원했다(Wikipedia).",
+        "1973년 9월 부슈널은 옆집 이웃 조 키넌에게 맡겨, 겉으로는 경쟁사인 <Kee Games>를 몰래 세웠다(Wikipedia, Game Developer).",
+        "지역마다 Atari와 계약하지 않은 두 번째 도매상에게는 Kee Games가 기계를 팔았다(Game Developer)."
+      ],
+      "photo_hint": "1) Kee Games Tank flyer 1974 / 2) Joe Keenan Atari / 3) Kee Games logo",
+      "photo_note": "1974년 Kee Games가 내놓은 오락기 Tank의 전단",
+      "value": "회사 가치 비공개"
+    },
+    {
+      "index": "08 · 위기",
+      "when": "1974 · 31세",
+      "photo": null,
+      "title": "원가보다 싸게 판\n경주 게임",
+      "body": [
+        "1974년 Atari는 회계 실수로 경주 게임 <Gran Trak 10>을 원가보다 싸게 팔아 손해를 봤다(Wikipedia).",
+        "한 대에 995달러를 받았는데 원가는 1,095달러였다(Game Developer).",
+        "일본에 세운 Atari Japan도 잘 안 돼 게임 회사 Namco에 50만 달러에 넘겼다(Wikipedia, Game Developer).",
+        "부슈널은 직원 절반을 내보내야 했다(Wikipedia)."
+      ],
+      "photo_hint": "1) Gran Trak 10 1974 cabinet / 2) Atari Japan 1974 / 3) Atari layoffs 1974",
+      "photo_note": "1974년 Atari가 내놓은 경주 게임 Gran Trak 10 오락기",
+      "value": "회사 가치 비공개"
+    },
+    {
+      "index": "09 · 확장",
+      "when": "1975 · 32세",
+      "photo": null,
+      "title": "시어스 주문 15만 대,\n거실로 간 퐁",
+      "body": [
+        "Atari는 Pong을 집 TV에 연결해 하는 가정용 기계로 만들었다(Wikipedia).",
+        "백화점 체인 <Sears>는 1975년 연말까지 15만 대를 만들어 달라고 주문했다(Wikipedia, Game Developer).",
+        "그만큼 만들 돈이 없던 Atari는 1975년 투자자 돈 밸런타인의 도움으로 모두 90만 달러를 더 받아 주문을 맞췄다(Wikipedia, Game Developer).",
+        "Sears는 이 기계를 자기 상표 Tele-Games를 붙여 팔았다(Computer History Museum)."
+      ],
+      "photo_hint": "1) Sears Tele-Games Pong 1975 / 2) Home Pong ad 1975 / 3) Sears catalog Pong",
+      "photo_note": "1975년 Sears가 Tele-Games 상표로 판 가정용 Pong 기계",
+      "value": "회사 가치 비공개"
+    },
+    {
+      "index": "10 · 결정",
+      "when": "1975 · 32세",
+      "photo": null,
+      "title": "애플 지분 3분의 1을\n거절한 사장",
+      "body": [
+        "Atari에는 젊은 직원 스티브 잡스(뒤의 Apple 공동 창업자)가 있었고, 그는 친구 스티브 워즈니악과 벽돌깨기 게임 <Breakout>의 설계를 맡았다(Wikipedia, Computer History Museum).",
+        "1975년 잡스는 부슈널에게 5만 달러를 내면 새 회사 Apple의 지분 3분의 1을 주겠다고 했다(Wikipedia, Fortune 2025).",
+        "부슈널은 거절했고, 뒤에 \"내가 너무 똑똑해서 싫다고 했다\"고 농담했다(Wikipedia)."
+      ],
+      "photo_hint": "1) Steve Jobs at Atari 1975 / 2) Breakout arcade 1976 / 3) Apple I 1976",
+      "photo_note": "1976년 Atari가 내놓은 오락기 Breakout의 전단",
+      "value": "회사 가치 비공개"
+    },
+    {
+      "index": "11 · 매각",
+      "when": "1976 · 33세",
+      "photo": null,
+      "title": "2,800만 달러에\n워너로 간 아타리",
+      "body": [
+        "Atari는 카트리지를 바꿔 끼우는 가정용 게임기를 만들고 있었고, 여기에 큰돈이 필요했다(Wikipedia).",
+        "부슈널은 상장을 고민하고 MCA와 Disney에 회사를 팔려 했지만 둘 다 거절했다(Wikipedia).",
+        "1976년 11월 영화·음반 회사 <Warner Communications>가 Atari를 2,800만 달러에 샀다(Wikipedia, Continuum, Fast Company).",
+        "부슈널은 그중 1,500만 달러를 받았고 회장으로 남아 회사를 이끌었다(Wikipedia)."
+      ],
+      "photo_hint": "1) Warner Communications Atari 1976 / 2) Atari Stella prototype 1976 / 3) Nolan Bushnell 1976",
+      "photo_note": "1976년 무렵 Atari가 만든 가정용 게임기 시제품(개발 이름 Stella)(Computer History Museum 전시)",
+      "value": "회사 가치 2,800만 달러(1976년 Warner 인수가)"
+    },
+    {
+      "index": "12 · 정점",
+      "when": "1977 · 34세",
+      "photo": null,
+      "title": "게임팩을 바꿔 끼우는\n아타리 게임기",
+      "body": [
+        "1977년 9월 Atari는 게임이 든 카트리지를 바꿔 끼우면 여러 게임을 할 수 있는 가정용 게임기 <VCS>(뒤의 Atari 2600)를 내놨다(Wikipedia, Computer History Museum).",
+        "그전 가정용 Pong 기계로는 Pong만 할 수 있었다.",
+        "Atari는 1977년 연말 시즌에 맞춰 약 40만 대를 만들었고(Wikipedia), 1978년 Atari 가정용 사업부 매출은 2억 달러였다(Wikipedia)."
+      ],
+      "photo_hint": "1) Atari VCS 1977 launch / 2) Atari 2600 heavy sixer / 3) Atari VCS ad 1977",
+      "photo_note": "1977년 나온 Atari VCS(뒤의 Atari 2600)",
+      "value": "회사 가치 약 2,800만 달러(1976년 Warner 인수가 기준)"
+    },
+    {
+      "index": "13 · 갈등",
+      "when": "1978 · 35세",
+      "photo": null,
+      "title": "게임기를 너무 많이\n만든다는 경고",
+      "body": [
+        "Warner는 1978년 2월 마케팅 임원 레이 카사르를 Atari에 보냈다(Wikipedia).",
+        "부슈널은 VCS를 너무 많이 만들었다고 경고했고, 카사르의 마케팅 계획에 반대하며 새 게임기 연구에 돈을 써야 한다고 맞섰다(Wikipedia).",
+        "1978년 말 VCS의 방향을 둘러싼 Warner와의 의견 차이가 터졌다(Fast Company)."
+      ],
+      "photo_hint": "1) Ray Kassar Atari 1978 / 2) Warner Atari 1978 / 3) Nolan Bushnell 1978",
+      "photo_note": "1979~1983년 무렵 Atari 800 컴퓨터 옆의 레이 카사르(뒤의 Atari CEO, 왼쪽)와 다이앤 파인스타인(당시 샌프란시스코 시장)(RePlay Magazine)",
+      "value": "회사 가치 약 2,800만 달러(1976년 Warner 인수가 기준)"
+    },
+    {
+      "index": "14 · 떠날 때",
+      "when": "1979 · 36세",
+      "photo": null,
+      "type": "stats",
+      "title": "피자 가게 하나만 들고\n아타리를 떠나다",
+      "body": [
+        "1979년 초 그는 회장·CEO에서 물러났고, 떠나기 전 Warner에게서 식당 Pizza Time Theatre의 권리를 50만 달러에 샀다(Wikipedia, Fast Company).",
+        "떠난 뒤 그는 이 식당을 키우는 데 매달렸다."
+      ],
+      "photo_hint": "1) Nolan Bushnell Pizza Time Theatre 1979 / 2) Nolan Bushnell 1979 / 3) Atari 1979",
+      "photo_note": "Pizza Time Theatre 시절(1977~1984년) 매장에서 피자를 든 놀런 부슈널(Vice 기사 사진)",
+      "stats": [
+        {
+          "cap": "떠날 때 회사 가치 (1976년 Warner 인수가)",
+          "num": "2,800",
+          "unit": "만 달러"
+        },
+        {
+          "cap": "설립(1972년 6월)부터 떠날 때(1979년 초)까지",
+          "num": "약 7",
+          "unit": "년"
+        }
+      ]
+    },
+    {
+      "index": "15 · 그 뒤",
+      "when": "1984 · 41세",
+      "photo": null,
+      "title": "로봇 쥐가 노래하던\n피자 가게",
+      "body": [
+        "1977년 5월 산호세에 연 Pizza Time Theatre는 아이들이 오락기를 하고 로봇 인형 공연을 보며 피자를 먹는 식당이었다(Fast Company, Wikipedia).",
+        "1981년 상장했지만 1984년 3월 파산 보호를 신청했다(Fast Company, Wikipedia).",
+        "1985년 경쟁사 ShowBiz Pizza와 합쳐졌고, 지금은 Chuck E. Cheese라는 이름으로 500곳 넘게 남아 있다(Wikipedia, Fast Company)."
+      ],
+      "photo_hint": "1) Pizza Time Theatre 1977 San Jose / 2) Chuck E. Cheese animatronics 1980 / 3) Chuck E. Cheese store",
+      "photo_note": "1977년 문을 연 Pizza Time Theatre(지금의 Chuck E",
+      "value": "Pizza Time Theatre 가치 비공개"
+    },
+    {
+      "type": "outro",
+      "index": "마무리",
+      "photo": null,
+      "title": "동전 하나로\n비디오게임 시대를 연 사람",
+      "points": [
+        "첫 게임이 어려워 실패하자, 설명서 없이 바로 하는 Pong으로 다시 도전한 끈기",
+        "도매상의 독점 계약을 피하려 이웃에게 맡긴 Kee Games를 몰래 세운 수완",
+        "Sears 주문 15만 대를 맞추려 투자자들에게서 90만 달러를 끌어온 추진력"
+      ],
+      "button": "지금 팔로우 →",
+      "photo_hint": "Nolan Bushnell 2013 portrait",
+      "photo_note": "2013년 유타대 동문지 Continuum 기사에 실린 놀런 부슈널"
     }
-   ]
-  },
-  {
-   "index": "15 · 그 뒤",
-   "when": "1984 · 41세",
-   "photo": null,
-   "title": "로봇 쥐가 노래하던\n피자 가게",
-   "body": [
-    "1977년 5월 산호세에 연 Pizza Time Theatre는 아이들이 오락기를 하고 로봇 인형 공연을 보며 피자를 먹는 식당이었다(Fast Company, Wikipedia).",
-    "1981년 상장했지만 1984년 3월 파산 보호를 신청했다(Fast Company, Wikipedia).",
-    "1985년 경쟁사 ShowBiz Pizza와 합쳐졌고, 지금은 Chuck E. Cheese라는 이름으로 500곳 넘게 남아 있다(Wikipedia, Fast Company)."
-   ],
-   "photo_hint": "1) Pizza Time Theatre 1977 San Jose / 2) Chuck E. Cheese animatronics 1980 / 3) Chuck E. Cheese store",
-   "photo_note": "1977년 문을 연 Pizza Time Theatre(지금의 Chuck E. Cheese) 무대에 섰던 로봇 인형들(IEEE Spectrum 기사 사진).",
-   "value": "Pizza Time Theatre 가치 비공개"
-  },
-  {
-   "type": "outro",
-   "index": "마무리",
-   "photo": null,
-   "title": "동전 하나로\n비디오게임 시대를 연 사람",
-   "points": [
-    "첫 게임이 어려워 실패하자, 설명서 없이 바로 하는 Pong으로 다시 도전한 끈기",
-    "도매상의 독점 계약을 피하려 이웃에게 맡긴 Kee Games를 몰래 세운 수완",
-    "Sears 주문 15만 대를 맞추려 투자자들에게서 90만 달러를 끌어온 추진력"
-   ],
-   "button": "지금 팔로우 →",
-   "photo_hint": "Nolan Bushnell 2013 portrait",
-   "photo_note": "2013년 유타대 동문지 Continuum 기사에 실린 놀런 부슈널."
-  }
- ]
+  ]
 }

@@ -1,5 +1,5 @@
 {
- "synced": "12/04 06:47",
+ "synced": "12/05 06:48",
  "episodes": [
   {
    "stem": "35-nexon",
@@ -96,6 +96,18 @@
    "name": "마이크 크리거",
    "company": "인스타그램",
    "version": "f1395c75cb97"
+  },
+  {
+   "stem": "53-atari-bushnell",
+   "name": "놀런 부슈널",
+   "company": "아타리",
+   "version": "24f8a3d3dc3f"
+  },
+  {
+   "stem": "54-playstation-kutaragi",
+   "name": "구타라기 켄",
+   "company": "플레이스테이션",
+   "version": "56317aca6b9d"
   }
  ],
  "promo": {
