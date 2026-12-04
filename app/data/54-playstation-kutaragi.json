@@ -2,7 +2,7 @@
  "stem": "54-playstation-kutaragi",
  "name": "구타라기 켄",
  "company": "플레이스테이션",
- "version": "56317aca6b9d",
+ "version": "a2ffaa0155c5",
  "ep": {
   "company": "PlayStation",
   "company_ko": "플레이스테이션",
@@ -68,7 +68,7 @@
      "이 칩은 1990년 나온 Super Famicom에 들어갔다."
     ],
     "photo_hint": "1) Super Famicom SPC700 sound chip Sony / 2) Super Famicom 1990 / 3) Norio Ohga 1989",
-    "photo_note": "구타라기가 설계한 Super Famicom의 소리 칩 S-SMP",
+    "photo_note": "1990년 나온 Super Famicom에 들어간 소리 칩 S-SMP(구타라기 설계)",
     "value": "회사 설립 전"
    },
    {
@@ -139,7 +139,7 @@
      "오락실 게임 회사 Namco는 경주 게임 Ridge Racer를 PlayStation용으로 만들었다(Wikipedia, PlayStation 공식 연혁)."
     ],
     "photo_hint": "1) PlayStation black CD 1994 / 2) Ridge Racer PlayStation 1994 / 3) SNES cartridge vs CD",
-    "photo_note": "첫 PlayStation 게임 CD",
+    "photo_note": "1994년 나온 첫 PlayStation 게임 CD",
     "value": "회사 가치 비공개"
    },
    {
