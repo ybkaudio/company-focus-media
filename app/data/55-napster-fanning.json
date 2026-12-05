@@ -1,0 +1,366 @@
+{
+ "stem": "55-napster-fanning",
+ "name": "숀 패닝",
+ "company": "냅스터",
+ "version": "e8f0b7b04423",
+ "ep": {
+  "company": "Napster",
+  "company_ko": "냅스터",
+  "person": "숀 패닝",
+  "accent": "#1F5FAD",
+  "handle": "@company.focus",
+  "music": "Free Fallin' – Tom Petty (1989년 곡, 붙잡을 것 없이 떨어지는 노래. 2년 만에 8,000만 명을 모았다가 법원 명령으로 문을 닫은 Napster(11장)와 이어짐) / 없으면 검색어 'tom petty free fallin' / 대안: I Disappear – Metallica (2000년 곡, 이 곡이 Napster에 먼저 퍼진 일로 Metallica가 소송을 냈음(08장)과 이어짐)",
+  "caption": "열여덟 살 대학 1학년생이 만든 프로그램에 2년 만에 8,000만 명이 가입했습니다.\n그리고 법원 명령 한 장에 문을 닫았습니다.\n\n1998년, 숀 패닝은 룸메이트가 MP3 음악 파일을 찾기 어렵다고 불평하는 것을 들었습니다.\n\n1999년, 그는 대학을 그만두고 음악 파일 공유 프로그램 Napster를 내놨습니다.\n\n2000년, 밴드 Metallica는 Napster로 곡을 나눈 이용자 33만 5,000명의 이름을 들고 왔습니다.\n\n2001년, 법원 명령으로 Napster는 서비스를 멈췄습니다.\n\n2002년, 그는 회사를 떠났고 Napster는 파산 보호를 신청했습니다.\n\n여러분이 처음 내려받은 MP3 곡은 무엇이었나요?\n댓글로 알려 주세요.\n\n🔗 Napster를 함께 만든 숀 파커가 나중에 합류한 Facebook 이야기는 마크 저커버그 · Facebook 편에서 볼 수 있습니다.\n\n#기업집중탐구 #숀패닝 #냅스터 #Napster #숀파커 #MP3 #음악산업 #창업",
+  "slides": [
+   {
+    "type": "cover",
+    "photo": null,
+    "title": "",
+    "body": [
+     "기업집중탐구"
+    ],
+    "photo_note": "Napster 고양이 로고 앞의 숀 패닝(2000년대 초 사진, 정확한 촬영 날짜 미상, AOL 게재)",
+    "photo_hint": "Shawn Fanning Napster logo / 표지 사진 뒤에 로고가 있고, 아래에 로고만 따로",
+    "sticker": {
+     "src": "55-napster-fanning/sticker-logo.png",
+     "size": 260,
+     "right": 80,
+     "top": 1100
+    }
+   },
+   {
+    "index": "01 · 배경",
+    "when": "1998 · 18세",
+    "photo": null,
+    "title": "룸메이트의 불평,\n음악 파일 찾기",
+    "body": [
+     "숀 패닝은 1998년 미국 보스턴의 노스이스턴대학에 들어간 1학년생이었다(EBSCO, Mental Floss).",
+     "룸메이트는 인터넷에서 MP3 음악 파일을 찾으면 링크가 끊겨 있기 일쑤라고 불평했다(TechSpot, Mental Floss).",
+     "패닝은 이용자들이 서로의 컴퓨터에 있는 음악을 바로 찾아 받는 방법을 생각했다(Mental Floss, TechSpot)."
+    ],
+    "photo_hint": "1) Northeastern University Boston / 2) Shawn Fanning 1999 dorm / 3) MP3 1998",
+    "photo_note": "패닝이 1998년 1학년으로 다닌 보스턴 노스이스턴대학의 교정(2020년 사진, 위키미디어 공용)",
+    "value": "회사 설립 전"
+   },
+   {
+    "index": "02 · 계기",
+    "when": "1999 · 19세",
+    "photo": null,
+    "title": "학교를 그만두고\n만든 음악 검색기",
+    "body": [
+     "1999년 초 그는 대학을 그만두고 매사추세츠에 있는 삼촌 회사의 컴퓨터로 프로그램을 짰다(Mental Floss, EBSCO).",
+     "노래 목록만 중앙 서버에 모으고, 파일은 이용자의 컴퓨터끼리 직접 주고받게 했다(Wikipedia, TechSpot).",
+     "프로그램 이름 <Napster>는 곱슬머리 때문에 붙은 그의 별명이었다(Wikipedia, EBSCO)."
+    ],
+    "photo_hint": "1) Napster client screenshot 1999 / 2) Napster download window / 3) Shawn Fanning programming",
+    "photo_note": "2000년 무렵 Napster 프로그램의 내려받기 화면",
+    "value": "회사 설립 전"
+   },
+   {
+    "index": "03 · 창업",
+    "when": "1999 · 19세",
+    "photo": null,
+    "title": "삼촌이 대주주,\n25만 달러로 시작",
+    "body": [
+     "1999년 6월 1일 Napster가 문을 열었다(Wikipedia, EBSCO, Mental Floss).",
+     "온라인에서 만난 친구 숀 파커가 공동 창업자로 투자자를 찾았다(Wikipedia, Mental Floss).",
+     "삼촌 존 패닝이 회사 지분 70%를 가진 대주주가 됐고(TechSpot, EBSCO), 첫 투자자 요시 암람이 25만 달러를 넣었다(TechSpot)."
+    ],
+    "photo_hint": "1) Shawn Fanning Sean Parker 1999 / 2) Napster founders / 3) Sean Parker",
+    "photo_note": "2011년의 숀 파커(Napster 공동 창업자)",
+    "value": "회사 가치 비공개"
+   },
+   {
+    "index": "04 · 첫 성과",
+    "when": "1999 · 19세",
+    "photo": null,
+    "title": "대학 기숙사를\n휩쓴 프로그램",
+    "body": [
+     "입소문만으로 1999년 가을 가입자가 15만 명이 됐다(Mental Floss).",
+     "학생들이 몰려 일부 대학에서는 학교 인터넷 사용량의 61%가 Napster였다(Wikipedia).",
+     "인터넷이 느려지자 여러 대학이 학교망에서 Napster를 막았다(Wikipedia, TechSpot)."
+    ],
+    "photo_hint": "1) Napster website 1999 / 2) college students Napster dorm / 3) campus ban Napster",
+    "photo_note": "2000년 4월 Napster 홈페이지의 프로그램 내려받기 화면(인터넷 기록 보관소 화면, Cybercultural 게재)",
+    "value": "회사 가치 비공개"
+   },
+   {
+    "index": "05 · 갈등",
+    "when": "1999 · 19세",
+    "photo": null,
+    "title": "미국 음반 업계가\n소송을 걸다",
+    "body": [
+     "1999년 12월 음반 회사들의 단체 <미국음반산업협회>(RIAA)가 Napster를 저작권 침해로 고소했다(Wikipedia, TechSpot).",
+     "음반 회사들은 Napster가 곡마다 최대 10만 달러를 물어내야 한다고 주장했다(Yahoo/USA Today)."
+    ],
+    "photo_hint": "1) RIAA lawsuit Napster 1999 / 2) Napster support page / 3) RIAA logo",
+    "photo_note": "2000년 8월 15일 Napster 홈페이지",
+    "value": "회사 가치 비공개"
+   },
+   {
+    "index": "06 · 투자",
+    "when": "2000 · 20세",
+    "photo": null,
+    "title": "벤처 투자\n1,500만 달러",
+    "body": [
+     "2000년 벤처 투자사 <Hummer Winblad>가 Napster에 1,500만 달러를 넣었다(TechSpot, The Register).",
+     "이 투자사의 파트너 행크 배리가 임시 CEO를 맡았다(Fortune 2013, TechSpot)."
+    ],
+    "photo_hint": "1) Hank Barry Napster CEO 2000 / 2) Hummer Winblad / 3) Napster office 2000",
+    "photo_note": "2000년 Napster 임시 CEO를 맡은 행크 배리(Hummer Winblad 파트너)(Salon 2000년 게재)",
+    "value": "회사 가치 비공개"
+   },
+   {
+    "index": "07 · 갈등",
+    "when": "2000 · 20세",
+    "photo": null,
+    "title": "메탈리카가 들고 온\n33만 명의 이름",
+    "body": [
+     "2000년 4월 13일 미국 헤비메탈 밴드 <Metallica>가 Napster를 고소했다(EBSCO, Mental Floss).",
+     "아직 나오지 않은 곡이 Napster에 먼저 퍼진 것이 계기였다(Wikipedia).",
+     "5월 3일 드러머 라스 울리히는 곡을 나눈 이용자 33만 5,000명의 이름을 들고 Napster 사무실에 왔다(Wikipedia, EBSCO, Mental Floss)."
+    ],
+    "photo_hint": "1) Lars Ulrich Napster office May 2000 / 2) Metallica Napster lawsuit / 3) boxes of names",
+    "photo_note": "2000년 5월 캘리포니아 샌머테이오 Napster 사무실 앞의 라스 울리히(Metallica 드러머, 선글라스)(PA 사진, Flashbak 게재)",
+    "value": "회사 가치 비공개"
+   },
+   {
+    "index": "08 · 성장",
+    "when": "2000 · 20세",
+    "photo": null,
+    "title": "1년 만에\n가입자 2,000만 명",
+    "body": [
+     "2000년 여름 Napster 가입자는 2,000만 명을 넘었다(Mental Floss, Yahoo/USA Today).",
+     "2000년 5월 미국 경제지 <BusinessWeek>는 패닝을 전자상거래에서 가장 영향력 있는 사람 가운데 한 명으로 표지에 실었다(BusinessWeek 2000년 5월 15일호 표지).",
+     "2001년 2월에는 한 달 이용자가 2,640만 명으로 가장 많았다(Wikipedia, TechSpot)."
+    ],
+    "photo_hint": "1) BusinessWeek May 2000 Fanning / 2) Napster users 2000 / 3) Napster 20 million",
+    "photo_note": "2000년 5월 15일 BusinessWeek 표지 '전자상거래에서 가장 영향력 있는 사람들'",
+    "value": "회사 가치 비공개"
+   },
+   {
+    "index": "09 · 결정",
+    "when": "2000 · 20세",
+    "photo": null,
+    "title": "적이던 음반 회사와\n손을 잡다",
+    "body": [
+     "2000년 10월 2일 미국 시사 주간지 <Time>은 패닝을 표지에 실었다(Wikipedia, Mental Floss).",
+     "그달 말 음반 회사를 가진 독일 미디어 그룹 <Bertelsmann>이 Napster와 손잡고 소송에서 빠졌다(Wikipedia, TechSpot).",
+     "Napster는 돈을 받는 서비스로 바꾸겠다며 음반 회사들에 5년간 10억 달러를 제안했지만 거절당했다(Wikipedia, TechSpot)."
+    ],
+    "photo_hint": "1) Time cover October 2000 Fanning / 2) Bertelsmann Napster October 2000 / 3) Thomas Middelhoff Fanning",
+    "photo_note": "2000년 10월 2일 Time 표지 '다음은 Napster?' 모자와 헤드폰을 쓴 숀 패닝",
+    "value": "회사 가치 비공개"
+   },
+   {
+    "index": "10 · 위기",
+    "when": "2001 · 21세",
+    "photo": null,
+    "title": "법원 명령에\n서비스가 멈추다",
+    "body": [
+     "2001년 2월 12일 미국 연방 항소법원은 Napster가 저작권 침해 곡을 막아야 한다는 판결을 유지했다(Wikipedia, Mental Floss).",
+     "곡을 다 걸러 내지 못한 Napster는 2001년 7월 서비스를 멈췄다(Wikipedia, EBSCO).",
+     "9월 Napster는 음악 저작권자들에게 2,600만 달러를 내기로 합의했다(Wikipedia, Mental Floss)."
+    ],
+    "photo_hint": "1) Shawn Fanning court February 2001 / 2) Napster shutdown July 2001 / 3) Ninth Circuit Napster",
+    "photo_note": "2001년 기자들의 마이크 앞에 선 숀 패닝(Getty 사진, Mental Floss 게재)",
+    "value": "회사 가치 비공개"
+   },
+   {
+    "index": "11 · 갈등",
+    "when": "2002 · 22세",
+    "photo": null,
+    "title": "주주 다툼 끝에\n대표가 물러나다",
+    "body": [
+     "2002년 5월 Napster 주주들은 Bertelsmann의 인수 제안을 두고 갈라섰다(Computerworld, Rolling Stone).",
+     "인수를 밀던 CEO 콘라트 힐버스와 패닝은 함께 회사를 떠났다(Computerworld, The Register).",
+     "며칠 뒤 Bertelsmann은 Napster의 자산을 800만 달러에 사기로 했고, 패닝을 기술 책임자로 다시 부르기로 했다(Computerworld, Rolling Stone)."
+    ],
+    "photo_hint": "1) Konrad Hilbers Napster 2002 / 2) Bertelsmann Napster May 2002 / 3) Shawn Fanning 2002",
+    "photo_note": "Napster를 사려던 Bertelsmann의 독일 귀터슬로 본사(2011년 사진, 위키미디어 공용)",
+    "value": "회사 가치 약 800만 달러(2002년 Bertelsmann 인수 합의가)"
+   },
+   {
+    "index": "12 · 떠날 때",
+    "when": "2002 · 22세",
+    "photo": null,
+    "type": "stats",
+    "title": "800만 달러에 넘어간\n8,000만 명의 서비스",
+    "body": [
+     "2002년 6월 Napster는 파산 보호를 신청했다(Rolling Stone).",
+     "9월 법원이 Bertelsmann의 인수를 막아 그의 복귀도 없던 일이 됐다(Wikipedia).",
+     "떠난 뒤 그는 음악 저작권 회사 <Snocap>을 세웠다(Wikipedia)."
+    ],
+    "photo_hint": "1) Shawn Fanning 2002 / 2) Napster bankruptcy June 2002 / 3) Shawn Fanning Napster stage",
+    "photo_note": "Napster 로고 앞에서 마이크를 든 숀 패닝(Napster 시절 행사, 정확한 촬영 연도 미상·2000년 무렵, Japan Times 게재)",
+    "stats": [
+     {
+      "cap": "떠날 때 회사 가치 (2002년 5월 Bertelsmann 자산 인수 합의가)",
+      "num": "800",
+      "unit": "만 달러"
+     },
+     {
+      "cap": "Napster 출시(1999년 6월)부터 떠날 때(2002년 5월)까지",
+      "num": "약 3",
+      "unit": "년"
+     }
+    ]
+   },
+   {
+    "index": "13 · 그 뒤",
+    "when": "2002 · 22세",
+    "photo": null,
+    "title": "이름만 남은 냅스터,\n530만 달러에 팔리다",
+    "body": [
+     "2002년 11월 CD 굽기 소프트웨어 회사 <Roxio>가 경매에서 Napster의 이름과 로고를 530만 달러에 샀다(Wikipedia, Mental Floss).",
+     "Napster는 돈을 내고 듣는 음악 서비스로 다시 문을 열었다(Wikipedia).",
+     "2008년 미국 전자제품 판매점 <Best Buy>가 이 Napster를 1억 2,100만 달러에 샀다(Wikipedia, Mental Floss)."
+    ],
+    "photo_hint": "1) Roxio Napster 2.0 2003 / 2) Napster logo / 3) Best Buy Napster 2008",
+    "photo_note": "2002년 Napster의 이름과 로고를 사들인 소프트웨어 회사 Roxio의 로고(2000년대, 위키미디어 공용)",
+    "value": "Napster 이름 가치 530만 달러(2002년 Roxio 인수가)"
+   },
+   {
+    "index": "14 · 그 뒤",
+    "when": "2012 · 32세",
+    "photo": null,
+    "title": "숀 파커와 다시\n만든 영상 채팅",
+    "body": [
+     "2011년 패닝은 숀 파커와 다시 손잡고 영상 채팅 서비스 <Airtime>을 세웠다(Wikipedia).",
+     "2012년 6월 Airtime은 큰 행사를 열고 문을 열었지만, 행사 도중 연결이 계속 끊겼다(Wikipedia).",
+     "Airtime은 큰 성과를 내지 못했다(Wikipedia)."
+    ],
+    "photo_hint": "1) Airtime launch June 2012 Fanning Parker / 2) Airtime app / 3) Shawn Fanning 2012",
+    "photo_note": "2012년 6월 Airtime 소개 영상 속 숀 패닝(The Next Web 게재 화면)",
+    "value": "Airtime 가치 비공개"
+   },
+   {
+    "index": "15 · 그 뒤",
+    "when": "2013 · 33세",
+    "photo": null,
+    "title": "이번에는\n무선 통신망",
+    "body": [
+     "2013년 패닝은 아미르 할림과 함께 무선 통신망 회사 <Helium>을 세웠다(Wikipedia).",
+     "Helium은 사람들이 집에 둔 작은 기기로 사물인터넷용 무선망을 만드는 회사다(Yahoo/USA Today).",
+     "2014년 12월 Helium은 벤처 투자사 <Khosla Ventures> 등에서 1,600만 달러를 투자받았다(Wikipedia)."
+    ],
+    "photo_hint": "1) Helium hotspot / 2) Shawn Fanning Helium 2014 / 3) Helium network",
+    "photo_note": "창가에 놓인 Helium 무선망 기기(2019년 TechRadar 게재)",
+    "value": "Helium 가치 비공개"
+   },
+   {
+    "type": "outro",
+    "index": "마무리",
+    "photo": null,
+    "title": "대학 1학년이 만든 프로그램,\n음악 산업을 뒤집다",
+    "points": [
+     "룸메이트의 불평 하나에서 파일을 서로 나누는 새 방식을 만든 생각",
+     "2년 만에 8,000만 명을 모았지만 저작권 문제를 풀지 못한 한계",
+     "Napster가 문을 닫은 뒤에도 음악을 돈 내고 듣는 서비스로 바꿔 놓은 흔적"
+    ],
+    "button": "지금 팔로우 →",
+    "photo_hint": "Shawn Fanning MTV VMA 2000 Metallica shirt",
+    "photo_note": "2000년 9월 MTV 비디오 뮤직 어워드 무대에 Metallica 티셔츠를 입고 오른 숀 패닝(왼쪽)과 진행자 카슨 데일리(cybercultural 게재)"
+   }
+  ]
+ },
+ "photos": {
+  "01": {
+   "f": "55-napster-fanning/01.jpg",
+   "w": 1200,
+   "h": 801
+  },
+  "02": {
+   "f": "55-napster-fanning/02.jpg",
+   "w": 2048,
+   "h": 1536
+  },
+  "03": {
+   "f": "55-napster-fanning/03.jpg",
+   "w": 800,
+   "h": 581
+  },
+  "04": {
+   "f": "55-napster-fanning/04.jpg",
+   "w": 1281,
+   "h": 1778
+  },
+  "05": {
+   "f": "55-napster-fanning/05.jpg",
+   "w": 1200,
+   "h": 853
+  },
+  "06": {
+   "f": "55-napster-fanning/06.jpg",
+   "w": 1200,
+   "h": 810
+  },
+  "07": {
+   "f": "55-napster-fanning/07.jpg",
+   "w": 293,
+   "h": 299
+  },
+  "08": {
+   "f": "55-napster-fanning/08.jpg",
+   "w": 650,
+   "h": 512
+  },
+  "09": {
+   "f": "55-napster-fanning/09.jpg",
+   "w": 1200,
+   "h": 880
+  },
+  "10": {
+   "f": "55-napster-fanning/10.jpg",
+   "w": 635,
+   "h": 800
+  },
+  "11": {
+   "f": "55-napster-fanning/11.jpg",
+   "w": 728,
+   "h": 501
+  },
+  "12": {
+   "f": "55-napster-fanning/12.jpg",
+   "w": 2048,
+   "h": 1365
+  },
+  "13": {
+   "f": "55-napster-fanning/13.jpg",
+   "w": 2000,
+   "h": 1333
+  },
+  "14": {
+   "f": "55-napster-fanning/14.jpg",
+   "w": 204,
+   "h": 49
+  },
+  "15": {
+   "f": "55-napster-fanning/15.jpg",
+   "w": 624,
+   "h": 341
+  },
+  "16": {
+   "f": "55-napster-fanning/16.jpg",
+   "w": 1708,
+   "h": 961
+  },
+  "17": {
+   "f": "55-napster-fanning/17.jpg",
+   "w": 1200,
+   "h": 675
+  }
+ },
+ "files": {
+  "55-napster-fanning/sticker-logo.png": "55-napster-fanning/logo-sticker-logo.png"
+ },
+ "titles": [
+  "대학 1학년이 만든 프로그램, / 음악 산업을 뒤집다",
+  "기숙사에서 시작해 / 8,000만 명을 모은 19살",
+  "메탈리카와 싸운 / 대학 중퇴생",
+  "음반 회사들이 / 법정으로 끌고 간 19살",
+  "냅스터를 만들고 / 800만 달러에 넘긴 남자"
+ ],
+ "caption": "열여덟 살 대학 1학년생이 만든 프로그램에 2년 만에 8,000만 명이 가입했습니다.\n그리고 법원 명령 한 장에 문을 닫았습니다.\n\n1998년, 숀 패닝은 룸메이트가 MP3 음악 파일을 찾기 어렵다고 불평하는 것을 들었습니다.\n\n1999년, 그는 대학을 그만두고 음악 파일 공유 프로그램 Napster를 내놨습니다.\n\n2000년, 밴드 Metallica는 Napster로 곡을 나눈 이용자 33만 5,000명의 이름을 들고 왔습니다.\n\n2001년, 법원 명령으로 Napster는 서비스를 멈췄습니다.\n\n2002년, 그는 회사를 떠났고 Napster는 파산 보호를 신청했습니다.\n\n여러분이 처음 내려받은 MP3 곡은 무엇이었나요?\n댓글로 알려 주세요.\n\n🔗 Napster를 함께 만든 숀 파커가 나중에 합류한 Facebook 이야기는 마크 저커버그 · Facebook 편에서 볼 수 있습니다.\n\n#기업집중탐구 #숀패닝 #냅스터 #Napster #숀파커 #MP3 #음악산업 #창업\n",
+ "count": 18
+}

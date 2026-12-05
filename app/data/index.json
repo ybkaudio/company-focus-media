@@ -1,5 +1,5 @@
 {
- "synced": "12/05 06:51",
+ "synced": "12/06 08:16",
  "episodes": [
   {
    "stem": "35-nexon",
@@ -108,6 +108,18 @@
    "name": "구타라기 켄",
    "company": "플레이스테이션",
    "version": "a2ffaa0155c5"
+  },
+  {
+   "stem": "55-napster-fanning",
+   "name": "숀 패닝",
+   "company": "냅스터",
+   "version": "e8f0b7b04423"
+  },
+  {
+   "stem": "56-pinterest-silbermann",
+   "name": "벤 실버먼",
+   "company": "핀터레스트",
+   "version": "2fe9d0078754"
   }
  ],
  "promo": {
