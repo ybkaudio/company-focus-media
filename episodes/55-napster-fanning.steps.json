@@ -2,7 +2,7 @@
  "stem": "55-napster-fanning",
  "title": "숀 패닝 · Napster",
  "account": "kiupin",
- "step": 8,
+ "step": 9,
  "history": [
   {
    "step": 2,
@@ -32,6 +32,11 @@
    "step": 7,
    "done_at": "2026-12-06 00:24",
    "checked": 6
+  },
+  {
+   "step": 8,
+   "done_at": "2026-12-06 00:34",
+   "checked": 9
   }
  ]
 }
