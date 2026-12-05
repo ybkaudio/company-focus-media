@@ -2,7 +2,7 @@
 
 > 사진은 아래 장 순서대로 01.jpg부터 올려 주세요. 고칠 제목이 있으면 같이 적어 주세요.
 
-🎵 **추천 음악:** Free Fallin' – Tom Petty (1989년 곡, 붙잡을 것 없이 떨어지는 노래. 2년 만에 8,000만 명을 모았다가 법원 명령으로 문을 닫은 Napster(10장)와 이어짐) / 없으면 검색어 'tom petty free fallin' / 대안: I Disappear – Metallica (2000년 곡, 이 곡이 Napster에 먼저 퍼진 일로 Metallica가 소송을 냈음(07장)과 이어짐)
+🎵 **추천 음악:** Free Fallin' – Tom Petty (1989년 곡, 붙잡을 것 없이 떨어지는 노래. 2년 만에 8,000만 명을 모았다가 법원 명령으로 문을 닫은 Napster(11장)와 이어짐) / 없으면 검색어 'tom petty free fallin' / 대안: I Disappear – Metallica (2000년 곡, 이 곡이 Napster에 먼저 퍼진 일로 Metallica가 소송을 냈음(08장)과 이어짐)
 
 ## 01.jpg · 표지
 

@@ -2,7 +2,7 @@
 
 > 사진은 아래 장 순서대로 01.jpg부터 올려 주세요. 고칠 제목이 있으면 같이 적어 주세요.
 
-🎵 **추천 음악:** Home – Edward Sharpe & The Magnetic Zeros (2009년 곡, 좋아하는 것을 모아 둔 곳이 집이 된다는 노래. 마음에 드는 것을 모아 두는 Pinterest(04장)와 이어짐) / 없으면 검색어 'edward sharpe home' / 대안: Dog Days Are Over – Florence + The Machine (2008년 곡, 힘든 시절이 끝났다는 노래. 넉 달 동안 이용자가 수백 명뿐이던 Pinterest가 한 달에 40~50%씩 크기 시작한 때(07장)와 이어짐)
+🎵 **추천 음악:** Home – Edward Sharpe & The Magnetic Zeros (2009년 곡, 좋아하는 것을 모아 둔 곳이 집이 된다는 노래. 마음에 드는 것을 모아 두는 Pinterest(05장)와 이어짐) / 없으면 검색어 'edward sharpe home' / 대안: Dog Days Are Over – Florence + The Machine (2008년 곡, 힘든 시절이 끝났다는 노래. 넉 달 동안 이용자가 수백 명뿐이던 Pinterest가 한 달에 40~50%씩 크기 시작한 때(08장)와 이어짐)
 
 ## 01.jpg · 표지
 
